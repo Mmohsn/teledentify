@@ -1,0 +1,80 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Pending Doctors') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Pending Doctors') }}</h1>
+            <p class="admin-page-sub">{{ _('Review and manage doctor registration requests') }}</p>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'admin/_tabs.html' %}
+
+    {% if doctors %}
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{{ _('Username') }}</th>
+                    <th>{{ _('Email') }}</th>
+                    <th>{{ _('Registered At') }}</th>
+                    <th>{{ _('Actions') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in doctors %}
+                <tr>
+                    <td class="td-num">{{ loop.index }}</td>
+                    <td class="td-name">
+                        <span class="doctor-avatar">🩺</span>
+                        {{ doc.username }}
+                    </td>
+                    <td class="td-email">{{ doc.email }}</td>
+                    <td class="td-date">{{ doc.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td class="td-actions">
+                        <a href="{{ url_for('admin.doctor_profile_view', user_id=doc.id) }}"
+                           class="action-btn action-btn--view">
+                            👤 {{ _('View Profile') }}
+                        </a>
+                        <form method="POST" action="{{ url_for('admin.approve', user_id=doc.id) }}" style="display:inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="action-btn action-btn--approve"
+                                    onclick="return confirm('{{ _('Approve Dr.') }} {{ doc.username }}?')">
+                                ✔ {{ _('Approve') }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin.reject', user_id=doc.id) }}" style="display:inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="action-btn action-btn--reject"
+                                    onclick="return confirm('{{ _('Reject and remove Dr.') }} {{ doc.username }}?')">
+                                ✖ {{ _('Reject') }}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="admin-empty">
+        <div class="admin-empty-icon">✅</div>
+        <h3>{{ _('No Pending Doctors') }}</h3>
+        <p>{{ _('All doctor registration requests have been processed.') }}</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

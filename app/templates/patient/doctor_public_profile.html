@@ -1,0 +1,484 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Dr.') }} {{ (dp.full_name if dp and dp.full_name) or doctor.username }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+<style>
+/* ── Enhanced Hero Info (patient view) ──────────────────────── */
+
+/* Tag pills row */
+.ph-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: .55rem 0 .8rem;
+}
+.ph-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .28rem .75rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .015em;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+}
+.ph-tag--title {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+}
+.ph-tag--spec {
+    background: rgba(255,215,0,0.18);
+    border: 1px solid rgba(255,215,0,0.35);
+    color: #fff;
+}
+.ph-tag--avail {
+    background: rgba(52,211,153,0.18);
+    border: 1px solid rgba(52,211,153,0.4);
+    color: #d1fae5;
+}
+.ph-tag--unavail {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.35);
+    color: #fca5a5;
+}
+.ph-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 6px #34d399;
+    animation: ph-pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+.ph-dot--off {
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+    animation: none;
+}
+@keyframes ph-pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .6; transform: scale(.85); }
+}
+
+/* Quick-stat badges row */
+.ph-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .85rem;
+}
+.ph-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: .3rem .65rem;
+    backdrop-filter: blur(4px);
+}
+.ph-stat-icon { font-size: .9rem; line-height: 1; }
+.ph-stat-val  { font-size: .82rem; font-weight: 700; color: #fff; }
+.ph-stat-lbl  { font-size: .78rem; color: rgba(255,255,255,0.78); }
+
+/* Rating pill */
+.ph-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 24px;
+    padding: .35rem .9rem;
+    backdrop-filter: blur(6px);
+}
+.ph-stars {
+    font-size: 1rem;
+    color: #FFD700;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+.ph-rating-val {
+    font-size: .92rem;
+    font-weight: 800;
+    color: #fff;
+}
+.ph-rating-sep {
+    color: rgba(255,255,255,0.4);
+    font-size: .8rem;
+}
+.ph-rating-count {
+    font-size: .78rem;
+    color: rgba(255,255,255,0.72);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Back -->
+    <div style="margin-bottom:1.2rem">
+        <a href="{{ url_for('patient.doctors_list', page=request.args.get('back_page', 1)) }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Doctors') }}
+        </a>
+    </div>
+
+    <!-- ── Hero ──────────────────────────────────────────── -->
+    <div class="prof-hero">
+        <div class="prof-hero__body">
+            <div class="prof-hero__avatar-wrap">
+                {% if dp and dp.profile_picture %}
+                <img src="{{ url_for('doctor.serve_profile_picture', filename=dp.profile_picture) }}"
+                     alt="{{ (dp.full_name or doctor.username) }}"
+                     class="prof-hero__avatar">
+                {% else %}
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder">🩺</div>
+                {% endif %}
+            </div>
+            <div class="prof-hero__info">
+
+                <!-- Name -->
+                <h1 class="prof-hero__name">
+                    {{ _('Dr.') }} {{ (dp.full_name if dp and dp.full_name) or doctor.username }}
+                </h1>
+
+                <!-- Title + Specialty pills -->
+                <div class="ph-tags">
+                    {% if dp and dp.medical_title %}
+                    <span class="ph-tag ph-tag--title">🏅 {{ dp.medical_title }}</span>
+                    {% endif %}
+                    {% if dp and dp.specialty %}
+                    <span class="ph-tag ph-tag--spec">🦷 {{ _(dp.specialty) }}</span>
+                    {% endif %}
+                    {% if not doctor.is_active %}
+                    <span class="ph-tag ph-tag--unavail">
+                        <span class="ph-dot ph-dot--off"></span> {{ _('Currently Not Available') }}
+                    </span>
+                    {% elif dp and dp.available_days %}
+                    <span class="ph-tag ph-tag--avail">
+                        <span class="ph-dot"></span> {{ _('Accepting Patients') }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Quick-stat badges -->
+                <div class="ph-stats">
+                    {% if dp and dp.years_of_experience %}
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">⏱</span>
+                        <span class="ph-stat-val">{{ dp.years_of_experience }}</span>
+                        <span class="ph-stat-lbl">{{ _('yrs exp.') }}</span>
+                    </div>
+                    {% endif %}
+                    {% if dp and dp.hospital_name %}
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">🏥</span>
+                        <span class="ph-stat-lbl">{{ dp.hospital_name }}</span>
+                    </div>
+                    {% endif %}
+                    {% if dp and dp.languages %}
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">🌐</span>
+                        <span class="ph-stat-lbl">{{ dp.languages }}</span>
+                    </div>
+                    {% endif %}
+                    {% if dp and dp.consultation_fees %}
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">💰</span>
+                        <span class="ph-stat-val">{{ _('SAR') }} {{ "%.0f"|format(dp.consultation_fees) }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Rating pill -->
+                {% if dp and dp.review_count %}
+                <div class="ph-rating">
+                    <div class="ph-stars">
+                        {% for i in range(1, 6) %}
+                            {% if i <= dp.average_rating | int %}<span class="star star--full">★</span>
+                            {% elif (i - dp.average_rating) < 1 %}<span class="star star--half">★</span>
+                            {% else %}<span class="star star--empty">☆</span>{% endif %}
+                        {% endfor %}
+                    </div>
+                    <span class="ph-rating-val">{{ "%.1f"|format(dp.average_rating) }}</span>
+                    <span class="ph-rating-sep">·</span>
+                    <span class="ph-rating-count">{{ dp.review_count }} {{ _('reviews') }}</span>
+                </div>
+                {% endif %}
+
+            </div>
+            {% if is_assigned %}
+            {% if doctor.is_active %}
+            <a href="{{ url_for('patient.book_appointment_page') }}"
+               class="admin-btn admin-btn--primary" style="align-self:center;white-space:nowrap">
+                📅 {{ _('Book Appointment') }}
+            </a>
+            {% else %}
+            <button type="button" disabled
+                    class="admin-btn admin-btn--primary"
+                    style="align-self:center;white-space:nowrap;opacity:.45;cursor:not-allowed"
+                    title="{{ _('This doctor is currently unavailable') }}">
+                📅 {{ _('Book Appointment') }}
+            </button>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-grid" style="margin-top:1.5rem">
+
+        <!-- ── Professional ──────────────────────────────── -->
+        {% if dp and (dp.hospital_name or dp.years_of_experience or dp.license_number or dp.languages) %}
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">💼</span> {{ _('Professional') }}
+            </h2>
+            <dl class="profile-dl">
+                {% if dp.hospital_name %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Hospital / Clinic') }}</dt>
+                    <dd>{{ dp.hospital_name }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.years_of_experience %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Experience') }}</dt>
+                    <dd>{{ dp.years_of_experience }} {{ _('years') }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.languages %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Languages') }}</dt>
+                    <dd>{{ dp.languages }}</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+        {% endif %}
+
+        <!-- ── Education ─────────────────────────────────── -->
+        {% if dp and (dp.degree or dp.university or dp.graduation_year or dp.additional_training) %}
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">🎓</span> {{ _('Education') }}
+            </h2>
+            <dl class="profile-dl">
+                {% if dp.degree %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Degree') }}</dt>
+                    <dd>{{ dp.degree }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.university %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('University') }}</dt>
+                    <dd>{{ dp.university }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.graduation_year %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Graduated') }}</dt>
+                    <dd>{{ dp.graduation_year }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.additional_training %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Additional Training') }}</dt>
+                    <dd>{{ dp.additional_training }}</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+        {% endif %}
+
+        <!-- ── Availability ───────────────────────────────── -->
+        {% if dp and (dp.available_days or dp.time_slots or dp.appointment_duration or dp.consultation_fees) %}
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">📅</span> {{ _('Availability') }}
+            </h2>
+            <dl class="profile-dl">
+                {% if dp.available_days %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Available Days') }}</dt>
+                    <dd>
+                        <div class="day-picker" style="flex-wrap:wrap;gap:.35rem;pointer-events:none">
+                            {% for day in dp.available_days.split(',') %}
+                            <span class="day-pill day-pill--active" style="cursor:default">{{ _(day.strip()) }}</span>
+                            {% endfor %}
+                        </div>
+                    </dd>
+                </div>
+                {% endif %}
+                {% if dp.time_slots %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Time Slots') }}</dt>
+                    <dd>
+                        <div class="slot-tags" style="pointer-events:none">
+                            {% for slot in dp.time_slots.split(',') %}
+                            <span class="slot-tag">{{ slot.strip().replace('-',' → ') }}</span>
+                            {% endfor %}
+                        </div>
+                    </dd>
+                </div>
+                {% endif %}
+                {% if dp.appointment_duration %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Appointment Duration') }}</dt>
+                    <dd>{{ dp.appointment_duration }} {{ _('min') }}</dd>
+                </div>
+                {% endif %}
+                {% if dp.consultation_fees %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Consultation Fee') }}</dt>
+                    <dd>{{ _('SAR') }} {{ "%.2f"|format(dp.consultation_fees) }}</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+        {% endif %}
+
+        <!-- ── Contact (approved patients only) ──────────── -->
+        {% if show_contact %}
+        <div class="profile-card profile-card--contact">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">📞</span> {{ _('Contact') }}
+            </h2>
+            <dl class="profile-dl">
+                {% if dp and dp.phone %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Phone') }}</dt>
+                    <dd><a href="tel:{{ dp.phone }}">{{ dp.phone }}</a></dd>
+                </div>
+                {% endif %}
+                {% if dp and dp.contact_email %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Email') }}</dt>
+                    <dd><a href="mailto:{{ dp.contact_email }}">{{ dp.contact_email }}</a></dd>
+                </div>
+                {% endif %}
+                {% if (not dp or (not dp.phone and not dp.contact_email)) %}
+                <div class="profile-dl-row">
+                    <dt>{{ _('Contact Info') }}</dt>
+                    <dd>—</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+        {% else %}
+        <!-- Contact locked -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">🔒</span> {{ _('Contact') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem;text-align:center;color:#aaa;font-size:.88rem">
+                <div style="font-size:2rem;margin-bottom:.5rem">🔒</div>
+                {{ _('Contact details are visible to approved patients only.') }}
+            </div>
+        </div>
+        {% endif %}
+
+    </div><!-- /profile-grid -->
+
+    <!-- ── Rating Widget (approved patients with completed appointments only) ── -->
+    {% if show_contact %}
+    <div class="rating-section">
+        <h2 class="rating-section-title">
+            <span>⭐</span> {{ _('Rate Your Doctor') }}
+        </h2>
+        {% if not can_rate %}
+        <p class="rating-section-sub rating-section-locked">
+            🔒 {{ _('You can rate this doctor after at least one appointment is marked as visited.') }}
+        </p>
+        {% else %}
+        <p class="rating-section-sub">
+            {% if existing_rating %}
+                {{ _('You rated this doctor') }} <strong>{{ existing_rating.rating }}/5</strong>. {{ _('You can update your rating below.') }}
+            {% else %}
+                {{ _('Share your experience to help other patients.') }}
+            {% endif %}
+        </p>
+        {% endif %}
+
+        {% if can_rate %}
+        <form method="POST" action="{{ url_for('doctor.rate_doctor', doctor_id=doctor.id) }}"
+              class="rating-form" id="ratingForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="rating" id="ratingInput"
+                   value="{{ existing_rating.rating if existing_rating else '' }}">
+
+            <!-- Star selector -->
+            <div class="star-selector" id="starSelector">
+                {% for i in range(1, 6) %}
+                <button type="button" class="star-btn{% if existing_rating and i <= existing_rating.rating %} star-btn--active{% endif %}"
+                        data-value="{{ i }}" aria-label="{{ i }} {{ _('stars') }}">★</button>
+                {% endfor %}
+            </div>
+            <p class="star-label" id="starLabel">
+                {% if existing_rating %}
+                    {{ ['', _('Poor'), _('Fair'), _('Good'), _('Very Good'), _('Excellent')][existing_rating.rating] }}
+                {% else %}
+                    {{ _('Click a star to rate') }}
+                {% endif %}
+            </p>
+
+            <!-- Review textarea -->
+            <textarea name="review" class="rating-review" rows="3"
+                      placeholder="{{ _('Optional: share details about your experience…') }}">{{ existing_rating.review if existing_rating and existing_rating.review else '' }}</textarea>
+
+            <button type="submit" class="admin-btn admin-btn--primary rating-submit" id="ratingSubmit"
+                    {% if not existing_rating %}disabled{% endif %}>
+                {% if existing_rating %}{{ _('Update Rating') }}{% else %}{{ _('Submit Rating') }}{% endif %}
+            </button>
+        </form>
+        {% endif %}{# can_rate #}
+    </div>
+    {% endif %}{# show_contact #}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const labels = ['', '{{ _("Poor") }}', '{{ _("Fair") }}', '{{ _("Good") }}', '{{ _("Very Good") }}', '{{ _("Excellent") }}'];
+    const stars   = document.querySelectorAll('.star-btn');
+    const input   = document.getElementById('ratingInput');
+    const label   = document.getElementById('starLabel');
+    const submit  = document.getElementById('ratingSubmit');
+
+    function highlight(val) {
+        stars.forEach(s => {
+            s.classList.toggle('star-btn--active', parseInt(s.dataset.value) <= val);
+        });
+    }
+
+    stars.forEach(star => {
+        star.addEventListener('mouseenter', () => {
+            highlight(parseInt(star.dataset.value));
+            label.textContent = labels[parseInt(star.dataset.value)];
+        });
+        star.addEventListener('mouseleave', () => {
+            const cur = parseInt(input.value) || 0;
+            highlight(cur);
+            label.textContent = cur ? labels[cur] : '{{ _("Click a star to rate") }}';
+        });
+        star.addEventListener('click', () => {
+            const val = parseInt(star.dataset.value);
+            input.value = val;
+            highlight(val);
+            label.textContent = labels[val];
+            submit.disabled = false;
+            submit.textContent = '{{ _("Submit Rating") }}';
+        });
+    });
+})();
+</script>
+{% endblock %}

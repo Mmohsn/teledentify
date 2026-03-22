@@ -1,0 +1,109 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Teledentify{% endblock %}
+
+{% block content %}
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>{{ _('Your Smile Deserves Expert Care, From Home') }}</h1>
+            <p>{{ _('Receive a comprehensive oral health assessment from our AI dentists model. Professional AI dental care has never been more accessible.') }}</p>
+            <a href="{{ url_for('pages.services') }}" class="cta-button">{{ _('Get Your Assessment Now') }}</a>
+        </div>
+        <div class="hero-images">
+            <img src="{{ url_for('static', filename='images/HERO SECTION/DentalWebDevelopment.png') }}" alt="Hero Image" class="hero-image">
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section how-it-works" id="about">
+        <div class="section-header">
+            <div class="section-eyebrow">{{ _('Simple & Fast') }}</div>
+            <h2>{{ _('How It Works') }}</h2>
+            <p>{{ _('We make pediatric dental behavior prediction easy and accessible. Just follow these steps:') }}</p>
+        </div>
+        <div class="how-steps-grid">
+
+            <!-- Step 1 -->
+            <div class="how-step how-step--1">
+                <div class="how-step-icon" aria-hidden="true">🔍</div>
+                <div class="how-step-num">{{ _('Step') }} 01</div>
+                <h3>{{ _('Choose a Service') }}</h3>
+                <p>{{ _('Select one of our expert-driven AI services:') }}</p>
+                <ul class="how-step-list">
+                    <li>{{ _('Dental Anxiety Detector') }}</li>
+                    <li>{{ _('Uncooperative Behavior Predictor') }}</li>
+                    <li>{{ _('Anxiety Score Estimator') }}</li>
+                    <li>{{ _('BMI Risk Classifier') }}</li>
+                    <li>{{ _('Caries Detection') }}</li>
+                </ul>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="how-step how-step--2">
+                <div class="how-step-icon" aria-hidden="true">📋</div>
+                <div class="how-step-num">{{ _('Step') }} 02</div>
+                <h3>{{ _('Enter the Required Data') }}</h3>
+                <p>{{ _("Fill in the secure form with the child's details:") }}</p>
+                <ul class="how-step-list">
+                    <li>{{ _('Age, Gender, Weight & Height') }}</li>
+                    <li>{{ _('Dental visit behavior') }}</li>
+                    <li>{{ _('Parental input') }}</li>
+                    <li>{{ _('Psychological survey answers') }}</li>
+                </ul>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="how-step how-step--3">
+                <div class="how-step-icon" aria-hidden="true">⚡</div>
+                <div class="how-step-num">{{ _('Step') }} 03</div>
+                <h3>{{ _('Get Instant Results') }}</h3>
+                <p>{{ _('Our AI processes your data and delivers:') }}</p>
+                <ul class="how-step-list">
+                    <li>{{ _('Classification or prediction results') }}</li>
+                    <li>{{ _('Scores or risk categories') }}</li>
+                    <li>{{ _('Personalized recommendations') }}</li>
+                </ul>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="how-step how-step--4">
+                <div class="how-step-icon" aria-hidden="true">🎯</div>
+                <div class="how-step-num">{{ _('Step') }} 04</div>
+                <h3>{{ _('Take Action') }}</h3>
+                <p>{{ _('Use the insights to make a difference:') }}</p>
+                <ul class="how-step-list">
+                    <li>{{ _('Prepare better for dental visits') }}</li>
+                    <li>{{ _('Understand behavioral challenges') }}</li>
+                    <li>{{ _('Support tailored clinical decisions') }}</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="how-cta">
+            <a href="{{ url_for('pages.services') }}" class="cta-button">{{ _('Start Your Assessment') }} →</a>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section" id="services">
+        <div class="section-header">
+            <h2>{{ _('Our Services') }}</h2>
+            <p>{{ _('Comprehensive dental care solutions tailored to your needs') }}</p>
+        </div>
+        <div class="services-grid">
+            <a href="{{ url_for('pages.services') }}" class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>{{ _('AI Dental Assessment') }}</h3>
+                <p>{{ _('Comprehensive oral health evaluation using our advanced AI models, including Dental Anxiety Prediction, Behavioral Cooperation Analysis, and Cognitive Behavioral Insights for a complete dental health profile.') }}</p>
+            </a>
+            <a href="{{ url_for('ai.caries_form') }}" class="service-card">
+                <div class="service-icon">🦷</div>
+                <h3>{{ _('Caries Detection') }}</h3>
+                <p>{{ _('AI-powered image analysis that automatically identifies tooth decay, enabling early diagnosis and timely treatment for better dental outcomes.') }}</p>
+            </a>
+        </div>
+    </section>
+
+{% endblock %}

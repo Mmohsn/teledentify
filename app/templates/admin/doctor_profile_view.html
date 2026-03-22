@@ -1,0 +1,259 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ doctor.username }} — {{ _('Doctor Profile') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Tab navigation -->
+    {% include 'admin/_tabs.html' %}
+
+    <!-- ── Profile Hero ──────────────────────────────────────── -->
+    <div class="prof-hero" style="margin-top:1rem">
+        <div class="prof-hero__bg"></div>
+        <div class="prof-hero__body">
+
+            <div class="prof-hero__avatar-wrap">
+                {% if dp and dp.profile_picture %}
+                <img src="{{ url_for('doctor.serve_profile_picture', filename=dp.profile_picture) }}"
+                     alt="{{ _('Profile photo') }}"
+                     class="prof-hero__avatar">
+                {% else %}
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder">🩺</div>
+                {% endif %}
+            </div>
+
+            <div class="prof-hero__info">
+                <h1 class="prof-hero__name">
+                    {{ dp.full_name if dp and dp.full_name else doctor.username }}
+                </h1>
+                <p class="prof-hero__sub">
+                    {% if dp and dp.medical_title %}{{ dp.medical_title }}{% endif %}
+                    {% if dp and dp.specialty %} · {{ dp.specialty }}{% endif %}
+                    <br>
+                    <span style="opacity:.8">{{ doctor.email }}</span>
+                </p>
+                {% if dp and dp.review_count %}
+                <div class="prof-hero__rating">
+                    {% for i in range(1, 6) %}
+                        {% if i <= dp.average_rating | int %}
+                            <span class="star star--full">★</span>
+                        {% elif (i - dp.average_rating) < 1 %}
+                            <span class="star star--half">★</span>
+                        {% else %}
+                            <span class="star star--empty">☆</span>
+                        {% endif %}
+                    {% endfor %}
+                    <span class="prof-hero__rating-text">
+                        {{ dp.average_rating }}/5 · {{ dp.review_count }} {{ _('reviews') }}
+                    </span>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Status + actions -->
+            <div style="display:flex;flex-direction:column;gap:.6rem;align-items:flex-end;margin-inline-start:auto">
+                {% if doctor.role == 'doctor_pending' %}
+                    <span class="status-badge status-badge--pending" style="align-self:flex-end">⏳ {{ _('Pending') }}</span>
+                    <div style="display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end">
+                        <form method="POST" action="{{ url_for('admin.approve', user_id=doctor.id) }}" style="display:inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="action-btn action-btn--approve"
+                                    data-confirm="{{ (_('Approve Dr.') ~ ' ' ~ doctor.username ~ '?') | e }}"
+                                    onclick="return confirm(this.dataset.confirm)">
+                                ✔ {{ _('Approve') }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin.reject', user_id=doctor.id) }}" style="display:inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="action-btn action-btn--reject"
+                                    data-confirm="{{ (_('Reject and remove Dr.') ~ ' ' ~ doctor.username ~ '?') | e }}"
+                                    onclick="return confirm(this.dataset.confirm)">
+                                ✖ {{ _('Reject') }}
+                            </button>
+                        </form>
+                    </div>
+                {% elif doctor.role == 'doctor_active' %}
+                    <span class="status-badge status-badge--active">✔ {{ _('Active') }}</span>
+                {% elif doctor.role == 'admin_doctor' %}
+                    <span class="status-badge status-badge--admin">🛡 {{ _('Admin Doctor') }}</span>
+                {% endif %}
+                <a href="{{ url_for('admin.pending_doctors') if doctor.role == 'doctor_pending' else url_for('admin.doctors_list') }}"
+                   class="admin-btn admin-btn--outline" style="font-size:.85rem;padding:.35rem .9rem">
+                    ← {{ _('Back') }}
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    {% if not dp %}
+    <div class="admin-empty" style="margin-top:2rem">
+        <div class="admin-empty-icon">📋</div>
+        <h3>{{ _('No Profile Submitted') }}</h3>
+        <p>{{ _('This doctor skipped the profile step during registration.') }}</p>
+    </div>
+    {% else %}
+
+    <div class="profile-grid" style="margin-top:1.5rem">
+
+        <!-- Basic Information -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">👤</span>{{ _('Basic Information') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem">
+                <dl class="profile-dl">
+                    {% set rows = [
+                        (_('Full Name'),     dp.full_name),
+                        (_('Medical Title'), dp.medical_title),
+                        (_('Specialty'),     dp.specialty),
+                        (_('Gender'),        dp.gender),
+                        (_('Languages'),     dp.languages),
+                    ] %}
+                    {% for label, val in rows %}
+                    <div class="profile-dl-row">
+                        <dt>{{ label }}</dt>
+                        <dd>{{ val or '—' }}</dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+            </div>
+        </div>
+
+        <!-- Professional Details -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">🏥</span>{{ _('Professional Details') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem">
+                <dl class="profile-dl">
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Years of Experience') }}</dt>
+                        <dd>{% if dp.years_of_experience is not none %}{{ dp.years_of_experience }} {{ _('yrs') }}{% else %}—{% endif %}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Hospital / Clinic') }}</dt>
+                        <dd>{{ dp.hospital_name or '—' }}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('License Number') }}</dt>
+                        <dd>{{ dp.license_number or '—' }}</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">🎓</span>{{ _('Education & Qualifications') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem">
+                <dl class="profile-dl">
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Degree(s)') }}</dt>
+                        <dd>{{ dp.degree or '—' }}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('University') }}</dt>
+                        <dd>{{ dp.university or '—' }}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Graduation Year') }}</dt>
+                        <dd>{{ dp.graduation_year if dp.graduation_year is not none else '—' }}</dd>
+                    </div>
+                    {% if dp.additional_training %}
+                    <div class="profile-dl-row" style="flex-direction:column;gap:.3rem">
+                        <dt>{{ _('Additional Training') }}</dt>
+                        <dd style="text-align:start;color:#555;font-size:.88rem">{{ dp.additional_training }}</dd>
+                    </div>
+                    {% endif %}
+                </dl>
+            </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">🗓️</span>{{ _('Availability & Booking') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem">
+                <dl class="profile-dl">
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Available Days') }}</dt>
+                        <dd>
+                            {% if dp.available_days %}
+                            <span style="display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end">
+                                {% for day in dp.available_days.split(',') %}
+                                <span class="day-pill day-pill--active" style="pointer-events:none;padding:.2rem .6rem;font-size:.78rem">{{ day.strip() }}</span>
+                                {% endfor %}
+                            </span>
+                            {% else %}—{% endif %}
+                        </dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Time Slots') }}</dt>
+                        <dd>
+             
+                            {% if dp.time_slots %}
+                            <span style="display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end">
+                                {% for slot in dp.time_slots.split(',') %}
+                                <span class="slot-tag" style="font-size:.78rem">{{ slot.strip().replace('-',' → ') }}</span>
+                                {% endfor %}
+                            </span>
+                            {% else %}—{% endif %}
+                        </dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Appointment Duration') }}</dt>
+                        <dd>{% if dp.appointment_duration %}{{ dp.appointment_duration }} {{ _('min') }}{% else %}—{% endif %}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Consultation Fees') }}</dt>
+                        <dd>{% if dp.consultation_fees is not none %}{{ _('SAR') }} {{ dp.consultation_fees }}{% else %}—{% endif %}</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Contact (always visible to admin) -->
+        <div class="profile-card profile-card--contact">
+            <h2 class="profile-card-title">
+                <span class="pct-icon">📞</span>{{ _('Contact Information') }}
+            </h2>
+            <div style="padding:1.2rem 1.4rem">
+                <dl class="profile-dl">
+                    <div class="profile-dl-row">
+                        <dt>{{ _('Account Email') }}</dt>
+                        <dd><a href="mailto:{{ doctor.email }}" style="color:#3D735C">{{ doctor.email }}</a></dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>📱 {{ _('Phone') }}</dt>
+                        <dd>{{ dp.phone or '—' }}</dd>
+                    </div>
+                    <div class="profile-dl-row">
+                        <dt>✉️ {{ _('Contact Email') }}</dt>
+                        <dd>{% if dp.contact_email %}<a href="mailto:{{ dp.contact_email }}" style="color:#3D735C">{{ dp.contact_email }}</a>{% else %}—{% endif %}</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+    </div>{# /profile-grid #}
+
+    {% if dp.updated_at %}
+    <p class="profile-updated" style="margin-top:0.5rem">
+        🕐 {{ _('Last updated:') }} {{ dp.updated_at.strftime('%d %b %Y, %H:%M') }}
+    </p>
+    {% endif %}
+
+    {% endif %}{# end if dp #}
+
+</div>
+{% endblock %}

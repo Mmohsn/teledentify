@@ -1,0 +1,84 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ patient.username }} — {{ _('Dental History') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <p class="admin-page-sub">{{ _('Dental History — doctor can update') }}</p>
+        </div>
+        <a href="{{ url_for('admin.patients_list') if request.blueprint == 'admin' else url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Patients') }}
+        </a>
+    </div>
+
+    <!-- Admin tabs (only when accessed from admin blueprint) -->
+    {% if request.blueprint == 'admin' %}{% include 'admin/_tabs.html' %}{% endif %}
+
+    <!-- Patient tab navigation -->
+    {% include 'doctor/_patient_tabs.html' %}
+
+    <form method="POST"
+          action="{{ url_for('admin.patient_dental', patient_id=patient.id) if request.blueprint == 'admin' else url_for('medical.doctor_dental_history', patient_id=patient.id) }}"
+          novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Card 1: Visit History -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🗓️ {{ _('Visit History') }}</h2>
+
+                {% for field in [form.previous_dental_visit, form.visit_reason] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Card 2: Treatment History -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🦷 {{ _('Treatment History') }}</h2>
+
+                {% for field in [form.fillings_history, form.extractions_history,
+                                 form.pulp_therapy, form.steel_crowns,
+                                 form.recent_dental_pain] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        {% if dh.updated_at %}
+        <p class="profile-updated" style="margin-bottom:1rem">
+            {{ _('Last updated:') }} {{ dh.updated_at.strftime('%Y-%m-%d %H:%M') }}
+        </p>
+        {% endif %}
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

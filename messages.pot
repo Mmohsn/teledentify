@@ -1,0 +1,934 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-03-13 12:37+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.14.0\n"
+
+#: app/templates/index.html:10
+msgid "Your Smile Deserves Expert Care, From Home"
+msgstr ""
+
+#: app/templates/index.html:11
+msgid ""
+"Receive a comprehensive oral health assessment from our AI dentists "
+"model. Professional AI dental care has never been more accessible."
+msgstr ""
+
+#: app/templates/index.html:12
+msgid "Get Your Assessment Now"
+msgstr ""
+
+#: app/templates/index.html:22
+msgid "How It Works"
+msgstr ""
+
+#: app/templates/index.html:23
+msgid ""
+"We make pediatric dental behavior prediction easy and accessible. Just "
+"follow these steps:"
+msgstr ""
+
+#: app/templates/index.html:29
+msgid "Choose a Service"
+msgstr ""
+
+#: app/templates/index.html:30
+msgid "Select one of our six expert-driven services:"
+msgstr ""
+
+#: app/templates/index.html:32
+msgid "Dental Anxiety Detector"
+msgstr ""
+
+#: app/templates/index.html:33
+msgid "Uncooperative Behavior Predictor"
+msgstr ""
+
+#: app/templates/index.html:34
+msgid "Anxiety Score Estimator"
+msgstr ""
+
+#: app/templates/index.html:35
+msgid "BMI Risk Classifier"
+msgstr ""
+
+#: app/templates/index.html:36
+msgid "Behavioral Insight Analyzer"
+msgstr ""
+
+#: app/templates/index.html:37
+msgid "Child Behavior Segmenter"
+msgstr ""
+
+#: app/templates/index.html:38 app/templates/pages/services.html:88
+msgid "Caries Detection"
+msgstr ""
+
+#: app/templates/index.html:45
+msgid "Enter the Required Data"
+msgstr ""
+
+#: app/templates/index.html:46
+msgid ""
+"Fill in the secure form with the child's information. Each service may "
+"ask for different fields such as:"
+msgstr ""
+
+#: app/templates/index.html:48
+msgid "Age, Gender, Weight & Height"
+msgstr ""
+
+#: app/templates/index.html:49
+msgid "Dental visit behavior"
+msgstr ""
+
+#: app/templates/index.html:50
+msgid "Parental input"
+msgstr ""
+
+#: app/templates/index.html:51
+msgid "Psychological survey answers"
+msgstr ""
+
+#: app/templates/index.html:58
+msgid "Get Instant Results"
+msgstr ""
+
+#: app/templates/index.html:59
+msgid "Once submitted, our AI model processes the data and gives:"
+msgstr ""
+
+#: app/templates/index.html:61
+msgid "Classification or prediction results"
+msgstr ""
+
+#: app/templates/index.html:62
+msgid "Scores or risk categories"
+msgstr ""
+
+#: app/templates/index.html:63
+msgid "Personalized recommendations (if applicable)"
+msgstr ""
+
+#: app/templates/index.html:70
+msgid "Take Action"
+msgstr ""
+
+#: app/templates/index.html:71
+msgid "Use the insights to:"
+msgstr ""
+
+#: app/templates/index.html:73
+msgid "Prepare better for dental visits"
+msgstr ""
+
+#: app/templates/index.html:74
+msgid "Understand behavioral challenges"
+msgstr ""
+
+#: app/templates/index.html:75
+msgid "Support tailored clinical decisions"
+msgstr ""
+
+#: app/templates/index.html:85
+msgid "Photo Instructions"
+msgstr ""
+
+#: app/templates/index.html:86
+msgid ""
+"Follow these simple guidelines to capture clear dental photos for "
+"accurate assessment"
+msgstr ""
+
+#: app/templates/index.html:94
+msgid "Front Dental Photography"
+msgstr ""
+
+#: app/templates/index.html:96
+msgid ""
+"Have the child sit on a stable chair in an upright position, with the "
+"head level and not tilted."
+msgstr ""
+
+#: app/templates/index.html:97
+msgid ""
+"Ask the child to pull the cheeks outward with their fingers from both "
+"sides if they can, or a parent or sibling may assist by gently pulling "
+"the cheeks with their fingers or any clean tool so that the front teeth "
+"appear clearly, as shown in the image."
+msgstr ""
+
+#: app/templates/index.html:98
+msgid ""
+"It is preferable for the person taking the photo to sit directly in front"
+" of the child at the same level."
+msgstr ""
+
+#: app/templates/index.html:99
+msgid ""
+"The phone camera lens should be aligned with the child's mouth and "
+"positioned at a distance of 10 to 15 cm."
+msgstr ""
+
+#: app/templates/index.html:114
+msgid "Side Dental Photography"
+msgstr ""
+
+#: app/templates/index.html:116 app/templates/index.html:137
+#: app/templates/index.html:158
+msgid "Have the child sit on a stable chair in an upright position."
+msgstr ""
+
+#: app/templates/index.html:117
+msgid ""
+"Ask the child to tilt their head toward the side that needs to be "
+"photographed, then pull the cheek on that side using their fingers if "
+"they can."
+msgstr ""
+
+#: app/templates/index.html:118
+msgid ""
+"A parent or sibling may help by pulling the cheek with their fingers or "
+"using a clean tool so the side teeth appear clearly, as shown in the "
+"images."
+msgstr ""
+
+#: app/templates/index.html:119
+msgid ""
+"The person taking the photo should sit directly in front of the child at "
+"the same level."
+msgstr ""
+
+#: app/templates/index.html:120
+msgid ""
+"The phone camera lens should be aligned with the tilted head and "
+"positioned at a distance of 10 to 15 cm."
+msgstr ""
+
+#: app/templates/index.html:135
+msgid "Upper Dental Photography"
+msgstr ""
+
+#: app/templates/index.html:138
+msgid ""
+"Ask the child to tilt their head backward as much as possible, then place"
+" the tongue down without touching the upper teeth."
+msgstr ""
+
+#: app/templates/index.html:139
+msgid ""
+"The person taking the photo should position themselves above the child's "
+"head level."
+msgstr ""
+
+#: app/templates/index.html:140
+msgid ""
+"The phone camera lens should be angled downward to capture the upper "
+"teeth clearly."
+msgstr ""
+
+#: app/templates/index.html:141 app/templates/index.html:162
+msgid "Maintain a distance of 10 to 15 cm from the mouth."
+msgstr ""
+
+#: app/templates/index.html:156
+msgid "Lower Dental Photography"
+msgstr ""
+
+#: app/templates/index.html:159
+msgid ""
+"Ask the child to tilt their head forward slightly and open their mouth "
+"wide."
+msgstr ""
+
+#: app/templates/index.html:160
+msgid ""
+"The person taking the photo should position themselves below the child's "
+"head level."
+msgstr ""
+
+#: app/templates/index.html:161
+msgid ""
+"The phone camera lens should be angled upward to capture the lower teeth "
+"clearly."
+msgstr ""
+
+#: app/templates/index.html:176 app/templates/pages/services.html:3
+msgid "Our Services"
+msgstr ""
+
+#: app/templates/index.html:177
+msgid "Comprehensive dental care solutions tailored to your needs"
+msgstr ""
+
+#: app/templates/index.html:182
+msgid "AI Dental Assessment"
+msgstr ""
+
+#: app/templates/index.html:183
+msgid ""
+"Comprehensive oral health evaluation using our advanced AI models, "
+"including Dental Anxiety Prediction, Behavioral Cooperation Analysis, and"
+" Cognitive Behavioral Insights for a complete dental health profile."
+msgstr ""
+
+#: app/templates/index.html:187
+msgid "Radiology Analysis"
+msgstr ""
+
+#: app/templates/index.html:187 app/templates/pages/services.html:50
+#: app/templates/pages/services.html:60 app/templates/pages/services.html:70
+#: app/templates/pages/services.html:80 app/templates/pages/services.html:90
+msgid "Coming Soon"
+msgstr ""
+
+#: app/templates/index.html:188
+msgid ""
+"Advanced AI-powered analysis of dental radiographs for precise "
+"diagnostics and treatment planning. Our upcoming feature will provide "
+"detailed insights into dental conditions from X-ray images."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:3
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:12
+msgid "Dental Anxiety Assessment"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:16
+msgid "Sensory Fear Triggers"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:17
+msgid "Scared of the clinic smell"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:18
+msgid "Check if the smell of the dental clinic makes you feel scared or anxious."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:19
+msgid "Scared of strange tastes"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:20
+msgid "Check if unfamiliar tastes at the dentist make you anxious."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:21
+msgid "Scared of pinch feeling"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:22
+msgid "Check if you feel scared by the pinch of dental instruments or injections."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:23
+msgid "Scared of numbness"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:24
+msgid "Check if numbness from anesthesia or procedures causes you anxiety."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:25
+msgid "Scared of extraction"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:26
+msgid "Check if you are afraid of having a tooth extracted."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:31
+msgid "Environmental Comfort"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:32
+msgid "Waiting area is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:33
+msgid "Check if you feel comfortable in the dental waiting area."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:34
+msgid "Scared in waiting area"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:35
+msgid "Check if you feel scared or uneasy while waiting for your appointment."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:36
+msgid "Clinic smell is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:37
+msgid "Check if the dental clinic smell does not bother you."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:42
+msgid "Behavioral Readiness & Past Experience"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:43
+msgid "Scared of examination"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:44
+msgid "Check if you feel anxious or scared during dental check-ups or exams."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:45
+msgid "Examination is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:46
+msgid "Check if dental examinations do not make you feel anxious."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:47
+msgid "Scared of teeth cleaning"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:48
+msgid "Check if you are afraid of the teeth cleaning process at the dentist."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:49
+msgid "Happy with teeth cleaning"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:50
+msgid ""
+"Check if you feel happy or comfortable when your teeth are being cleaned "
+"at the dentist."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:55
+msgid "Family & Background"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:56
+msgid "Middle child"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:57
+msgid ""
+"Check if you are a middle child in your family (not the oldest or "
+"youngest)."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:58
+msgid "Shy at dentist"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:59
+msgid "Check if you feel shy or reserved when you visit the dentist."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:64
+msgid "Other Features"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:65
+msgid "Doctor mask is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:66
+msgid "Check if you are comfortable with the dentist wearing a mask."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:67
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:29
+msgid "Pinch on hand is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:68
+msgid ""
+"Check if you are okay with a pinch on your hand (e.g., for anesthesia or "
+"procedures)."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:69
+msgid "Strange taste is OK"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:70
+msgid "Check if unfamiliar tastes at the dentist do not bother you."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:71
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:61
+msgid "Hospital"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:72
+msgid "Check if you usually visit the hospital for dental care."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:73
+msgid "Scared of laying down"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:74
+msgid "Check if you feel anxious or scared when lying down in the dental chair."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:79
+msgid "Loss of Control"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:80
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:73
+msgid "Losing control (0–10):"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:81
+msgid ""
+"Rate from 0 (no fear) to 10 (extreme fear) how much you fear losing "
+"control during dental visits."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:87
+msgid "Submit"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:91
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:83
+msgid "Processing, please wait..."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:98
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:100
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:90
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:92
+msgid "Close"
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_form.html:147
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:139
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: app/templates/ai-services/DentalAnxietyPrediction/DentalAnxietyPrediction_results.html:1
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_results.html:1
+msgid "Assessment Result"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:3
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:12
+#: app/templates/layout/base.html:33
+msgid "Uncooperative Behavior Prediction"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:16
+msgid "Behavioral Expectation"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:17
+msgid "Child expects behavior: Scared"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:18
+msgid ""
+"Check if you expect your child to feel scared or anxious during the "
+"dental visit."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:19
+msgid "Child expects behavior: OK"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:20
+msgid ""
+"Check if you expect your child to behave calmly and cooperatively during "
+"the dental visit."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:21
+msgid "Behavior group indicator"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:22
+msgid ""
+"Check if your child fits into a specific behavioral group as advised by a"
+" professional."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:26
+msgid "Sensory Triggers"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:27
+msgid "Afraid of pinch feeling"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:28
+msgid ""
+"Check if your child is afraid of the pinch sensation from dental "
+"instruments or injections."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:30
+msgid ""
+"Check if your child is comfortable with a pinch on the hand, such as for "
+"anesthesia."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:31
+msgid "Instrument sound OK"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:32
+msgid "Check if your child is not bothered by the sound of dental instruments."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:33
+msgid "Instrument sound scares child"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:34
+msgid ""
+"Check if your child feels scared or anxious when hearing dental equipment"
+" sounds."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:35
+msgid "Extraction OK"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:36
+msgid "Check if your child is comfortable with tooth extraction procedures."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:37
+msgid "Chief complaint: Extraction"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:38
+msgid "Check if the main reason for the dental visit is tooth extraction."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:42
+msgid "Anxiety Factors"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:43
+msgid "Mother late anxiety: Very anxious"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:44
+msgid ""
+"Check if the mother has shown high anxiety about the dental visit "
+"recently."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:45
+msgid "Father slight anxiety (S_P)"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:46
+msgid ""
+"Check if the father is slightly anxious about the dental visit (S_P "
+"indicator)."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:47
+msgid "Father fairly anxious (Wr)"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:48
+msgid ""
+"Check if the father is fairly anxious about the dental visit (Wr "
+"indicator)."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:49
+msgid "Father anxiety score 8"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:50
+msgid "Check if the father's anxiety score is 8 (on a standardized scale)."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:51
+msgid "Mother tomorrow: Slightly anxious"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:52
+msgid ""
+"Check if the mother is expected to be slightly anxious about the dental "
+"visit tomorrow."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:53
+msgid "Father tomorrow: Fairly anxious"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:54
+msgid ""
+"Check if the father is expected to be fairly anxious about the dental "
+"visit tomorrow."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:58
+msgid "Background"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:59
+msgid "Parents are married"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:60
+msgid "Check if the child's parents are married."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:62
+msgid "Check if the dental visit is at the hospital."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:66
+msgid "Numeric Inputs"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:67
+msgid "Child Number:"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:68
+msgid ""
+"Enter the child's birth order or number in the family (e.g., 1 for "
+"oldest, 2 for second child)."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:70
+msgid "Child Length (Height):"
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:71
+msgid "Enter the child's height in centimeters."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:74
+msgid ""
+"Rate from 0 (no fear) to 10 (extreme fear) how much your child fears "
+"losing control during dental visits."
+msgstr ""
+
+#: app/templates/ai-services/UncooperativeBehaviorPrediction/UncooperativeBehaviorPrediction_form.html:79
+msgid "Predict Behavior"
+msgstr ""
+
+#: app/templates/auth/login.html:3 app/templates/auth/register.html:90
+#: app/templates/layout/base.html:43
+msgid "Login"
+msgstr ""
+
+#: app/templates/auth/login.html:12
+msgid "Welcome Back"
+msgstr ""
+
+#: app/templates/auth/login.html:13
+msgid "Sign in to your Teledentify account"
+msgstr ""
+
+#: app/templates/auth/login.html:33 app/templates/auth/register.html:47
+msgid "Enter your email"
+msgstr ""
+
+#: app/templates/auth/login.html:47
+msgid "Enter your password"
+msgstr ""
+
+#: app/templates/auth/login.html:67
+msgid "Don't have an account?"
+msgstr ""
+
+#: app/templates/auth/login.html:68 app/templates/auth/register.html:3
+#: app/templates/layout/base.html:44
+msgid "Register"
+msgstr ""
+
+#: app/templates/auth/register.html:12
+msgid "Create Account"
+msgstr ""
+
+#: app/templates/auth/register.html:13
+msgid "Join Teledentify to access AI dental assessments"
+msgstr ""
+
+#: app/templates/auth/register.html:33
+msgid "Choose a username"
+msgstr ""
+
+#: app/templates/auth/register.html:61
+msgid "At least 6 characters"
+msgstr ""
+
+#: app/templates/auth/register.html:75
+msgid "Repeat your password"
+msgstr ""
+
+#: app/templates/auth/register.html:89
+msgid "Already have an account?"
+msgstr ""
+
+#: app/templates/layout/base.html:20 app/templates/layout/base.html:88
+msgid "Teledentify"
+msgstr ""
+
+#: app/templates/layout/base.html:25 app/templates/layout/base.html:93
+msgid "About Us"
+msgstr ""
+
+#: app/templates/layout/base.html:26
+msgid "Instructions"
+msgstr ""
+
+#: app/templates/layout/base.html:29 app/templates/layout/base.html:94
+msgid "Services"
+msgstr ""
+
+#: app/templates/layout/base.html:32 app/templates/pages/services.html:28
+msgid "Dental Anxiety Prediction"
+msgstr ""
+
+#: app/templates/layout/base.html:36
+msgid "Contact Us"
+msgstr ""
+
+#: app/templates/layout/base.html:41
+msgid "Logout"
+msgstr ""
+
+#: app/templates/layout/base.html:49
+msgid "Toggle site language"
+msgstr ""
+
+#: app/templates/layout/base.html:50
+msgid "Language toggle"
+msgstr ""
+
+#: app/templates/layout/base.html:89
+msgid ""
+"Professional dental care from the comfort of your home. Trusted by "
+"thousands for convenient, expert oral health assessments."
+msgstr ""
+
+#: app/templates/layout/base.html:92
+msgid "Quick Links"
+msgstr ""
+
+#: app/templates/layout/base.html:95
+msgid "Privacy Policy"
+msgstr ""
+
+#: app/templates/layout/base.html:96
+msgid "Terms of Service"
+msgstr ""
+
+#: app/templates/layout/base.html:99
+msgid "Contact"
+msgstr ""
+
+#: app/templates/layout/base.html:102
+msgid "Hours: Mon-Fri 8AM-8PM KSA"
+msgstr ""
+
+#: app/templates/layout/base.html:106
+msgid "© 2025 Teledentify. All rights reserved. Licensed dental professionals."
+msgstr ""
+
+#: app/templates/pages/services.html:14
+msgid "Our Specialized Services"
+msgstr ""
+
+#: app/templates/pages/services.html:15
+msgid ""
+"Advanced AI-powered dental care solutions for better patient outcomes and"
+" experiences."
+msgstr ""
+
+#: app/templates/pages/services.html:16
+msgid "Get Started"
+msgstr ""
+
+#: app/templates/pages/services.html:29
+msgid ""
+"Predicts whether a child is likely to experience dental anxiety during a "
+"visit, allowing for pre-emptive care strategies."
+msgstr ""
+
+#: app/templates/pages/services.html:30 app/templates/pages/services.html:40
+msgid "Start"
+msgstr ""
+
+#: app/templates/pages/services.html:38
+msgid "Behavioral Cooperation Prediction"
+msgstr ""
+
+#: app/templates/pages/services.html:39
+msgid ""
+"Identifies children who may be uncooperative or fearful during treatment,"
+" enabling better preparation and approach."
+msgstr ""
+
+#: app/templates/pages/services.html:48
+msgid "Dental Anxiety Severity Scoring"
+msgstr ""
+
+#: app/templates/pages/services.html:49
+msgid ""
+"Provides an estimated anxiety severity score to guide tailored care "
+"strategies and interventions."
+msgstr ""
+
+#: app/templates/pages/services.html:58
+msgid "BMI Behavioral Risk Classification"
+msgstr ""
+
+#: app/templates/pages/services.html:59
+msgid ""
+"Predicts a child's BMI group based on psychological and behavioral "
+"indicators for comprehensive care planning."
+msgstr ""
+
+#: app/templates/pages/services.html:68
+msgid "Cognitive Behavioral Insight & Feature Analysis"
+msgstr ""
+
+#: app/templates/pages/services.html:69
+msgid ""
+"Shows which behavioral and demographic factors most influence anxiety and"
+" cooperation patterns."
+msgstr ""
+
+#: app/templates/pages/services.html:78
+msgid "Behavioral Cluster Profiling"
+msgstr ""
+
+#: app/templates/pages/services.html:79
+msgid ""
+"Groups children into behavioral profiles to enable personalized treatment"
+" planning and care approaches."
+msgstr ""
+
+#: app/templates/pages/services.html:89
+msgid ""
+"Automatically identifies tooth decay using AI-powered image analysis to "
+"enable early and accurate dental care."
+msgstr ""
+

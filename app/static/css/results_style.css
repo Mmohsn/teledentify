@@ -1,0 +1,363 @@
+/* Modal styles for result popup */
+.result-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(61, 115, 92, 0.30);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.result-modal {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 40px rgba(61, 115, 92, 0.16);
+  padding: 2.5rem 2.2rem 2rem 2.2rem;
+  max-width: 420px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  position: relative;
+  border: 1.5px solid #D0E6DD;
+  animation: modalFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(60px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.result-modal h2 {
+  color: #3D735C;
+  font-size: 1.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.result-modal .result-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4a8a6e;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.result-modal .close-modal {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #3D735C;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.result-modal .close-modal:hover {
+  color: #e84a5f;
+}
+
+.result-modal .modal-action {
+  margin-top: 1.5rem;
+  background: #3D735C;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0.7rem 2.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.result-modal .modal-action:hover {
+  background: #4a8a6e;
+  transform: translateY(-1px);
+}
+
+/* RTL close button */
+html[dir="rtl"] .result-modal .close-modal {
+  right: auto;
+  left: 20px;
+}
+
+/* Semantic result coloring */
+.result-modal [data-result="low"],
+.result-modal [data-result="cooperative"] {
+  color: #3D735C;
+}
+
+.result-modal [data-result="high"],
+.result-modal [data-result="uncooperative"] {
+  color: #b85c00;
+}
+
+/* ── Caries Detection Results ─────────────────────────────── */
+
+/* Results header */
+.caries-results-header {
+    margin-bottom: 1.5rem;
+}
+.caries-results-header .caries-results-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: #eaf5f0;
+    border-radius: 50%;
+    margin-bottom: 0.8rem;
+}
+.caries-results-header h2 {
+    margin-bottom: 0.4rem;
+}
+.caries-results-header p {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Summary stats bar */
+.caries-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #f2f9f6 0%, #e4f0ea 100%);
+    border: 1px solid #d0e6dd;
+    border-radius: 14px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.caries-summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+.caries-summary-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #2a5c47;
+    line-height: 1;
+}
+.caries-summary-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7aad94;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.caries-summary-divider {
+    width: 1px;
+    height: 32px;
+    background: #c8e2d4;
+}
+
+/* 3-image results grid */
+.caries-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0 0 1.2rem;
+}
+.caries-result-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 0;
+    border: 1.5px solid #e0ede6;
+    text-align: center;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+.caries-result-card:hover {
+    box-shadow: 0 4px 16px rgba(61,115,92,0.1);
+}
+.caries-result-card-header {
+    padding: 0.8rem 0.8rem 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.caries-result-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.caries-result-badge--green {
+    background: #eaf5f0;
+    color: #3D735C;
+}
+.caries-result-badge--amber {
+    background: #fff4e6;
+    color: #b85c00;
+}
+.caries-result-badge--teal {
+    background: #e6f7f5;
+    color: #1a7a6d;
+}
+.caries-result-card h4 {
+    color: #2a5c47;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: left;
+}
+html[dir="rtl"] .caries-result-card h4 {
+    text-align: right;
+}
+.caries-result-img-wrap {
+    padding: 0 0.6rem;
+}
+.caries-result-img-wrap img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+}
+.caries-result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 0.7rem 0.8rem;
+    background: #fafdf9;
+    border-top: 1px solid #f0f5f2;
+}
+.caries-stat {
+    font-size: 0.8rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.caries-stat-num {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #3D735C;
+}
+
+/* No detections state */
+.caries-no-detections {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+.caries-no-detections-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: #eaf5f0;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+.caries-no-detections h3 {
+    color: #3D735C;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+.caries-no-detections p {
+    color: #888;
+    font-size: 0.92rem;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+/* Adaptive grid — auto-fit based on how many cards are shown */
+.caries-results-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Disclaimer */
+.caries-results-disclaimer {
+    font-size: 0.78rem;
+    color: #aaa;
+    text-align: center;
+    margin: 0;
+    padding-top: 0.5rem;
+}
+
+@media (max-width: 720px) {
+    .caries-results-grid {
+        grid-template-columns: 1fr;
+    }
+    .caries-summary-bar {
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+    }
+    .caries-summary-num {
+        font-size: 1.3rem;
+    }
+}
+
+/* ── Prediction history chips ──────────────────────────────── */
+.pred-chip {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin: 0.1rem 0.15rem;
+    white-space: nowrap;
+}
+.pred-chip--caries {
+    background: #fff4e6;
+    color: #b85c00;
+}
+.pred-chip--clean {
+    background: #eaf5f0;
+    color: #3D735C;
+}
+
+/* ── Prediction history download buttons ───────────────────── */
+.pred-dl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+.pred-dl-btn {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    background: #eaf5f0;
+    color: #3D735C;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.pred-dl-btn:hover {
+    background: #3D735C;
+    color: #fff;
+}
+
+/* ── Caries result modal download button ───────────────────── */
+.caries-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+    background: #eaf5f0;
+    color: #3D735C;
+    text-decoration: none;
+    border: 1px solid #c8e2d4;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 0.4rem;
+}
+.caries-download-btn:hover {
+    background: #3D735C;
+    color: #fff;
+}

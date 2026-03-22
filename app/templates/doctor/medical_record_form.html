@@ -1,0 +1,95 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+    {% if record %}{{ _('Edit Record') }}{% else %}{{ _('New Record') }}{% endif %}
+    — {{ patient.username }} — Teledentify
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <p class="admin-page-sub">
+                {% if record %}{{ _('Edit Medical Record') }}{% else %}{{ _('New Medical Record') }}{% endif %}
+            </p>
+        </div>
+        <a href="{{ url_for('admin.patient_records', patient_id=patient.id) if request.blueprint == 'admin' else url_for('doctor.medical_records', patient_id=patient.id) }}"
+           class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Records') }}
+        </a>
+    </div>
+
+    <!-- Admin tabs (only when accessed from admin blueprint) -->
+    {% if request.blueprint == 'admin' %}{% include 'admin/_tabs.html' %}{% endif %}
+
+    <!-- Patient tab navigation -->
+    {% include 'doctor/_patient_tabs.html' %}
+
+    <form method="POST"
+          action="{% if request.blueprint == 'admin' %}{% if record %}{{ url_for('admin.patient_edit_record', patient_id=patient.id, rid=record.id) }}{% else %}{{ url_for('admin.patient_new_record', patient_id=patient.id) }}{% endif %}{% else %}{% if record %}{{ url_for('doctor.edit_medical_record', patient_id=patient.id, rid=record.id) }}{% else %}{{ url_for('doctor.new_medical_record', patient_id=patient.id) }}{% endif %}{% endif %}"
+          enctype="multipart/form-data"
+          novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Card 1: Visit Info -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🗓️ {{ _('Visit Information') }}</h2>
+
+                <div class="profile-field">
+                    {{ form.visit_date.label }}
+                    {{ form.visit_date(class='profile-input' + (' input-error' if form.visit_date.errors else ''), type='date') }}
+                    {% if form.visit_date.errors %}
+                    <ul class="field-errors">{% for e in form.visit_date.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.attachment.label }}
+                    {{ form.attachment(class='profile-input') }}
+                    {% if record and record.attachment %}
+                    <small style="color:#666">
+                        {{ _('Current:') }}
+                        <a href="{{ url_for('admin.download_attachment', filename=record.attachment) if request.blueprint == 'admin' else url_for('doctor.download_attachment', filename=record.attachment) }}">{{ record.attachment }}</a>
+                    </small>
+                    {% endif %}
+                    {% if form.attachment.errors %}
+                    <ul class="field-errors">{% for e in form.attachment.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Card 2: Clinical Notes -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🦷 {{ _('Clinical Notes') }}</h2>
+
+                {% for field in [form.diagnosis, form.treatment, form.notes] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-input' + (' input-error' if field.errors else ''), rows=3, style='resize:vertical') }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

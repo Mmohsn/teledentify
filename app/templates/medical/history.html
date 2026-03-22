@@ -1,0 +1,93 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Medical History') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Medical History') }}</h1>
+            <p class="admin-page-sub">{{ _('Your systemic health information') }}</p>
+        </div>
+        {% if mh.updated_at %}
+        <span class="profile-updated">
+            {{ _('Last updated:') }} {{ mh.updated_at.strftime('%Y-%m-%d %H:%M') }}
+        </span>
+        {% endif %}
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'patient/_tabs.html' %}
+
+    <form method="POST" action="{{ url_for('medical.history') }}" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Birth & Development -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">{{ _('Birth & Development') }}</h2>
+
+                <div class="profile-field">
+                    {{ form.premature_birth.label }}
+                    {{ form.premature_birth(class='profile-select' + (' input-error' if form.premature_birth.errors else '')) }}
+                    {% if form.premature_birth.errors %}
+                    <ul class="field-errors">{% for e in form.premature_birth.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.mouth_breathing.label }}
+                    {{ form.mouth_breathing(class='profile-select' + (' input-error' if form.mouth_breathing.errors else '')) }}
+                    {% if form.mouth_breathing.errors %}
+                    <ul class="field-errors">{% for e in form.mouth_breathing.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Health Conditions -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">{{ _('Health Conditions') }}</h2>
+
+                <div class="profile-field">
+                    {{ form.systemic_disease.label }}
+                    {{ form.systemic_disease(class='profile-input' + (' input-error' if form.systemic_disease.errors else '')) }}
+                    {% if form.systemic_disease.errors %}
+                    <ul class="field-errors">{% for e in form.systemic_disease.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.medications_affecting_saliva.label }}
+                    {{ form.medications_affecting_saliva(class='profile-select' + (' input-error' if form.medications_affecting_saliva.errors else '')) }}
+                    {% if form.medications_affecting_saliva.errors %}
+                    <ul class="field-errors">{% for e in form.medications_affecting_saliva.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.special_healthcare_needs.label }}
+                    {{ form.special_healthcare_needs(class='profile-select' + (' input-error' if form.special_healthcare_needs.errors else '')) }}
+                    {% if form.special_healthcare_needs.errors %}
+                    <ul class="field-errors">{% for e in form.special_healthcare_needs.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

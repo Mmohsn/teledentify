@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m flask --app app translate compile)",
+      "Bash(pybabel compile:*)"
+    ]
+  }
+}

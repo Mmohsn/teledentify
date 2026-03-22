@@ -1,0 +1,312 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Caries Detection') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/forms_style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/results_style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/caries_page.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{# ════════════ HERO / UPLOAD SECTION ════════════ #}
+<section class="caries-hero">
+    <div class="caries-hero-inner">
+        <div class="caries-hero-text">
+            <span class="caries-badge">{{ _('AI-Powered') }}</span>
+            <h1>{{ _('Caries Detection') }}</h1>
+            <p>{{ _('Upload a dental photo and our AI will analyze it using three specialized models to detect caries, missing teeth, and fillings.') }}</p>
+            <div class="caries-features">
+                <div class="caries-feature">
+                    <span class="caries-feature-icon">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                    </span>
+                    <span>{{ _('Caries Detection') }}</span>
+                </div>
+                <div class="caries-feature">
+                    <span class="caries-feature-icon">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                    </span>
+                    <span>{{ _('Missing Teeth') }}</span>
+                </div>
+                <div class="caries-feature">
+                    <span class="caries-feature-icon">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                    </span>
+                    <span>{{ _('Filling Detection') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="caries-hero-upload">
+            <form class="caries-upload-form" id="cariesForm" action="{{ url_for('ai.caries_form') }}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="caries-dropzone" id="uploadZone">
+                    <div class="caries-dropzone-idle" id="dropzoneIdle">
+                        <div class="caries-dropzone-icon">
+                            <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="#3D735C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.25 16.5a4.5 4.5 0 00-1.41-8.775 5.25 5.25 0 10-9.94 2.1A3.75 3.75 0 009 18h9.75" stroke="#3D735C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="caries-dropzone-title">{{ _('Drop your dental image here') }}</span>
+                        <span class="caries-dropzone-sub">{{ _('or click to browse') }}</span>
+                        <span class="caries-dropzone-hint">{{ _('JPG or PNG, max 10 MB') }}</span>
+                    </div>
+                    <div class="caries-dropzone-preview" id="dropzonePreview">
+                        <img id="previewImg" alt="Preview">
+                        <div class="caries-preview-info">
+                            <span class="caries-preview-name" id="previewName"></span>
+                            <span class="caries-preview-size" id="previewSize"></span>
+                            <button type="button" class="caries-preview-change" id="changeBtn">{{ _('Change image') }}</button>
+                        </div>
+                    </div>
+                    <input type="file" name="image" id="caries-image" accept="image/jpeg,image/png" required>
+                </div>
+
+                <div class="caries-form-footer">
+                    <div class="g-recaptcha" data-sitekey="{{ SITE_KEY }}"></div>
+                    <button type="submit" class="caries-submit-btn" id="submitBtn">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        {{ _('Analyze Image') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{# ════════════ PHOTO INSTRUCTIONS ════════════ #}
+<section class="caries-instructions-section">
+    <div class="caries-instructions-header">
+        <span class="caries-badge caries-badge--light">{{ _('Guidelines') }}</span>
+        <h2>{{ _('Photo Instructions') }}</h2>
+        <p>{{ _('Follow these simple guidelines to capture clear dental photos for accurate assessment.') }}</p>
+    </div>
+
+    <div class="caries-instructions-grid">
+
+        {# ── Instruction 1 ─────────────────── #}
+        <div class="ci-card">
+            <div class="ci-card-num">01</div>
+            <div class="ci-card-body">
+                <h3>{{ _('Front Dental Photography') }}</h3>
+                <ul>
+                    <li>{{ _('Have the child sit on a stable chair in an upright position, with the head level and not tilted.') }}</li>
+                    <li>{{ _('Ask the child to pull the cheeks outward with their fingers from both sides if they can, or a parent or sibling may assist by gently pulling the cheeks with their fingers or any clean tool so that the front teeth appear clearly, as shown in the image.') }}</li>
+                    <li>{{ _('It is preferable for the person taking the photo to sit directly in front of the child at the same level.') }}</li>
+                    <li>{{ _('The phone camera lens should be aligned with the child\'s mouth and positioned at a distance of 10 to 15 cm.') }}</li>
+                </ul>
+            </div>
+            <div class="ci-card-images">
+                <img src="{{ url_for('static', filename='images/instructions/section1/front-photo-1.jpg') }}" alt="Front dental photography" loading="lazy">
+                <img src="{{ url_for('static', filename='images/instructions/section1/front-photo-2.jpg') }}" alt="Front dental photography demonstration" loading="lazy">
+            </div>
+        </div>
+
+        {# ── Instruction 2 ─────────────────── #}
+        <div class="ci-card">
+            <div class="ci-card-num">02</div>
+            <div class="ci-card-body">
+                <h3>{{ _('Side Dental Photography') }}</h3>
+                <ul>
+                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
+                    <li>{{ _('Ask the child to tilt their head toward the side that needs to be photographed, then pull the cheek on that side using their fingers if they can.') }}</li>
+                    <li>{{ _('A parent or sibling may help by pulling the cheek with their fingers or using a clean tool so the side teeth appear clearly, as shown in the images.') }}</li>
+                    <li>{{ _('The person taking the photo should sit directly in front of the child at the same level.') }}</li>
+                    <li>{{ _('The phone camera lens should be aligned with the tilted head and positioned at a distance of 10 to 15 cm.') }}</li>
+                </ul>
+            </div>
+            <div class="ci-card-images">
+                <img src="{{ url_for('static', filename='images/instructions/section2/Side Photo - Example 1.jpg') }}" alt="Side Photo - Example 1" loading="lazy">
+                <img src="{{ url_for('static', filename='images/instructions/section2/Side Photo - Example 2.jpg') }}" alt="Side Photo - Example 2" loading="lazy">
+            </div>
+        </div>
+
+        {# ── Instruction 3 ─────────────────── #}
+        <div class="ci-card">
+            <div class="ci-card-num">03</div>
+            <div class="ci-card-body">
+                <h3>{{ _('Upper Dental Photography') }}</h3>
+                <ul>
+                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
+                    <li>{{ _('Ask the child to tilt their head backward as much as possible, then place the tongue down without touching the upper teeth.') }}</li>
+                    <li>{{ _('The person taking the photo should position themselves above the child\'s head level.') }}</li>
+                    <li>{{ _('The phone camera lens should be angled downward to capture the upper teeth clearly.') }}</li>
+                    <li>{{ _('Maintain a distance of 10 to 15 cm from the mouth.') }}</li>
+                </ul>
+            </div>
+            <div class="ci-card-images">
+                <img src="{{ url_for('static', filename='images/instructions/section3/Upper Photo - Example 1.jpg') }}" alt="Upper Photo - Example 1" loading="lazy">
+                <img src="{{ url_for('static', filename='images/instructions/section3/Upper Photo - Example 2.jpg') }}" alt="Upper Photo - Example 2" loading="lazy">
+            </div>
+        </div>
+
+        {# ── Instruction 4 ─────────────────── #}
+        <div class="ci-card">
+            <div class="ci-card-num">04</div>
+            <div class="ci-card-body">
+                <h3>{{ _('Lower Dental Photography') }}</h3>
+                <ul>
+                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
+                    <li>{{ _('Ask the child to tilt their head forward slightly and open their mouth wide.') }}</li>
+                    <li>{{ _('The person taking the photo should position themselves below the child\'s head level.') }}</li>
+                    <li>{{ _('The phone camera lens should be angled upward to capture the lower teeth clearly.') }}</li>
+                    <li>{{ _('Maintain a distance of 10 to 15 cm from the mouth.') }}</li>
+                </ul>
+            </div>
+            <div class="ci-card-images">
+                <img src="{{ url_for('static', filename='images/instructions/section4/Lower Photo - Example 1.jpg') }}" alt="Lower Photo - Example 1" loading="lazy">
+                <img src="{{ url_for('static', filename='images/instructions/section4/Lower Photo - Example 2.jpg') }}" alt="Lower Photo - Example 2" loading="lazy">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{# ════════════ LOADING OVERLAY ════════════ #}
+<div id="loadingOverlay" class="caries-loading-overlay" style="display:none;">
+    <div class="caries-loading-card">
+        <div class="caries-loading-spinner">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="24" fill="none" stroke="#D0E6DD" stroke-width="4"/>
+                <circle cx="28" cy="28" r="24" fill="none" stroke="#3D735C" stroke-width="4" stroke-dasharray="100 51" stroke-linecap="round" class="caries-spinner-ring"/>
+            </svg>
+        </div>
+        <h3>{{ _('Analyzing your image') }}</h3>
+        <p>{{ _('Our AI models are processing your dental photo. This may take a moment...') }}</p>
+        <div class="caries-loading-steps">
+            <span class="caries-lstep active">{{ _('Uploading') }}</span>
+            <span class="caries-lstep">{{ _('Detecting Caries') }}</span>
+            <span class="caries-lstep">{{ _('Detecting Fillings') }}</span>
+            <span class="caries-lstep">{{ _('Finalizing') }}</span>
+        </div>
+    </div>
+</div>
+
+{# ════════════ RESULT MODAL ════════════ #}
+<div id="resultModalOverlay" class="result-modal-overlay" style="display:none;">
+    <div class="result-modal" id="resultModal" style="max-width:900px;width:92%;">
+        <button class="close-modal" onclick="closeResultModal()" aria-label="{{ _('Close') }}">&times;</button>
+        <div id="modalResultText"></div>
+        <button class="modal-action" onclick="closeResultModal()">{{ _('Close') }}</button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+const form = document.getElementById('cariesForm');
+const modalOverlay = document.getElementById('resultModalOverlay');
+const modalResultText = document.getElementById('modalResultText');
+const submitBtn = document.getElementById('submitBtn');
+const loadingOverlay = document.getElementById('loadingOverlay');
+const fileInput = document.getElementById('caries-image');
+const uploadZone = document.getElementById('uploadZone');
+const dropzoneIdle = document.getElementById('dropzoneIdle');
+const dropzonePreview = document.getElementById('dropzonePreview');
+const previewImg = document.getElementById('previewImg');
+const previewName = document.getElementById('previewName');
+const previewSize = document.getElementById('previewSize');
+const changeBtn = document.getElementById('changeBtn');
+
+/* ── Click to browse (only when no file selected) ─────── */
+dropzoneIdle.addEventListener('click', function() {
+    fileInput.click();
+});
+
+/* ── Image preview ─────────────────────────────────────── */
+fileInput.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+        var file = this.files[0];
+        previewImg.src = URL.createObjectURL(file);
+        previewName.textContent = file.name;
+        previewSize.textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+        uploadZone.classList.add('has-file');
+    }
+});
+
+changeBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    fileInput.value = '';
+    uploadZone.classList.remove('has-file');
+    fileInput.click();
+});
+
+/* ── Drag & drop ───────────────────────────────────────── */
+uploadZone.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    this.classList.add('dragover');
+});
+uploadZone.addEventListener('dragleave', function() {
+    this.classList.remove('dragover');
+});
+uploadZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    this.classList.remove('dragover');
+    if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        fileInput.dispatchEvent(new Event('change'));
+    }
+});
+
+/* ── Modal helpers ─────────────────────────────────────── */
+function closeResultModal() {
+    modalOverlay.style.display = 'none';
+}
+modalOverlay.addEventListener('click', function(e) {
+    if (e.target === modalOverlay) closeResultModal();
+});
+
+/* ── Loading step animation ────────────────────────────── */
+function animateLoadingSteps() {
+    const steps = document.querySelectorAll('.caries-lstep');
+    let idx = 0;
+    return setInterval(function() {
+        steps.forEach(function(s) { s.classList.remove('active'); });
+        idx = (idx + 1) % steps.length;
+        steps[idx].classList.add('active');
+    }, 2000);
+}
+
+/* ── Form submission via fetch ─────────────────────────── */
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!grecaptcha.getResponse()) {
+        alert("{{ _('Please complete the reCAPTCHA before submitting.') }}");
+        return;
+    }
+    if (!fileInput.files.length) {
+        alert("{{ _('Please select a dental image to analyze.') }}");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    loadingOverlay.style.display = 'flex';
+    var stepInterval = animateLoadingSteps();
+    const formData = new FormData(form);
+
+    fetch(form.action, { method: 'POST', body: formData })
+        .then(function(response) { return response.text(); })
+        .then(function(html) {
+            clearInterval(stepInterval);
+            modalResultText.innerHTML = html;
+            modalOverlay.style.display = 'flex';
+            submitBtn.disabled = false;
+            loadingOverlay.style.display = 'none';
+            grecaptcha.reset();
+        })
+        .catch(function() {
+            clearInterval(stepInterval);
+            modalResultText.textContent = "{{ _('An error occurred. Please try again.') }}";
+            modalOverlay.style.display = 'flex';
+            submitBtn.disabled = false;
+            loadingOverlay.style.display = 'none';
+            grecaptcha.reset();
+        });
+});
+</script>
+{% endblock %}

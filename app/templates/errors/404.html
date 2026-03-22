@@ -1,0 +1,28 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Page Not Found') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card pending-card">
+
+        <div class="pending-icon" aria-hidden="true">🦷</div>
+
+        <h2>{{ _('Page Not Found') }}</h2>
+        <p class="auth-subtitle">404</p>
+
+        <div class="pending-body">
+            <p>{{ _("The page you are looking for doesn't exist or has been moved.") }}</p>
+        </div>
+
+        <a href="{{ url_for('pages.index') }}" class="pending-back-btn">
+            ← {{ _('Back to Home') }}
+        </a>
+
+    </div>
+</div>
+{% endblock %}

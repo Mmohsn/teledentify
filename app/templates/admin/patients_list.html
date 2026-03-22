@@ -1,0 +1,537 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Patients') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Patients') }}</h1>
+            <p class="admin-page-sub">{{ _('All registered patients on the platform') }}</p>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'admin/_tabs.html' %}
+
+    {# ══ Patient Search & Filter toolbar ════════════════════ #}
+    <div class="pts-toolbar">
+
+        <div class="pts-toolbar__header">
+            <div class="pts-toolbar__title">
+                <span class="pts-toolbar__icon" aria-hidden="true">
+                    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                        <circle cx="11" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M3 19c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <div>
+                    <h2 class="pts-toolbar__heading">{{ _('Patients') }}</h2>
+                    {% if pagination %}
+                    <span class="pts-toolbar__count">
+                        {{ pagination.total }} {{ _('patient') if pagination.total == 1 else _('patients') }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# dq_doc = sticky doctor_id param; dq = all sticky params (doctor + unassigned) #}
+        {% set dq_doc = ('&doctor_id=' ~ doctor_id) if doctor_id else '' %}
+        {% set dq = dq_doc ~ ('&unassigned=1' if unassigned else '') %}
+
+        <form method="GET" action="" class="pts-form">
+            {% if doctor_id %}<input type="hidden" name="doctor_id" value="{{ doctor_id }}">{% endif %}
+            <div class="pts-search-bar">
+                <div class="pts-search-field">
+                    <svg class="pts-search-field__icon" viewBox="0 0 20 20" fill="none"
+                         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M13.5 13.5l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" name="search" value="{{ search }}"
+                           class="pts-search-field__input"
+                           placeholder="{{ _('Search by name or email…') }}"
+                           autocomplete="off" spellcheck="false">
+                    {% if search %}
+                    <a href="?date_filter={{ date_filter }}&sort={{ sort }}{{ dq }}"
+                       class="pts-search-field__clear" title="{{ _('Clear') }}" aria-label="{{ _('Clear search') }}">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="11" height="11">
+                            <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </div>
+                <button type="submit" class="pts-search-btn">{{ _('Search') }}</button>
+            </div>
+
+            <div class="pts-controls">
+                <div class="pts-filter-group">
+                    <span class="pts-filter-group__label">
+                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true">
+                            <path d="M2 4h12M5 8h6M8 12h0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        {{ _('Joined') }}
+                    </span>
+                    <div class="pts-tabs" role="group">
+                        <a href="?search={{ search|urlencode }}&sort={{ sort }}{{ dq }}"
+                           class="pts-tab {% if not date_filter %}pts-tab--active{% endif %}">{{ _('All time') }}</a>
+                        <a href="?search={{ search|urlencode }}&date_filter=7d&sort={{ sort }}{{ dq }}"
+                           class="pts-tab {% if date_filter == '7d' %}pts-tab--active{% endif %}">{{ _('Last 7 days') }}</a>
+                        <a href="?search={{ search|urlencode }}&date_filter=30d&sort={{ sort }}{{ dq }}"
+                           class="pts-tab {% if date_filter == '30d' %}pts-tab--active{% endif %}">{{ _('Last 30 days') }}</a>
+                    </div>
+                </div>
+
+                <div class="pts-filter-group">
+                    <span class="pts-filter-group__label">
+                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true">
+                            <circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        {{ _('Doctor') }}
+                    </span>
+                    <div class="pts-tabs" role="group">
+                        <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}{{ dq_doc }}"
+                           class="pts-tab {% if not unassigned %}pts-tab--active{% endif %}">{{ _('All') }}</a>
+                        <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}&unassigned=1{{ dq_doc }}"
+                           class="pts-tab {% if unassigned %}pts-tab--active{% endif %}">{{ _('Unassigned') }}</a>
+                    </div>
+                </div>
+
+                <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={% if sort == 'asc' %}desc{% else %}asc{% endif %}{{ dq }}"
+                   class="pts-sort-btn">
+                    {% if sort == 'asc' %}
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true">
+                        <path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ _('Oldest first') }}
+                    {% else %}
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true">
+                        <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ _('Newest first') }}
+                    {% endif %}
+                </a>
+            </div>
+        </form>
+
+        {% if search or date_filter or doctor_id or unassigned %}
+        <div class="pts-active-tags">
+            <span class="pts-active-tags__label">{{ _('Active filters') }}</span>
+            {% if doctor %}
+            <span class="pts-tag pts-tag--doctor">
+                <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="10" height="10" aria-hidden="true">
+                    <circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M1 11c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                {{ _('Dr.') }} {{ doctor.username }}
+                <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}{{ '&unassigned=1' if unassigned else '' }}" class="pts-tag__remove" aria-label="{{ _('Remove') }}">&#x2715;</a>
+            </span>
+            {% endif %}
+            {% if unassigned %}
+            <span class="pts-tag pts-tag--unassigned">
+                <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="10" height="10" aria-hidden="true">
+                    <circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M1 11c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M9 9l2 2M11 9l-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                {{ _('Unassigned only') }}
+                <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}{{ dq_doc }}" class="pts-tag__remove" aria-label="{{ _('Remove') }}">&#x2715;</a>
+            </span>
+            {% endif %}
+            {% if search %}
+            <span class="pts-tag">
+                <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="10" height="10" aria-hidden="true">
+                    <circle cx="5" cy="5" r="3.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M8 8l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                &ldquo;{{ search }}&rdquo;
+                <a href="?date_filter={{ date_filter }}&sort={{ sort }}{{ dq }}" class="pts-tag__remove" aria-label="{{ _('Remove') }}">&#x2715;</a>
+            </span>
+            {% endif %}
+            {% if date_filter %}
+            <span class="pts-tag pts-tag--date">
+                <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="10" height="10" aria-hidden="true">
+                    <rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                {% if date_filter == '7d' %}{{ _('Last 7 days') }}{% else %}{{ _('Last 30 days') }}{% endif %}
+                <a href="?search={{ search|urlencode }}&sort={{ sort }}{{ dq }}" class="pts-tag__remove" aria-label="{{ _('Remove') }}">&#x2715;</a>
+            </span>
+            {% endif %}
+            <a href="{{ url_for('admin.patients_list') }}" class="pts-clear-all">{{ _('Clear all') }}</a>
+        </div>
+        {% endif %}
+
+    </div>{# /pts-toolbar #}
+
+    {% if pagination.items %}
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{{ _('Username') }}</th>
+                    <th>{{ _('Email') }}</th>
+                    <th>{{ _('Assigned Doctor') }}</th>
+                    <th>{{ _('Predictions') }}</th>
+                    <th>{{ _('Registered At') }}</th>
+                    <th>{{ _('Actions') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in pagination.items %}
+                <tr>
+                    <td class="td-num">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
+                    <td class="td-name">
+                        <span class="doctor-avatar">🧑</span>
+                        {{ patient.username }}
+                        {% if not patient.is_active %}
+                        <span class="status-pill status-pill--suspended">{{ _('Suspended') }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="td-email">{{ patient.email }}</td>
+                    <td>
+                        {% if patient.doctor %}
+                        <span class="td-doctor">🩺 {{ _('Dr.') }} {{ patient.doctor.username }}</span>
+                        {% else %}
+                        <span class="td-unassigned">—</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="pred-badge">{{ patient.predictions | length }}</span>
+                    </td>
+                    <td class="td-date">{{ patient.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td class="td-actions">
+                        <div class="action-menu">
+                            <button type="button" class="action-menu__trigger" aria-label="{{ _('Actions') }}" aria-haspopup="true">
+                                <svg viewBox="0 0 4 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="4" height="18" aria-hidden="true">
+                                    <circle cx="2" cy="2"  r="2"/>
+                                    <circle cx="2" cy="9"  r="2"/>
+                                    <circle cx="2" cy="16" r="2"/>
+                                </svg>
+                            </button>
+                            <div class="action-menu__dropdown">
+                                <a href="{{ url_for('admin.patient_profile', patient_id=patient.id) }}"
+                                   class="action-menu__item action-menu__item--view">
+                                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    {{ _('View Profile') }}
+                                </a>
+                                <div class="action-menu__divider"></div>
+                                <button type="button" class="action-menu__item action-menu__item--reassign"
+                                        data-reassign-trigger
+                                        data-patient-id="{{ patient.id }}"
+                                        data-patient-name="{{ patient.username }}"
+                                        data-reassign-url="{{ url_for('admin.reassign_patient', patient_id=patient.id) }}"
+                                        data-current-doctor="{{ patient.doctor.username if patient.doctor else '' }}">
+                                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 4V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    {{ _('Reassign Doctor') }}
+                                </button>
+                                <div class="action-menu__divider"></div>
+                                <form method="POST" action="{{ url_for('admin.toggle_status', user_id=patient.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    {% if patient.is_active %}
+                                    <button type="submit" class="action-menu__item action-menu__item--warn">
+                                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                        {{ _('Suspend') }}
+                                    </button>
+                                    {% else %}
+                                    <button type="submit" class="action-menu__item action-menu__item--success">
+                                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        {{ _('Activate') }}
+                                    </button>
+                                    {% endif %}
+                                </form>
+                                <div class="action-menu__divider"></div>
+                                <button type="button" class="action-menu__item action-menu__item--warn"
+                                        data-reset-trigger
+                                        data-username="{{ patient.username }}"
+                                        data-reset-url="{{ url_for('admin.reset_password', user_id=patient.id) }}">
+                                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    {{ _('Reset Password') }}
+                                </button>
+                                <div class="action-menu__divider"></div>
+                                <button type="button" class="action-menu__item action-menu__item--danger"
+                                        data-delete-trigger
+                                        data-username="{{ patient.username }}"
+                                        data-user-id="{{ patient.id }}"
+                                        data-delete-url="{{ url_for('admin.delete_user', user_id=patient.id) }}">
+                                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M2 4h12M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M6 7v5M10 7v5M3 4l1 9a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    {{ _('Delete Account') }}
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if pagination.pages > 1 %}
+    <div class="pagination-nav">
+        {% if pagination.has_prev %}
+        <a href="?page={{ pagination.prev_num }}&search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}{{ dq }}"
+           class="admin-btn admin-btn--outline">‹ {{ _('Previous') }}</a>
+        {% endif %}
+        <span class="pagination-info">{{ _('Page') }} {{ pagination.page }} / {{ pagination.pages }} &nbsp;({{ pagination.total }} {{ _('total') }})</span>
+        {% if pagination.has_next %}
+        <a href="?page={{ pagination.next_num }}&search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}{{ dq }}"
+           class="admin-btn admin-btn--outline">{{ _('Next') }} ›</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="admin-empty">
+        <div class="admin-empty-icon">👥</div>
+        {% if search or date_filter or doctor_id or unassigned %}
+        <h3>{{ _('No patients match your search') }}</h3>
+        <p><a href="{{ url_for('admin.patients_list') }}" class="admin-btn admin-btn--outline">{{ _('Clear filters') }}</a></p>
+        {% else %}
+        <h3>{{ _('No Patients Yet') }}</h3>
+        <p>{{ _('No patients have registered on the platform yet.') }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+{# ── Reset password confirmation modal ── #}
+<dialog id="reset-modal" class="reset-modal">
+    <div class="reset-modal__header">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="10" cy="14" r="1.2" fill="currentColor"/>
+        </svg>
+        {{ _('Reset Password') }}
+    </div>
+    <div class="reset-modal__body">
+        <p>{{ _('You are about to reset the password for') }} <strong id="reset-modal-username" class="reset-modal__name"></strong>.</p>
+        <ul class="reset-modal__effects">
+            <li>{{ _('Their current password will stop working immediately.') }}</li>
+            <li>{{ _('A one-time temporary password will be generated and shown to you.') }}</li>
+            <li>{{ _('They will be forced to set a new password on next login.') }}</li>
+        </ul>
+        <p class="reset-modal__note">{{ _('You must share the temporary password with the user yourself — it will not be emailed automatically.') }}</p>
+    </div>
+    <form method="POST" id="reset-modal-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="reset-modal__footer">
+            <button type="button" id="reset-modal-cancel" class="delete-modal__btn delete-modal__btn--cancel">
+                {{ _('Cancel') }}
+            </button>
+            <button type="submit" class="delete-modal__btn reset-modal__btn--confirm">
+                {{ _('Yes, Reset Password') }}
+            </button>
+        </div>
+    </form>
+</dialog>
+
+{# ── Reassign Doctor modal ── #}
+<dialog id="reassign-modal" class="reassign-modal">
+    <div class="reassign-modal__header">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true">
+            <path d="M3 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        {{ _('Reassign Doctor') }}
+    </div>
+    <div class="reassign-modal__body">
+        <p>{{ _('Reassign') }} <strong id="reassign-patient-name"></strong> {{ _('to a different doctor.') }}</p>
+        <p id="reassign-current-doctor" class="reassign-modal__current"></p>
+        <label class="reassign-modal__label" for="reassign-select">{{ _('Select Doctor') }}</label>
+        <select id="reassign-select" name="doctor_id" class="reassign-modal__select">
+            <option value="">— {{ _('Unassign (no doctor)') }} —</option>
+            {% for doc in all_doctors %}
+            <option value="{{ doc.id }}">Dr. {{ doc.username }} ({{ doc.email }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <form method="POST" id="reassign-modal-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="doctor_id" id="reassign-hidden-doctor">
+        <div class="reassign-modal__footer">
+            <button type="button" id="reassign-modal-cancel" class="delete-modal__btn delete-modal__btn--cancel">
+                {{ _('Cancel') }}
+            </button>
+            <button type="submit" id="reassign-modal-submit" class="delete-modal__btn reassign-modal__btn--confirm">
+                {{ _('Reassign') }}
+            </button>
+        </div>
+    </form>
+</dialog>
+
+{# ── Shared delete confirmation modal ── #}
+<dialog id="delete-modal" class="delete-modal">
+    <div class="delete-modal__header">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true">
+            <path d="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        {{ _('Delete Account') }}
+    </div>
+    <div class="delete-modal__body">
+        <p>{{ _('This action is permanent and cannot be undone. All data for this account will be deleted.') }}</p>
+        <p class="delete-modal__instruction">{{ _('Type') }} <strong id="delete-modal-username" class="delete-modal__name"></strong> {{ _('to confirm') }}:</p>
+        <input type="text" id="delete-modal-input" class="delete-modal__input"
+               autocomplete="off" spellcheck="false">
+    </div>
+    <form method="POST" id="delete-modal-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="confirm_username" id="delete-modal-hidden">
+        <div class="delete-modal__footer">
+            <button type="button" id="delete-modal-cancel" class="delete-modal__btn delete-modal__btn--cancel">
+                {{ _('Cancel') }}
+            </button>
+            <button type="submit" id="delete-modal-submit" class="delete-modal__btn delete-modal__btn--confirm" disabled>
+                {{ _('Delete Permanently') }}
+            </button>
+        </div>
+    </form>
+</dialog>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var openDropdown = null;
+    function closeAll() {
+        if (openDropdown) { openDropdown.classList.remove('is-open'); openDropdown = null; }
+    }
+    document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.action-menu__trigger');
+        if (trigger) {
+            e.stopPropagation();
+            var dropdown = trigger.parentElement.querySelector('.action-menu__dropdown');
+            var isOpen = dropdown.classList.contains('is-open');
+            closeAll();
+            if (!isOpen) {
+                var rect = trigger.getBoundingClientRect();
+                dropdown.style.top  = (rect.bottom + 6) + 'px';
+                dropdown.style.left = (rect.right - 210) + 'px';
+                dropdown.classList.add('is-open');
+                openDropdown = dropdown;
+                if (parseFloat(dropdown.style.left) < 8) { dropdown.style.left = '8px'; }
+            }
+        } else if (!e.target.closest('.action-menu__dropdown')) {
+            closeAll();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAll();
+            document.getElementById('delete-modal').close();
+            document.getElementById('reassign-modal').close();
+            document.getElementById('reset-modal').close();
+        }
+    });
+
+    // ── Reset-password modal ───────────────────────────────────
+    var resetModal = document.getElementById('reset-modal');
+    var resetForm  = document.getElementById('reset-modal-form');
+    var resetName  = document.getElementById('reset-modal-username');
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-reset-trigger]');
+        if (!btn) return;
+        closeAll();
+        resetName.textContent = btn.dataset.username;
+        resetForm.action      = btn.dataset.resetUrl;
+        resetModal.showModal();
+    });
+    document.getElementById('reset-modal-cancel').addEventListener('click', function () { resetModal.close(); });
+    resetModal.addEventListener('click', function (e) { if (e.target === resetModal) resetModal.close(); });
+
+    // ── Copy temp-password button ──────────────────────────────
+    var pwdCode = document.querySelector('.flash-pwd__code');
+    if (pwdCode) {
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'flash-pwd__copy';
+        copyBtn.textContent = '{{ _("Copy") }}';
+        copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(pwdCode.textContent.trim()).then(function () {
+                copyBtn.textContent = '✓ {{ _("Copied!") }}';
+                copyBtn.classList.add('flash-pwd__copy--done');
+                setTimeout(function () {
+                    copyBtn.textContent = '{{ _("Copy") }}';
+                    copyBtn.classList.remove('flash-pwd__copy--done');
+                }, 2500);
+            });
+        });
+        pwdCode.insertAdjacentElement('afterend', copyBtn);
+    }
+
+    // ── Reassign Doctor modal ──────────────────────────────────
+    var reassignModal       = document.getElementById('reassign-modal');
+    var reassignForm        = document.getElementById('reassign-modal-form');
+    var reassignSelect      = document.getElementById('reassign-select');
+    var reassignHidden      = document.getElementById('reassign-hidden-doctor');
+    var reassignPatientName = document.getElementById('reassign-patient-name');
+    var reassignCurrentDoc  = document.getElementById('reassign-current-doctor');
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-reassign-trigger]');
+        if (!btn) return;
+        closeAll();
+        reassignPatientName.textContent = btn.dataset.patientName;
+        reassignForm.action = btn.dataset.reassignUrl;
+        var cur = btn.dataset.currentDoctor;
+        reassignCurrentDoc.textContent = cur
+            ? ('{{ _("Currently assigned to") }}' + ': Dr. ' + cur)
+            : '{{ _("Currently unassigned") }}';
+        reassignSelect.value = '';
+        reassignHidden.value = '';
+        reassignModal.showModal();
+        reassignSelect.focus();
+    });
+
+    reassignSelect.addEventListener('change', function () {
+        reassignHidden.value = this.value;
+    });
+
+    document.getElementById('reassign-modal-cancel').addEventListener('click', function () { reassignModal.close(); });
+    reassignModal.addEventListener('click', function (e) { if (e.target === reassignModal) reassignModal.close(); });
+
+    // ── Delete modal ───────────────────────────────────────────
+    var modal       = document.getElementById('delete-modal');
+    var modalInput  = document.getElementById('delete-modal-input');
+    var modalHidden = document.getElementById('delete-modal-hidden');
+    var modalSubmit = document.getElementById('delete-modal-submit');
+    var modalName   = document.getElementById('delete-modal-username');
+    var modalForm   = document.getElementById('delete-modal-form');
+    function updateDeleteSubmit() {
+        var usernameMatch = modalInput.value === modalName.textContent;
+        modalSubmit.disabled = !usernameMatch;
+        modalHidden.value = usernameMatch ? modalInput.value : '';
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delete-trigger]');
+        if (!btn) return;
+        closeAll();
+        modalName.textContent  = btn.dataset.username;
+        modalForm.action       = btn.dataset.deleteUrl;
+        modalInput.value       = '';
+        modalHidden.value      = '';
+        modalSubmit.disabled   = true;
+        modal.showModal();
+        modalInput.focus();
+    });
+
+    modalInput.addEventListener('input', updateDeleteSubmit);
+
+    document.getElementById('delete-modal-cancel').addEventListener('click', function () { modal.close(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+})();
+</script>
+{% endblock %}

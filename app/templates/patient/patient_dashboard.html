@@ -1,0 +1,456 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('My Dashboard') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   MY DOCTOR CARD
+   ══════════════════════════════════════════════════════════════ */
+.mdc-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1.5px solid #e0ede6;
+    box-shadow: 0 4px 20px rgba(61,115,92,.09);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+/* ── Hero: avatar lives INSIDE the gradient — no overlap tricks ── */
+.mdc-hero {
+    background: linear-gradient(135deg, #2d5e47 0%, #3D735C 55%, #58a07a 100%);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+.mdc-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.85);
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    background: rgba(255,255,255,.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.mdc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mdc-hero-info  { flex: 1; min-width: 0; }
+.mdc-hero-name  { font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1.2; }
+.mdc-hero-spec  {
+    display: inline-block;
+    font-size: .79rem;
+    font-weight: 700;
+    background: rgba(255,255,255,.2);
+    color: #fff;
+    border-radius: 20px;
+    padding: .18rem .7rem;
+    margin-top: .3rem;
+}
+.mdc-hero-exp { font-size: .78rem; color: rgba(255,255,255,.7); margin-top: .25rem; }
+
+/* ── Body: hospital, rating, actions ─────────────────────────── */
+.mdc-body {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.1rem 1.8rem 1.4rem;
+    flex-wrap: wrap;
+}
+.mdc-meta { flex: 1; min-width: 160px; }
+.mdc-hospital {
+    font-size: .83rem;
+    color: #888;
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+}
+.mdc-rating       { display: flex; align-items: center; gap: .45rem; }
+.mdc-stars        { color: #f4a200; letter-spacing: 1px; font-size: .95rem; }
+.mdc-rating-val   { font-weight: 700; font-size: .88rem; color: #444; }
+.mdc-rating-count { font-size: .75rem; color: #bbb; }
+.mdc-no-rating    { font-size: .8rem; color: #ccc; font-style: italic; }
+
+.mdc-actions {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+.mdc-actions .admin-btn {
+    border-radius: 12px !important;
+    font-size: .87rem;
+    padding: .55rem 1.1rem !important;
+}
+.mdc-leave-btn {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: .2rem .5rem;
+    transition: color .15s;
+}
+.mdc-leave-btn:hover { color: #922b21; }
+
+/* ── Next appointment strip ───────────────────────────────────── */
+.mdc-next-appt {
+    margin: 0 1.4rem 1.4rem;
+    background: linear-gradient(90deg, #fff8e1, #fffdf4);
+    border: 1.5px solid #ffe082;
+    border-radius: 14px;
+    padding: .85rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    flex-wrap: wrap;
+}
+.mdc-next-icon  { font-size: 1.5rem; flex-shrink: 0; }
+.mdc-next-body  { flex: 1; min-width: 0; }
+.mdc-next-label {
+    font-size: .75rem;
+    font-weight: 700;
+    color: #b07000;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: .15rem;
+}
+.mdc-next-date { font-size: .95rem; font-weight: 700; color: #1a2e25; }
+.mdc-next-link {
+    font-size: .83rem;
+    font-weight: 700;
+    color: #3D735C;
+    text-decoration: none;
+    border: 1.5px solid #3D735C;
+    border-radius: 10px;
+    padding: .35rem .85rem;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+}
+.mdc-next-link:hover { background: #3D735C; color: #fff; }
+
+/* ── Empty state (no doctor assigned) ────────────────────────── */
+.mdc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    gap: .6rem;
+}
+.mdc-empty-icon { font-size: 3rem; }
+.mdc-empty h3   { font-size: 1.05rem; color: #1a2e25; margin: 0; font-weight: 700; }
+.mdc-empty p    { font-size: .88rem; color: #888; margin: 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('My Dashboard') }}</h1>
+            <p class="admin-page-sub">{{ _('Welcome back,') }} <strong>{{ current_user.username }}</strong></p>
+        </div>
+        <div class="admin-header-actions">
+            <a href="{{ url_for('pages.services') }}" class="admin-btn admin-btn--primary">
+                {{ _('Get Your Assessment Now') }}
+            </a>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'patient/_tabs.html' %}
+
+    <!-- Appointment status notifications -->
+    {% for appt in appt_notifications %}
+    {% if appt.status == 'confirmed' %}
+    <div class="patient-notif patient-notif--approved">
+        <span class="patient-notif-icon">✅</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Appointment Confirmed!') }}</strong>
+            {{ _('Your appointment on %(date)s at %(time)s has been confirmed by your doctor.',
+                 date=appt.slot_date.strftime('%d %b %Y'), time=appt.slot_time) }}
+            <a href="{{ url_for('patient.book_appointment_page') }}" style="margin-inline-start:.4rem">
+                {{ _('View appointments') }} →
+            </a>
+        </div>
+    </div>
+    {% elif appt.status == 'cancelled' %}
+    <div class="patient-notif patient-notif--rejected">
+        <span class="patient-notif-icon">❌</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Appointment Declined') }}</strong>
+            {{ _('Your appointment request for %(date)s at %(time)s was declined.',
+                 date=appt.slot_date.strftime('%d %b %Y'), time=appt.slot_time) }}
+        </div>
+    </div>
+    {% elif appt.status == 'visited' %}
+    <div class="patient-notif patient-notif--approved">
+        <span class="patient-notif-icon">⭐</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Appointment Visited!') }}</strong>
+            {{ _('Your appointment on %(date)s has been marked as visited.',
+                 date=appt.slot_date.strftime('%d %b %Y')) }}
+            {% if current_user.doctor_id %}
+            <a href="{{ url_for('patient.doctor_public_profile', doctor_id=appt.doctor_id) }}"
+               style="margin-inline-start:.4rem">
+                ⭐ {{ _('Rate your doctor') }} →
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% elif appt.status == 'not_visited' %}
+    <div class="patient-notif" style="background:#fafafa;border:1.5px solid #e0e0e0;border-radius:12px;display:flex;align-items:flex-start;gap:.75rem;padding:.9rem 1.1rem;margin-bottom:.75rem">
+        <span class="patient-notif-icon">⚪</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Appointment Not Attended') }}</strong>
+            {{ _('Your appointment on %(date)s was marked as not attended.',
+                 date=appt.slot_date.strftime('%d %b %Y')) }}
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <!-- Join-request notifications -->
+    {% for notif in notifications %}
+    {% if notif.status == 'approved' %}
+    <div class="patient-notif patient-notif--approved">
+        <span class="patient-notif-icon">🎉</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Request Approved!') }}</strong>
+            {{ _('Dr. %(name)s has accepted your join request. You are now connected!', name=notif.doctor.username) }}
+        </div>
+    </div>
+    {% elif notif.status == 'rejected' %}
+    <div class="patient-notif patient-notif--rejected">
+        <span class="patient-notif-icon">ℹ️</span>
+        <div class="patient-notif-body">
+            <strong>{{ _('Request Update') }}</strong>
+            {{ _('Dr. %(name)s was unable to accept your request at this time. You can browse other doctors.', name=notif.doctor.username) }}
+            <a href="{{ url_for('patient.doctors_list') }}" style="margin-inline-start:.4rem">
+                {{ _('Find another doctor') }} →
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <!-- Stats row -->
+    <section class="admin-stats-grid">
+        <div class="stat-card stat-card--predictions">
+            <div class="stat-icon">🦷</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ predictions | length }}</span>
+                <span class="stat-label">{{ _('My Predictions') }}</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── My Doctor ───────────────────────────────────────── -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('My Doctor') }}</h2>
+
+        {% if doctor %}
+        <div class="mdc-card">
+
+            <!-- Hero: avatar + name + specialty inside gradient -->
+            <div class="mdc-hero">
+                <div class="mdc-avatar">
+                    {% if doctor_profile and doctor_profile.profile_picture %}
+                    <img src="{{ url_for('doctor.serve_profile_picture', filename=doctor_profile.profile_picture) }}"
+                         alt="{{ (doctor_profile.full_name or doctor.username) }}">
+                    {% else %}🩺{% endif %}
+                </div>
+                <div class="mdc-hero-info">
+                    <div class="mdc-hero-name">
+                        {{ _('Dr.') }} {{ (doctor_profile.full_name if doctor_profile and doctor_profile.full_name) or doctor.username }}
+                    </div>
+                    {% if doctor_profile and doctor_profile.specialty %}
+                    <span class="mdc-hero-spec">{{ _(doctor_profile.specialty) }}</span>
+                    {% endif %}
+                    {% if doctor_profile and doctor_profile.years_of_experience %}
+                    <div class="mdc-hero-exp">🏅 {{ doctor_profile.years_of_experience }}+ {{ _('yrs experience') }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if not doctor.is_active %}
+            <div style="
+                background: rgba(239,68,68,0.1);
+                border: 1px solid rgba(239,68,68,0.3);
+                border-radius: 8px;
+                padding: .6rem 1rem;
+                font-size: .85rem;
+                color: #fca5a5;
+                display: flex;
+                align-items: center;
+                gap: .5rem;
+                margin: .5rem 0;
+            ">
+                🔴 {{ _('Your doctor is currently unavailable. Appointment booking is disabled until they return.') }}
+            </div>
+            {% endif %}
+
+            <!-- Body: hospital + rating on left, actions on right -->
+            <div class="mdc-body">
+                <div class="mdc-meta">
+                    {% if doctor_profile and doctor_profile.hospital_name %}
+                    <div class="mdc-hospital">🏥 {{ doctor_profile.hospital_name }}</div>
+                    {% endif %}
+                    {% if doctor_profile and doctor_profile.review_count %}
+                    <div class="mdc-rating">
+                        <span class="mdc-stars">
+                            {% for i in range(1,6) %}
+                            {% if i <= doctor_profile.average_rating|int %}★{% elif (i - doctor_profile.average_rating) < 1 %}<span style="opacity:.55">★</span>{% else %}☆{% endif %}
+                            {% endfor %}
+                        </span>
+                        <span class="mdc-rating-val">{{ "%.1f"|format(doctor_profile.average_rating) }}</span>
+                        <span class="mdc-rating-count">({{ doctor_profile.review_count }} {{ _('reviews') }})</span>
+                    </div>
+                    {% else %}
+                    <div class="mdc-no-rating">{{ _('No ratings yet') }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mdc-actions">
+                    <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
+                       class="admin-btn admin-btn--outline">
+                        👤 {{ _('View Profile') }}
+                    </a>
+                    {% if doctor.is_active %}
+                    <a href="{{ url_for('patient.book_appointment_page') }}"
+                       class="admin-btn admin-btn--primary">
+                        📅 {{ _('Book Appointment') }}
+                    </a>
+                    {% else %}
+                    <button type="button" disabled
+                            class="admin-btn admin-btn--primary"
+                            style="opacity:.45;cursor:not-allowed"
+                            title="{{ _('Your doctor is currently unavailable') }}">
+                        📅 {{ _('Book Appointment') }}
+                    </button>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('patient.leave_doctor') }}" style="margin:0"
+                          onsubmit="return confirm('{{ _('Leave this doctor\'s practice? Your upcoming appointments will be cancelled and you will need to re-apply to see a doctor.') }}')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="mdc-leave-btn">
+                            🚪 {{ _('Leave Doctor') }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Next appointment strip -->
+            {% if upcoming_appointments %}
+            {% set next_appt = upcoming_appointments[0] %}
+            <div class="mdc-next-appt">
+                <div class="mdc-next-icon">📅</div>
+                <div class="mdc-next-body">
+                    <div class="mdc-next-label">{{ _('Next Appointment') }}</div>
+                    <div class="mdc-next-date">
+                        {{ next_appt.slot_date.strftime('%A, %d %b %Y') }} {{ _('at') }} {{ next_appt.slot_time }}
+                        {% if next_appt.status == 'pending' %}
+                        <span style="font-size:.78rem;font-weight:700;color:#e65100"> — ⏳ {{ _('Pending Approval') }}</span>
+                        {% elif next_appt.status == 'confirmed' %}
+                        <span style="font-size:.78rem;font-weight:700;color:#1565c0"> — ✅ {{ _('Confirmed') }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if doctor.is_active %}
+                <a href="{{ url_for('patient.book_appointment_page') }}" class="mdc-next-link">
+                    {{ _('Manage') }} →
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+        </div><!-- /.mdc-card -->
+
+        {% else %}
+        <div class="mdc-card">
+            <div class="mdc-empty">
+                <div class="mdc-empty-icon">🩺</div>
+                <h3>{{ _('No Doctor Assigned Yet') }}</h3>
+                <p>{{ _('Browse our specialists and send a join request to get started.') }}</p>
+                <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--primary" style="margin-top:.6rem">
+                    🔍 {{ _('Find a Doctor') }}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+    </section>
+
+    <!-- Prediction history -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Prediction History') }}</h2>
+
+        {% if predictions %}
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ _('Service') }}</th>
+                        <th>{{ _('Result') }}</th>
+                        <th>{{ _('Date') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in predictions %}
+                    <tr>
+                        <td class="td-num">{{ loop.index }}</td>
+                        <td>
+                            <span class="service-badge service-badge--{{ pred.service_type }}">
+                                {% if pred.service_type == 'anxiety' %}😰 {{ _('Dental Anxiety') }}
+                                {% elif pred.service_type == 'behavior' %}🧒 {{ _('Behavior') }}
+                                {% elif pred.service_type == 'caries' %}🦷 {{ _('Caries Detection') }}
+                                {% else %}{{ pred.service_type }}{% endif %}
+                            </span>
+                        </td>
+                        <td class="td-result">
+                            {% if pred.service_type == 'caries' %}
+                                {% set ns = namespace(any_found=false) %}
+                                {% for part in pred.result_label.split(', ') %}
+                                    {% set kv = part.split(': ') %}
+                                    {% if kv|length == 2 and kv[1]|int > 0 %}
+                                        {% set ns.any_found = true %}
+                                        <span class="pred-chip pred-chip--caries">{{ kv[0] }}: {{ kv[1] }}</span>
+                                    {% endif %}
+                                {% endfor %}
+                                {% if not ns.any_found %}<span class="pred-chip pred-chip--clean">{{ _('No Issues') }}</span>{% endif %}
+                            {% else %}
+                                {{ _(pred.result_label) }}
+                            {% endif %}
+                        </td>
+                        <td class="td-date">{{ pred.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="admin-empty">
+            <div class="admin-empty-icon">🦷</div>
+            <h3>{{ _('No Predictions Yet') }}</h3>
+            <p>{{ _('Use the AI services above to get your first dental assessment.') }}</p>
+        </div>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %}

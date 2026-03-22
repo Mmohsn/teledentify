@@ -1,0 +1,2184 @@
+2026-03-18 06:11:53 ERROR    [app] Exception on /test-sentry [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\pages.py", line 18, in test_sentry
+    raise Exception("Sentry test error — remove this route after confirming.")
+Exception: Sentry test error — remove this route after confirming.
+2026-03-18 11:51:19 ERROR    [app] Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 19, in decorated
+    if not current_user.is_authenticated:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 311, in __get__
+    obj = instance._get_current_object()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 515, in _get_current_object
+    return get_name(local())
+                    ^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 25, in <lambda>
+    current_user = LocalProxy(lambda: _get_user())
+                                      ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:51:20 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:51:35 ERROR    [app] Exception on /auth/login [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1298, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\routes.py", line 64, in login
+    if current_user.is_authenticated:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 311, in __get__
+    obj = instance._get_current_object()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 515, in _get_current_object
+    return get_name(local())
+                    ^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 25, in <lambda>
+    current_user = LocalProxy(lambda: _get_user())
+                                      ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:51:35 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:17 ERROR    [app] Exception on /auth/login [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1298, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\routes.py", line 64, in login
+    if current_user.is_authenticated:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 311, in __get__
+    obj = instance._get_current_object()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 515, in _get_current_object
+    return get_name(local())
+                    ^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 25, in <lambda>
+    current_user = LocalProxy(lambda: _get_user())
+                                      ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:18 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:19 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:28 ERROR    [app] Exception on /services [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_caching\__init__.py", line 426, in decorated_function
+    rv = self._call_fn(f, *args, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_caching\__init__.py", line 185, in _call_fn
+    return ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\pages.py", line 16, in services
+    return render_template("pages/services.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:28 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:31 ERROR    [app] Exception on /auth/login [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1298, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\routes.py", line 64, in login
+    if current_user.is_authenticated:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 311, in __get__
+    obj = instance._get_current_object()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\local.py", line 515, in _get_current_object
+    return get_name(local())
+                    ^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 25, in <lambda>
+    current_user = LocalProxy(lambda: _get_user())
+                                      ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-18 11:53:31 ERROR    [app] Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\routing\map.py", line 624, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1341, in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1281, in handle_http_exception
+    return self.ensure_sync(handler)(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 123, in not_found
+    return render_template("errors/404.html"), 404
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 737, in update_template_context
+    context.update(func())
+                   ^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 405, in _user_context_processor
+    return dict(current_user=_get_user())
+                             ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_login\login_manager.py", line 364, in _load_user
+    user = self._user_callback(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\models\user.py", line 8, in load_user
+    return User.query.get(int(user_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\deprecations.py", line 386, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1127, in get
+    return self._get_impl(ident, loading.load_on_pk_identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\query.py", line 1136, in _get_impl
+    return self.session._get_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 3817, in _get_impl
+    return db_load_fn(
+           ^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\loading.py", line 694, in load_on_pk_identity
+    session.execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2306, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 2191, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column users.force_password_change does not exist
+LINE 1: ..._approved_at, users.doctor_id AS users_doctor_id, users.forc...
+                                                             ^
+
+[SQL: SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.role AS users_role, users.is_active AS users_is_active, users.created_at AS users_created_at, users.approved_by AS users_approved_by, users.approved_at AS users_approved_at, users.doctor_id AS users_doctor_id, users.force_password_change AS users_force_password_change 
+FROM users 
+WHERE users.id = %(pk_1)s]
+[parameters: {'pk_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-19 09:47:30 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 09:51:25 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 09:55:13 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=3 reset_by=1 ip=127.0.0.1
+2026-03-19 10:00:54 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 10:05:25 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 10:25:17 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 10:25:46 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=13 reset_by=1 ip=127.0.0.1
+2026-03-19 10:28:17 WARNING  [audit] DOCTOR_SEARCH doctor_id=13 query='564' date_filter=None sort='desc'
+2026-03-19 10:28:28 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=13 patient_id=1017 ip=127.0.0.1
+2026-03-19 10:28:45 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=13 patient_id=1018 ip=127.0.0.1
+2026-03-19 10:29:09 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=13 patient_id=1015 ip=127.0.0.1
+2026-03-19 12:05:43 WARNING  [app.utils.model_loader] model_checksums.json not found — skipping integrity check. Run generate_checksums() to create it.
+2026-03-19 12:10:48 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr.test592@teledentify.com' role_filter=None sort='name'
+2026-03-19 12:12:36 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=1 ip=127.0.0.1
+2026-03-19 12:13:16 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=13 reset_by=1 ip=127.0.0.1
+2026-03-19 12:13:44 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=13 reset_by=1 ip=127.0.0.1
+2026-03-19 12:20:04 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=12 reset_by=1 ip=127.0.0.1
+2026-03-19 12:50:02 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=3 reset_by=1 ip=127.0.0.1
+2026-03-19 12:50:13 WARNING  [audit] ADMIN_PROMOTE doctor_id=3 promoted_by=1 ip=127.0.0.1
+2026-03-19 12:50:22 WARNING  [audit] ADMIN_DEMOTE doctor_id=3 demoted_by=1 ip=127.0.0.1
+2026-03-19 12:51:40 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=12 reset_by=1 ip=127.0.0.1
+2026-03-19 12:52:38 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=12 patient_id=1012 ip=127.0.0.1
+2026-03-19 12:52:40 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=12 patient_id=1012 ip=127.0.0.1
+2026-03-19 12:52:42 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=12 patient_id=1012 ip=127.0.0.1
+2026-03-19 12:53:14 WARNING  [audit] ADMIN_SUSPEND user_id=12 by=1 ip=127.0.0.1
+2026-03-19 12:56:38 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1012 reset_by=1 ip=127.0.0.1
+2026-03-19 12:58:06 WARNING  [audit] ADMIN_SUSPEND user_id=1012 by=1 ip=127.0.0.1
+2026-03-19 12:58:18 WARNING  [audit] ADMIN_ACTIVATE user_id=12 by=1 ip=127.0.0.1
+2026-03-19 16:54:32 WARNING  [audit] ADMIN_DELETE_USER username='dr_test_1' role=doctor_active deleted_by=1 ip=127.0.0.1
+2026-03-19 16:54:42 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr_test_1' role_filter=None sort='name'
+2026-03-19 16:54:54 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr_test_1@teledentify.com' role_filter=None sort='name'
+2026-03-19 16:54:56 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr_test_1@teledentify.com' role_filter=None sort='name'
+2026-03-19 16:55:01 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr_test_1@teledentify.com' role_filter='doctor_active' sort='name'
+2026-03-19 16:55:48 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1304 by=1 ip=127.0.0.1
+2026-03-19 16:56:09 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1304 new_doctor_id=13 by=1 ip=127.0.0.1
+2026-03-19 16:56:38 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='dr_test_11' role_filter=None sort='name'
+2026-03-19 16:58:13 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1002 reset_by=1 ip=127.0.0.1
+2026-03-19 17:00:02 WARNING  [audit] ADMIN_DELETE_USER username='dr_test_1000' role=doctor_active deleted_by=1 ip=127.0.0.1
+2026-03-19 17:00:17 WARNING  [audit] ADMIN_SEARCH_PATIENTS query='patient.test523@teledentify.com' date_filter=None sort='desc' doctor_id=None unassigned=False
+2026-03-19 17:00:20 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=2002 by=1 ip=127.0.0.1
+2026-03-19 17:00:36 WARNING  [audit] ADMIN_SEARCH_PATIENTS query='patient_test_391' date_filter=None sort='desc' doctor_id=None unassigned=False
+2026-03-19 17:00:47 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=2001 reset_by=1 ip=127.0.0.1
+2026-03-19 17:00:47 WARNING  [audit] ADMIN_SEARCH_PATIENTS query='patient_test_391' date_filter=None sort='desc' doctor_id=None unassigned=False
+2026-03-19 17:50:15 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1 reset_by=1 ip=127.0.0.1
+2026-03-19 18:00:09 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=102 reset_by=12 ip=127.0.0.1
+2026-03-19 18:01:00 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=103 reset_by=12 ip=127.0.0.1
+2026-03-19 19:50:54 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 19:50:56 WARNING  [audit] ADMIN_EXPORT_PREDICTIONS exported_by=12 ip=127.0.0.1
+2026-03-19 19:50:57 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 19:50:58 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 19:50:59 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 19:51:00 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 19:51:12 WARNING  [audit] ADMIN_EXPORT_PREDICTIONS exported_by=12 ip=127.0.0.1
+2026-03-19 20:03:18 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=12 ip=127.0.0.1
+2026-03-19 20:16:16 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=12 reset_by=12 ip=127.0.0.1
+2026-03-20 05:00:19 ERROR    [app] Exception on /auth/login [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 357, in connect
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\retry.py", line 62, in call_with_retry
+    return do()
+           ^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 358, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 730, in _connect
+    raise err
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 718, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1294, in __inner
+    self.limiter._check_request_limit(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1168, in _check_request_limit
+    raise e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1149, in _check_request_limit
+    self.__evaluate_limits(endpoint, all_limits)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1086, in __evaluate_limits
+    if not method(lim.limit, *args, **kwargs):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\limits\strategies.py", line 157, in hit
+    self.storage.incr(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\limits\storage\base.py", line 25, in inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\limits\storage\redis.py", line 224, in incr
+    return int(self.lua_incr_expire([key], [expiry, amount]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\commands\core.py", line 5501, in __call__
+    return client.evalsha(self.sha, len(keys), *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\commands\core.py", line 5710, in evalsha
+    return self._evalsha("EVALSHA", sha, numkeys, *keys_and_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\commands\core.py", line 5694, in _evalsha
+    return self.execute_command(command, sha, numkeys, *keys_and_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sentry_sdk\integrations\redis\_sync_common.py", line 103, in sentry_patched_execute_command
+    value = old_execute_command(self, name, *args, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 1422, in get_connection
+    connection.connect()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\redis\connection.py", line 363, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 05:03:37 ERROR    [app] Exception on /patient/ [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/css/styles.css [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/js/translation.js [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/css/translation.css [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/images/header-logo/logo.png [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/css/auth.css [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:03:37 ERROR    [app] Exception on /static/js/script.js [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\__init__.py", line 139, in enforce_session_limits
+    login_at = session.get("login_at")
+               ^^^^^^^
+NameError: name 'session' is not defined
+2026-03-20 05:09:26 WARNING  [app.auth.routes] SELF_PASSWORD_CHANGE user_id=2003 ip=127.0.0.1
+2026-03-20 05:17:42 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2003 ip=127.0.0.1
+2026-03-20 05:17:56 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=2003 ip=127.0.0.1
+2026-03-20 05:18:14 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=2003 ip=127.0.0.1
+2026-03-20 05:18:24 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2003 ip=127.0.0.1
+2026-03-20 05:19:08 WARNING  [app.auth.routes] SELF_PASSWORD_CHANGE user_id=2003 ip=127.0.0.1
+2026-03-20 05:19:50 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2003 ip=127.0.0.1
+2026-03-20 05:19:58 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2003 ip=127.0.0.1
+2026-03-20 05:20:08 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=2003 reset_by=2003 ip=127.0.0.1
+2026-03-20 05:24:31 WARNING  [app.auth.routes] SELF_PASSWORD_CHANGE user_id=2004 ip=127.0.0.1
+2026-03-20 05:28:36 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='mohamed212@gmail.com' role_filter=None sort='name'
+2026-03-20 05:29:14 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=2004 ip=127.0.0.1
+2026-03-20 05:29:22 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2004 ip=127.0.0.1
+2026-03-20 05:29:34 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2004 ip=127.0.0.1
+2026-03-20 05:29:48 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=2004 reset_by=2004 ip=127.0.0.1
+2026-03-20 05:36:57 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2005 ip=127.0.0.1
+2026-03-20 05:37:18 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2005 ip=127.0.0.1
+2026-03-20 05:37:48 ERROR    [app] Exception on /admin/delete-user/12 [POST]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 27, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 79, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1298, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\admin_routes.py", line 244, in delete_user
+    username = delete_user_account(user_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\services\admin_service.py", line 199, in delete_user_account
+    _invalidate_admin_caches()
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\services\admin_service.py", line 111, in _invalidate_admin_caches
+    cache.delete_memoized(get_stats)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_caching\__init__.py", line 1045, in delete_memoized
+    self._memoize_version(f, reset=True)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_caching\__init__.py", line 568, in _memoize_version
+    version_data_list = list(self.cache.get_many(*fetch_keys))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\utils\safe_cache.py", line 74, in get_many
+    return super().get_many(*keys)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\cachelib\redis.py", line 79, in get_many
+    return [self.serializer.loads(x) for x in self._read_client.mget(prefixed_keys)]
+                                              ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Flask' object has no attribute 'mget'
+2026-03-20 05:43:51 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=2004 reset_by=2005 ip=127.0.0.1
+2026-03-20 05:44:42 WARNING  [audit] ADMIN_DELETE_USER username='ahmed93' role=admin_doctor deleted_by=2005 ip=127.0.0.1
+2026-03-20 05:54:54 WARNING  [audit] ADMIN_DELETE_USER username='mohamed212' role=admin_doctor deleted_by=2005 ip=127.0.0.1
+2026-03-20 05:55:22 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=2005 ip=127.0.0.1
+2026-03-20 05:55:37 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1 reset_by=2005 ip=127.0.0.1
+2026-03-20 05:56:54 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=1 ip=127.0.0.1
+2026-03-20 05:57:26 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 05:57:44 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=107 reset_by=1 ip=127.0.0.1
+2026-03-20 06:02:50 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=2005 reset_by=1 ip=127.0.0.1
+2026-03-20 06:03:38 WARNING  [audit] ADMIN_SUSPEND user_id=2005 by=1 ip=127.0.0.1
+2026-03-20 06:03:56 WARNING  [audit] ADMIN_ACTIVATE user_id=2005 by=1 ip=127.0.0.1
+2026-03-20 06:04:02 WARNING  [audit] ADMIN_SUSPEND user_id=104 by=1 ip=127.0.0.1
+2026-03-20 06:04:10 WARNING  [audit] ADMIN_PROMOTE doctor_id=104 promoted_by=1 ip=127.0.0.1
+2026-03-20 06:04:18 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=104 reset_by=1 ip=127.0.0.1
+2026-03-20 06:04:33 WARNING  [audit] ADMIN_ACTIVATE user_id=104 by=1 ip=127.0.0.1
+2026-03-20 06:19:15 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 06:19:30 WARNING  [audit] ADMIN_SUSPEND user_id=13 by=1 ip=127.0.0.1
+2026-03-20 06:19:49 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1505 new_doctor_id=116 by=1 ip=127.0.0.1
+2026-03-20 06:19:53 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 06:56:30 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1961 by=1 ip=127.0.0.1
+2026-03-20 06:57:17 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1200 by=1 ip=127.0.0.1
+2026-03-20 06:57:55 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1794 by=1 ip=127.0.0.1
+2026-03-20 07:04:32 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:34 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:35 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:37 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:38 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:44 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:04:45 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:04 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:06 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:07 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:08 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:21 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:22 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:23 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:05:27 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1685 by=1 ip=127.0.0.1
+2026-03-20 07:16:37 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:39 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:43 WARNING  [audit] ADMIN_EDIT_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:43 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:51 WARNING  [audit] ADMIN_EDIT_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:51 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:55 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:55 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:16:56 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:04 WARNING  [audit] ADMIN_EDIT_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:04 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:07 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:08 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:08 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:09 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:15 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:23 WARNING  [audit] ADMIN_ADD_RECORD patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:23 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:33 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:34 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:42 WARNING  [audit] ADMIN_ADD_RECORD patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:42 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:50 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:50 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:51 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:54 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:17:55 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:18:29 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 07:18:40 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=105 reset_by=1 ip=127.0.0.1
+2026-03-20 07:19:12 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=105 patient_id=1114 ip=127.0.0.1
+2026-03-20 07:19:16 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=105 patient_id=1114 ip=127.0.0.1
+2026-03-20 07:19:18 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=105 patient_id=1114 ip=127.0.0.1
+2026-03-20 07:20:55 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 07:21:02 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1505 reset_by=1 ip=127.0.0.1
+2026-03-20 07:23:27 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 07:24:19 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:21 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:21 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:22 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:23 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:24 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:24 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:25 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:26 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:26 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:27 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 07:24:36 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 11:35:03 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-20 11:35:15 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 11:35:15 ERROR    [app] Exception on /admin/doctor/2006/profile [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 27, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\admin_routes.py", line 441, in doctor_profile_view
+    return render_template("admin/doctor_profile_view.html", doctor=doctor, dp=dp)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 1, in top-level template code
+    {% extends "layout/base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\layout\base.html", line 120, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 53, in block 'content'
+    {% include 'admin/_tabs.html' %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\_tabs.html", line 9, in top-level template code
+    {% if pending_count > 0 %}<span class="admin-tab-badge">{{ pending_count }}</span>{% endif %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'pending_count' is undefined
+2026-03-20 11:37:12 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 11:37:12 ERROR    [app] Exception on /admin/doctor/2006/profile [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 27, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\admin_routes.py", line 441, in doctor_profile_view
+    return render_template("admin/doctor_profile_view.html", doctor=doctor, dp=dp,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 1, in top-level template code
+    {% extends "layout/base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\layout\base.html", line 120, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 53, in block 'content'
+    {% include 'admin/_tabs.html' %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\_tabs.html", line 9, in top-level template code
+    {% if pending_count > 0 %}<span class="admin-tab-badge">{{ pending_count }}</span>{% endif %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'pending_count' is undefined
+2026-03-20 11:37:13 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 11:37:13 ERROR    [app] Exception on /admin/doctor/2006/profile [GET]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 27, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\admin_routes.py", line 441, in doctor_profile_view
+    return render_template("admin/doctor_profile_view.html", doctor=doctor, dp=dp,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 1, in top-level template code
+    {% extends "layout/base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\layout\base.html", line 120, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\doctor_profile_view.html", line 53, in block 'content'
+    {% include 'admin/_tabs.html' %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\templates\admin\_tabs.html", line 9, in top-level template code
+    {% if pending_count > 0 %}<span class="admin-tab-badge">{{ pending_count }}</span>{% endif %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'pending_count' is undefined
+2026-03-20 11:37:38 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 11:38:03 WARNING  [audit] ADMIN_APPROVE doctor_id=2006 approved_by=1 ip=127.0.0.1
+2026-03-20 11:38:40 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1961 new_doctor_id=2006 by=1 ip=127.0.0.1
+2026-03-20 11:38:58 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 11:39:11 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1961 reset_by=1 ip=127.0.0.1
+2026-03-20 12:06:45 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-20 12:07:09 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 12:07:31 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=102 ip=127.0.0.1
+2026-03-20 12:07:44 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=13 ip=127.0.0.1
+2026-03-20 12:07:54 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=13 ip=127.0.0.1
+2026-03-20 12:09:33 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 12:09:42 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=102 ip=127.0.0.1
+2026-03-20 12:09:53 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 12:21:59 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2006 ip=127.0.0.1
+2026-03-20 12:24:28 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=13 ip=127.0.0.1
+2026-03-20 12:24:43 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=1 ip=127.0.0.1
+2026-03-20 12:24:47 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 12:24:52 WARNING  [audit] ADMIN_ACTIVATE user_id=13 by=1 ip=127.0.0.1
+2026-03-20 12:25:03 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=114 ip=127.0.0.1
+2026-03-20 12:25:10 WARNING  [audit] ADMIN_SUSPEND user_id=102 by=1 ip=127.0.0.1
+2026-03-20 12:25:15 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=102 ip=127.0.0.1
+2026-03-20 12:25:21 WARNING  [audit] ADMIN_ACTIVATE user_id=102 by=1 ip=127.0.0.1
+2026-03-20 12:25:23 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=102 ip=127.0.0.1
+2026-03-20 12:28:08 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2007 ip=127.0.0.1
+2026-03-20 12:56:02 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2007 ip=127.0.0.1
+2026-03-20 12:56:35 ERROR    [app] Exception on /admin/reject/2007 [POST]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.NotNullViolation: null value in column "doctor_id" of relation "doctor_profiles" violates not-null constraint
+DETAIL:  Failing row contains (3, null, Mohamed Mohsen, null, Cardiology, Pediatric , male, english, 3, , , , , null, , Mon, Tue, Wed, Sun, 09:00-13:00, 5, 33, 01286556594, nndtryf@gmail.com, 0, 0, 2026-03-20 12:27:45.539244).
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 27, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_limiter\extension.py", line 1298, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\admin_routes.py", line 134, in reject
+    user = reject_doctor(user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\services\admin_service.py", line 131, in reject_doctor
+    db.session.commit()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\scoping.py", line 597, in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 1972, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 139, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 1257, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 139, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 1232, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 4296, in flush
+    self._flush(objects)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 4431, in _flush
+    with util.safe_reraise():
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\session.py", line 4392, in _flush
+    flush_context.execute()
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 463, in execute
+    n.execute_aggregate(self, set_)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 567, in execute_aggregate
+    self.execute(uow)
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\persistence.py", line 85, in save_obj
+    _emit_update_statements(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\orm\persistence.py", line 912, in _emit_update_statements
+    c = connection.execute(
+        ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1422, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\sql\elements.py", line 514, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1644, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1850, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1990, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 2357, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\base.py", line 1971, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\sqlalchemy\engine\default.py", line 919, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.NotNullViolation) null value in column "doctor_id" of relation "doctor_profiles" violates not-null constraint
+DETAIL:  Failing row contains (3, null, Mohamed Mohsen, null, Cardiology, Pediatric , male, english, 3, , , , , null, , Mon, Tue, Wed, Sun, 09:00-13:00, 5, 33, 01286556594, nndtryf@gmail.com, 0, 0, 2026-03-20 12:27:45.539244).
+
+[SQL: UPDATE doctor_profiles SET doctor_id=%(doctor_id)s WHERE doctor_profiles.id = %(doctor_profiles_id)s]
+[parameters: {'doctor_id': None, 'doctor_profiles_id': 3}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-03-20 13:01:37 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2007 ip=127.0.0.1
+2026-03-20 13:01:45 WARNING  [audit] ADMIN_REJECT doctor_id=2007 rejected_by=1 ip=127.0.0.1
+2026-03-20 13:02:47 WARNING  [audit] ADMIN_SEARCH_DOCTORS query='nndtryf@gmail.com' role_filter=None sort='name'
+2026-03-20 13:03:04 WARNING  [audit] ADMIN_SEARCH_PATIENTS query='dr.test100@teledentify.com' date_filter=None sort='desc' doctor_id=None unassigned=False
+2026-03-20 13:03:23 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 13:26:53 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:26:58 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:26:59 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:27:00 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:27:00 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:27:01 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:28:11 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1505 by=1 ip=127.0.0.1
+2026-03-20 13:28:37 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=102 ip=127.0.0.1
+2026-03-20 13:29:25 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 13:29:42 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1685 reset_by=1 ip=127.0.0.1
+2026-03-20 13:47:01 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1961 by=1 ip=127.0.0.1
+2026-03-20 13:47:50 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1961 by=1 ip=127.0.0.1
+2026-03-20 13:47:57 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1200 by=1 ip=127.0.0.1
+2026-03-20 13:50:47 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-20 13:50:59 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-20 13:52:17 WARNING  [audit] ADMIN_DELETE_USER username='patient_test_914' role=patient deleted_by=1 ip=127.0.0.1
+2026-03-20 13:52:26 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1012 by=1 ip=127.0.0.1
+2026-03-20 13:52:38 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 13:52:46 WARNING  [audit] ADMIN_SUSPEND user_id=108 by=1 ip=127.0.0.1
+2026-03-20 13:52:49 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=108 ip=127.0.0.1
+2026-03-20 13:53:45 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-20 13:59:24 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1200 reset_by=1 ip=127.0.0.1
+2026-03-20 14:01:25 WARNING  [audit] ADMIN_RESET_PASSWORD target_user_id=1200 reset_by=1 ip=127.0.0.1
+2026-03-20 14:01:52 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1341 new_doctor_id=116 by=1 ip=127.0.0.1
+2026-03-20 14:02:31 WARNING  [audit] ADMIN_DELETE_USER username='patient_test_373' role=patient deleted_by=1 ip=127.0.0.1
+2026-03-20 14:05:40 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1341 new_doctor_id=None by=1 ip=127.0.0.1
+2026-03-20 14:05:58 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1341 new_doctor_id=235 by=1 ip=127.0.0.1
+2026-03-20 14:06:09 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1341 new_doctor_id=None by=1 ip=127.0.0.1
+2026-03-20 14:07:41 WARNING  [app.auth.routes] SELF_PASSWORD_CHANGE user_id=1 ip=127.0.0.1
+2026-03-20 14:11:25 WARNING  [app.auth.routes] SUDO_ELEVATE_FAIL user_id=1 ip=127.0.0.1
+2026-03-20 14:11:29 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-20 14:27:29 WARNING  [audit] ADMIN_REASSIGN_PATIENT patient_id=1341 new_doctor_id=117 by=1 ip=127.0.0.1
+2026-03-20 14:27:51 WARNING  [audit] ADMIN_DELETE_USER username='patient_test_256' role=patient deleted_by=1 ip=127.0.0.1
+2026-03-20 14:28:12 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:14 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:14 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:15 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:16 WARNING  [audit] ADMIN_VIEW_PATIENT_RECORDS patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:21 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:21 WARNING  [audit] ADMIN_VIEW_PATIENT_DENTAL patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:22 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:28:23 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:35:35 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:35:38 WARNING  [audit] ADMIN_VIEW_PATIENT_MEDICAL patient_id=1939 by=1 ip=127.0.0.1
+2026-03-20 14:36:12 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=1652 by=1 ip=127.0.0.1
+2026-03-20 20:52:00 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:52:04 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:57:21 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:57:25 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:57:54 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for mohamedmoh392@gmail.com
+2026-03-20 20:58:16 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for admin@teledentify.com
+2026-03-20 20:58:20 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for admin@teledentify.com
+2026-03-20 20:58:24 WARNING  [app.utils.safe_cache] Cache get_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:58:28 WARNING  [app.utils.safe_cache] Cache set_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:58:32 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:58:36 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:58:40 WARNING  [app.utils.safe_cache] Cache get_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 20:58:44 WARNING  [app.utils.safe_cache] Cache set_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-20 21:00:49 WARNING  [audit] ADMIN_VIEW_DOCTOR_PROFILE admin=1 doctor=2008 ip=127.0.0.1
+2026-03-20 21:01:22 WARNING  [audit] ADMIN_APPROVE doctor_id=2008 approved_by=1 ip=127.0.0.1
+2026-03-20 21:13:00 ERROR    [app] Exception on /doctor/requests/1/approve [POST]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 41, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\doctor_routes.py", line 144, in approve_request
+    flash(_("Patient approved and added to your list."), "success")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'PatientDoctorRequest' object is not callable
+2026-03-20 21:21:10 ERROR    [app] Exception on /patient/book [POST]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 55, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\patient_routes.py", line 189, in do_book_appointment
+    flash(_("Appointment booked for %(date)s at %(time)s!",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'Appointment' object is not callable
+2026-03-20 21:25:21 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=2008 rating=5 ip=127.0.0.1
+2026-03-20 21:43:31 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-20 21:44:53 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=2008 ip=127.0.0.1
+2026-03-20 21:46:51 WARNING  [audit] ADMIN_SEARCH_PATIENTS query='pahmed93231' date_filter=None sort='desc' doctor_id=None unassigned=False
+2026-03-20 21:46:59 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=2009 by=1 ip=127.0.0.1
+2026-03-20 21:48:58 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=2008 ip=127.0.0.1
+2026-03-20 23:17:19 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=2008 rating=2 ip=127.0.0.1
+2026-03-20 23:30:11 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=2008 rating=3 ip=127.0.0.1
+2026-03-21 06:18:57 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 06:19:11 WARNING  [audit] DOCTOR_DISCONNECT_PATIENT doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 06:19:11 ERROR    [app] Exception on /doctor/patient/2009/disconnect [POST]
+Traceback (most recent call last):
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\auth\decorators.py", line 41, in decorated
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mohamed\Desktop\New Architecture\New folder\app\routes\doctor_routes.py", line 242, in disconnect_patient
+    flash(_("Patient removed from your list. Any upcoming appointments have been cancelled."), "success")
+          ^
+NameError: name '_' is not defined
+2026-03-21 06:26:48 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=2008 ip=127.0.0.1
+2026-03-21 06:28:20 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 07:02:20 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=1 patient_id=2009 ip=127.0.0.1
+2026-03-21 07:47:35 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-03-21 07:47:39 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-03-21 07:50:50 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for mohamedmoh392@gmail.com
+2026-03-21 07:50:54 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for mohamedmoh392@gmail.com
+2026-03-21 07:51:32 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=2008 ip=127.0.0.1
+2026-03-21 07:52:39 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-03-21 07:52:43 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-03-21 07:57:40 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for admin@teledentify.com
+2026-03-21 07:57:44 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for admin@teledentify.com
+2026-03-21 07:59:01 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for mohamedmoh392@gmail.com
+2026-03-21 07:59:06 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for mohamedmoh392@gmail.com
+2026-03-21 08:00:27 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 08:00:33 WARNING  [audit] DOCTOR_DISCONNECT_PATIENT doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 12:52:00 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 12:53:34 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 13:05:38 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:06:23 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 13:09:05 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:12:19 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:28:52 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:29:32 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 13:40:55 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:42:37 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:42:44 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:42:48 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:10 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:14 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:27 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:27 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:28 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:29 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:31 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:31 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:32 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:33 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:39 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:43:43 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:45:10 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:45:14 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:47:04 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:47:08 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 13:47:21 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 13:48:04 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-03-21 13:48:08 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-03-21 13:49:01 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:11:03 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 15:11:08 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:11:26 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 15:11:31 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:12:17 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 15:12:22 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:13:55 INFO     [app.services.prediction_service] Caries images saved for prediction 9
+2026-03-21 15:15:40 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:16:23 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:16:24 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:23:00 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:33:08 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 15:33:13 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:33:58 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:34:07 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:34:11 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-21 15:36:11 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=2009 by=1 ip=127.0.0.1
+2026-03-21 15:36:36 WARNING  [audit] DOCTOR_UPDATE_PROFILE doctor_id=1 ip=127.0.0.1
+2026-03-21 15:36:41 WARNING  [audit] ADMIN_EXPORT_PREDICTIONS exported_by=1 ip=127.0.0.1
+2026-03-21 15:37:20 WARNING  [audit] ADMIN_VIEW_PATIENT_PROFILE patient_id=2009 by=1 ip=127.0.0.1
+2026-03-21 15:37:22 WARNING  [audit] ADMIN_VIEW_PATIENT_PREDICTIONS patient_id=2009 by=1 ip=127.0.0.1
+2026-03-21 15:44:31 WARNING  [audit] ADMIN_EXPORT_PREDICTIONS exported_by=1 ip=127.0.0.1
+2026-03-21 15:44:57 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 15:45:02 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 15:45:09 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:45:13 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:45:50 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for admin@teledentify.com
+2026-03-21 15:45:54 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for admin@teledentify.com
+2026-03-21 15:45:58 WARNING  [app.utils.safe_cache] Cache get_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:02 WARNING  [app.utils.safe_cache] Cache set_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:06 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:10 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:14 WARNING  [app.utils.safe_cache] Cache get_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:18 WARNING  [app.utils.safe_cache] Cache set_many failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:22 WARNING  [app.utils.safe_cache] Cache get failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:26 WARNING  [app.utils.safe_cache] Cache set failed (Redis unavailable): Error 10061 connecting to localhost:6379. No connection could be made because the target machine actively refused it.
+2026-03-21 15:46:34 WARNING  [audit] ADMIN_EXPORT_PREDICTIONS exported_by=1 ip=127.0.0.1
+2026-03-21 16:11:40 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 16:11:45 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 16:12:17 WARNING  [audit] ADMIN_EXPORT_APPOINTMENTS exported_by=1 ip=127.0.0.1
+2026-03-21 16:14:13 WARNING  [audit] ADMIN_EXPORT_DOCTOR_PROFILES exported_by=1 ip=127.0.0.1
+2026-03-21 16:14:36 WARNING  [audit] ADMIN_EXPORT_CARIES_CSV exported_by=1 ip=127.0.0.1
+2026-03-21 16:14:48 WARNING  [audit] ADMIN_EXPORT_CARIES_IMAGES exported_by=1 ip=127.0.0.1
+2026-03-21 16:24:41 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=1 patient_id=2009 ip=127.0.0.1
+2026-03-21 16:39:22 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 16:39:28 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 16:52:51 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 16:53:01 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 16:53:30 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 16:53:37 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 17:21:27 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 17:21:34 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 17:22:00 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 17:22:05 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 22:59:02 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 22:59:14 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 22:59:29 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 22:59:34 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 23:03:07 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-21 23:03:17 WARNING  [audit] ADMIN_SUSPEND user_id=2008 by=1 ip=127.0.0.1
+2026-03-21 23:06:29 INFO     [app.services.prediction_service] Caries images saved for prediction 10
+2026-03-21 23:10:00 INFO     [app.services.prediction_service] Caries images saved for prediction 11
+2026-03-21 23:21:38 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 23:21:43 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 23:25:09 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 23:25:14 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-21 23:27:37 INFO     [app.services.prediction_service] Caries images saved for prediction 12
+2026-03-21 23:41:16 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-21 23:41:22 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 05:35:18 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 05:35:25 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 05:38:18 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=1 patient_id=2009 ip=127.0.0.1
+2026-03-22 05:38:28 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=1 patient_id=2009 ip=127.0.0.1
+2026-03-22 05:39:06 WARNING  [audit] ADMIN_EXPORT_APPOINTMENTS exported_by=1 ip=127.0.0.1
+2026-03-22 05:56:54 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 05:56:59 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 05:57:12 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 05:57:18 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 05:59:48 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 05:59:53 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 06:00:39 WARNING  [audit] ADMIN_EXPORT_USERS exported_by=1 ip=127.0.0.1
+2026-03-22 09:44:15 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 09:44:21 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 09:44:44 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 09:44:50 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 09:48:37 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=1 rating=3 ip=127.0.0.1
+2026-03-22 09:48:45 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=1 patient_id=2009 ip=127.0.0.1
+2026-03-22 10:35:22 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 10:35:28 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 11:10:22 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 11:10:30 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 11:20:57 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=1 rating=3 ip=127.0.0.1
+2026-03-22 11:20:59 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=1 rating=5 ip=127.0.0.1
+2026-03-22 11:34:21 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-22 11:34:31 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-22 11:36:38 WARNING  [app.auth.routes] SUDO_ELEVATE user_id=1 ip=127.0.0.1
+2026-03-22 11:36:47 WARNING  [audit] ADMIN_ACTIVATE user_id=108 by=1 ip=127.0.0.1
+2026-03-22 11:36:59 WARNING  [audit] ADMIN_SEARCH_DOCTORS query_len=7 role_filter=None sort='name'
+2026-03-22 11:37:07 WARNING  [audit] ADMIN_ACTIVATE user_id=2008 by=1 ip=127.0.0.1
+2026-03-22 11:37:07 WARNING  [audit] ADMIN_SEARCH_DOCTORS query_len=7 role_filter=None sort='name'
+2026-03-22 11:39:34 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-22 11:39:36 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=2008 patient_id=2009 ip=127.0.0.1
+2026-03-22 11:41:31 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=2008 rating=5 ip=127.0.0.1

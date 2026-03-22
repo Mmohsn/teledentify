@@ -1,0 +1,3403 @@
+# Arabic translations for Teledentify
+# Copyright (C) 2025 Teledentify
+# This file is distributed under the same license as the Teledentify project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Teledentify 1.0\n"
+"Report-Msgid-Bugs-To: support@teledentify.com\n"
+"POT-Creation-Date: 2025-12-22 10:41+0200\n"
+"PO-Revision-Date: 2025-12-22 10:41+0200\n"
+"Last-Translator: Teledentify Team <support@teledentify.com>\n"
+"Language: ar\n"
+"Language-Team: Arabic <support@teledentify.com>\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : "
+"n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.14.0\n"
+
+msgid "Copied!"
+msgstr "تم النسخ!"
+
+# Navigation
+msgid "About Us"
+msgstr "من نحن"
+
+msgid "Instructions"
+msgstr "الإرشادات"
+
+msgid "Services"
+msgstr "خدماتنا"
+
+msgid "Contact Us"
+msgstr "اتصل بنا"
+
+# Hero Section
+msgid "Your Smile Deserves Expert Care, From Home"
+msgstr "ابتسامتك تستحق رعاية احترافية من منزلك"
+
+msgid "Receive a comprehensive oral health assessment from our AI dentists model. Professional AI dental care has never been more accessible."
+msgstr "احصل على تقييم شامل لصحة الفم من خلال نموذج أطباء الأسنان الذكاء الاصطناعي. الرعاية السنية الاحترافية بالذكاء الاصطناعي لم تكن بهذه السهولة من قبل."
+
+msgid "Get Your Assessment Now"
+msgstr "احصل على تقييمك الآن"
+
+# How It Works Section
+msgid "How It Works"
+msgstr "كيف يعمل"
+
+msgid "We make pediatric dental behavior prediction easy and accessible. Just follow these steps:"
+msgstr "نجعل التنبؤ بسلوك الأطفال في طب الأسنان سهلاً ومتاحاً. ما عليك سوى اتباع هذه الخطوات البسيطة:"
+
+msgid "Choose a Service"
+msgstr "اختر الخدمة"
+
+msgid "Select one of our six expert-driven services:"
+msgstr "اختر واحدة من خدماتنا الستة التي يقدمها الخبراء:"
+
+msgid "Dental Anxiety Detector"
+msgstr "كاشف القلق من طبيب الأسنان"
+
+msgid "Uncooperative Behavior Predictor"
+msgstr "التنبؤ بالسلوك غير المتعاون"
+
+msgid "Anxiety Score Estimator"
+msgstr "مقدر درجات القلق"
+
+msgid "BMI Risk Classifier"
+msgstr "مصنف مخاطر مؤشر كتلة الجسم"
+
+msgid "Behavioral Insight Analyzer"
+msgstr "محلل الرؤى السلوكية"
+
+msgid "Child Behavior Segmenter"
+msgstr "مقسم سلوك الأطفال"
+
+msgid "Caries Detection"
+msgstr "كشف تسوس الأسنان"
+
+msgid "Enter the Required Data"
+msgstr "أدخل البيانات المطلوبة"
+
+msgid "Fill in the secure form with the child’s information. Each service may ask for different fields such as:"
+msgstr "املأ النموذج الآمن بمعلومات الطفل. قد تطلب كل خدمة حقولاً مختلفة مثل:"
+
+msgid "Age, Gender, Weight & Height"
+msgstr "العمر، الجنس، الوزن والطول"
+
+msgid "Dental visit behavior"
+msgstr "سلوك زيارة طبيب الأسنان"
+
+msgid "Parental input"
+msgstr "مدخلات الوالدين"
+
+msgid "Psychological survey answers"
+msgstr "إجابات الاستبيان النفسي"
+
+msgid "Get Instant Results"
+msgstr "احصل على نتائج فورية"
+
+msgid "Once submitted, our AI model processes the data and gives:"
+msgstr "بعد الإرسال، يقوم نموذج الذكاء الاصطناعي لدينا بمعالجة البيانات ويعطي:"
+
+msgid "Classification or prediction results"
+msgstr "نتائج التصنيف أو التنبؤ"
+
+msgid "Scores or risk categories"
+msgstr "درجات أو فئات المخاطر"
+
+msgid "Personalized recommendations (if applicable)"
+msgstr "توصيات مخصصة (إذا كانت مناسبة)"
+
+msgid "Take Action"
+msgstr "اتخذ الإجراء"
+
+msgid "Use the insights to:"
+msgstr "استخدم الرؤى لـ:"
+
+msgid "Prepare better for dental visits"
+msgstr "التحضير بشكل أفضل لزيارات طبيب الأسنان"
+
+msgid "Understand behavioral challenges"
+msgstr "فهم التحديات السلوكية"
+
+msgid "Support tailored clinical decisions"
+msgstr "دعم القرارات السريرية المخصصة"
+
+# Photo Instructions Section
+msgid "Photo Instructions"
+msgstr "تعليمات التصوير"
+
+msgid "Follow these simple guidelines to capture clear dental photos for accurate assessment"
+msgstr "اتبع هذه الإرشادات البسيطة لالتقاط صور واضحة للأسنان لتقييم دقيق"
+
+msgid "Front Dental Photography"
+msgstr "تصوير الأسنان الأمامية"
+
+msgid "Have the child sit on a stable chair in an upright position, with the head level and not tilted."
+msgstr "اجلس الطفل على كرسي مستقر في وضع مستقيم، مع الحفاظ على الرأس مستوياً وغير مائل."
+
+msgid "Ask the child to pull the cheeks outward with their fingers from both sides if they can, or a parent or sibling may assist by gently pulling the cheeks with their fingers or any clean tool so that the front teeth appear clearly, as shown in the image."
+msgstr "اطلب من الطفل سحب الخدين للخارج بأصابعه من الجانبين إذا استطاع، أو يمكن للوالدين أو الإخوة المساعدة بسحب الخدين بلطف بأصابعهم أو أي أداة نظيفة بحيث تظهر الأسنان الأمامية بوضوح، كما هو موضح في الصورة."
+
+msgid "It is preferable for the person taking the photo to sit directly in front of the child at the same level."
+msgstr "يفضل أن يجلس الشخص الذي يلتقط الصورة مباشرة أمام الطفل بنفس المستوى."
+
+msgid "The phone camera lens should be aligned with the child's mouth and positioned at a distance of 10 to 15 cm."
+msgstr "يجب محاذاة عدسة كاميرا الهاتف مع فم الطفل ووضعها على مسافة 10 إلى 15 سم."
+
+msgid "Side Dental Photography"
+msgstr "تصوير الأسنان الجانبية"
+
+msgid "Have the child sit on a stable chair in an upright position."
+msgstr "اجلس الطفل على كرسي ثابت في وضع مستقيم."
+
+msgid "Ask the child to tilt their head toward the side that needs to be photographed, then pull the cheek on that side using their fingers if they can."
+msgstr "اطلب من الطفل إمالة رأسه نحو الجانب المراد تصويره، ثم سحب الخد في ذلك الجانب باستخدام أصابعه إذا استطاع."
+
+msgid "A parent or sibling may help by pulling the cheek with their fingers or using a clean tool so the side teeth appear clearly, as shown in the images."
+msgstr "يمكن للوالدين أو الإخوة المساعدة بسحب الخد بأصابعهم أو باستخدام أداة نظيفة بحيث تظهر الأسنان الجانبية بوضوح، كما هو موضح في الصور."
+
+msgid "The person taking the photo should sit directly in front of the child at the same level."
+msgstr "يجب أن يجلس الشخص الذي يلتقط الصورة مباشرة أمام الطفل بنفس المستوى."
+
+msgid "The phone camera lens should be aligned with the tilted head and positioned at a distance of 10 to 15 cm."
+msgstr "يجب محاذاة عدسة كاميرا الهاتف مع الرأس المائل ووضعها على مسافة 10 إلى 15 سم."
+
+msgid "Upper Dental Photography"
+msgstr "تصوير الأسنان العلوية"
+
+msgid "Ask the child to tilt their head backward as much as possible, then place the tongue down without touching the upper teeth."
+msgstr "اطلب من الطفل إمالة رأسه للخلف قدر الإمكان، ثم وضع اللسان لأسفل دون لمس الأسنان العلوية."
+
+msgid "The person taking the photo should position themselves above the child's head level."
+msgstr "يجب أن يضع الشخص الذي يلتقط الصورة نفسه فوق مستوى رأس الطفل."
+
+msgid "The phone camera lens should be angled downward to capture the upper teeth clearly."
+msgstr "يجب توجيه عدسة كاميرا الهاتف للأسفل لالتقاط الأسنان العلوية بوضوح."
+
+msgid "Lower Dental Photography"
+msgstr "تصوير الأسنان السفلية"
+
+msgid "Ask the child to tilt their head forward slightly and open their mouth wide."
+msgstr "اطلب من الطفل إمالة رأسه قليلاً إلى الأمام وفتح فمه على اتساعه."
+
+msgid "The person taking the photo should position themselves below the child's head level."
+msgstr "يجب أن يضع الشخص الذي يلتقط الصورة نفسه أسفل مستوى رأس الطفل."
+
+msgid "The phone camera lens should be angled upward to capture the lower teeth clearly."
+msgstr "يجب توجيه عدسة كاميرا الهاتف لأعلى لالتقاط الأسنان السفلية بوضوح."
+
+msgid "Maintain a distance of 10 to 15 cm from the mouth."
+msgstr "احتفظ بمسافة 10 إلى 15 سم من الفم أثناء التصوير."
+
+# Services Section
+msgid "Our Services"
+msgstr "خدماتنا"
+
+msgid "Comprehensive dental care solutions tailored to your needs"
+msgstr "حلول شاملة لرعاية الأسنان مصممة خصيصاً لاحتياجاتك"
+
+msgid "AI Dental Assessment"
+msgstr "تقييم الأسنان بالذكاء الاصطناعي"
+
+msgid "Comprehensive oral health evaluation using our advanced AI models, including Dental Anxiety Prediction, Behavioral Cooperation Analysis, and Cognitive Behavioral Insights for a complete dental health profile."
+msgstr "تقييم شامل لصحة الفم باستخدام نماذج الذكاء الاصطناعي المتقدمة لدينا، بما في ذلك التنبؤ بقلق الأسنان، وتحليل التعاون السلوكي، ورؤى السلوك المعرفي للحصول على ملف صحة أسنان كامل."
+
+msgid "Radiology Analysis"
+msgstr "تحليل الأشعة"
+
+msgid "Coming Soon"
+msgstr "قريباً"
+
+msgid "Advanced AI-powered analysis of dental radiographs for precise diagnostics and treatment planning. Our upcoming feature will provide detailed insights into dental conditions from X-ray images."
+msgstr "تحليل متقدم للأشعة السنية مدعوم بالذكاء الاصطناعي للتشخيص الدقيق وتخطيط العلاج. ستوفر ميزتنا القادمة رؤى مفصلة عن حالات الأسنان من صور الأشعة السينية."
+
+# Footer Section
+msgid "Professional dental care from the comfort of your home. Trusted by thousands for convenient, expert oral health assessments."
+msgstr "رعاية أسنان احترافية من راحة منزلك. موثوق به من قبل الآلاف لتقييمات صحة الفم الخبيرة والمريحة."
+
+msgid "Quick Links"
+msgstr "روابط سريعة"
+
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+msgid "Terms of Service"
+msgstr "شروط الخدمة"
+
+msgid "Contact"
+msgstr "اتصل بنا"
+
+msgid "Email: support@Teledentify.com"
+msgstr "البريد الإلكتروني: support@Teledentify.com"
+
+msgid "Phone: 1-800-DENTAL-NOW"
+msgstr "الهاتف: 800-336825-1"
+
+msgid "Hours: Mon-Fri 8AM-8PM KSA"
+msgstr "ساعات العمل: من الاثنين إلى الجمعة من 8 صباحاً حتى 8 مساءً بتوقيت المملكة العربية السعودية"
+
+msgid "© 2025 Teledentify. All rights reserved. Licensed dental professionals."
+msgstr "© 2025 Teledentify. جميع الحقوق محفوظة. أطباء أسنان مرخصون."
+
+msgid "2025 Teledentify. All rights reserved."
+msgstr "2025 Teledentify. جميع الحقوق محفوظة."
+
+msgid "Our Specialized Services"
+msgstr "خدماتنا المتخصصة"
+
+msgid "Advanced AI-powered dental care solutions for better patient outcomes and experiences."
+msgstr "حلول متقدمة لطب الأسنان مدعومة بالذكاء الاصطناعي لتحسين نتائج المرضى وتجربتهم."
+
+msgid "Get Started"
+msgstr "ابدأ الآن"
+
+msgid "Dental Anxiety Prediction"
+msgstr "التنبؤ بقلق الأطفال من علاج الأسنان"
+
+msgid "Predicts whether a child is likely to experience dental anxiety during a visit, allowing for pre-emptive care strategies."
+msgstr "يتنبأ باحتمالية شعور الطفل بالقلق أثناء زيارة طبيب الأسنان، مما يتيح وضع استراتيجيات رعاية وقائية مسبقًا."
+
+msgid "Start"
+msgstr "ابدأ"
+
+msgid "Behavioral Cooperation Prediction"
+msgstr "التنبؤ بالتعاون السلوكي"
+
+msgid "Identifies children who may be uncooperative or fearful during treatment, enabling better preparation and approach."
+msgstr "يحدد الأطفال الذين قد يظهرون سلوكًا غير متعاون أو خوفًا أثناء العلاج، مما يساعد على تحسين التحضير وأساليب التعامل."
+
+msgid "Dental Anxiety Severity Scoring"
+msgstr "تقييم شدة قلق الأسنان"
+
+msgid "Provides an estimated anxiety severity score to guide tailored care strategies and interventions."
+msgstr "يوفر تقديرًا لدرجة شدة القلق لتوجيه استراتيجيات الرعاية والتدخلات المناسبة لكل حالة."
+
+msgid "BMI Behavioral Risk Classification"
+msgstr "تصنيف مخاطر السلوك المرتبطة بمؤشر كتلة الجسم"
+
+msgid "Predicts a child's BMI group based on psychological and behavioral indicators for comprehensive care planning."
+msgstr "يتنبأ بفئة مؤشر كتلة جسم الطفل اعتمادًا على المؤشرات النفسية والسلوكية لدعم التخطيط الشامل للرعاية الصحية."
+
+msgid "Cognitive Behavioral Insight & Feature Analysis"
+msgstr "تحليل السمات والرؤى السلوكية المعرفية"
+
+msgid "Shows which behavioral and demographic factors most influence anxiety and cooperation patterns."
+msgstr "يوضح العوامل السلوكية والديموغرافية الأكثر تأثيرًا على أنماط القلق والتعاون."
+
+msgid "Behavioral Cluster Profiling"
+msgstr "تصنيف الأنماط السلوكية"
+
+msgid "Groups children into behavioral profiles to enable personalized treatment planning and care approaches."
+msgstr "يقسم الأطفال إلى مجموعات سلوكية لدعم التخطيط العلاجي والرعاية المخصصة."
+
+msgid "Automatically identifies tooth decay using AI-powered image analysis to enable early and accurate dental care."
+msgstr "يكتشف تسوس الأسنان تلقائيًا باستخدام تحليل الصور بالذكاء الاصطناعي لتمكين التشخيص المبكر والدقيق."
+
+msgid "Advanced AI-powered dental care solutions for modern practices. Delivering precision, efficiency, and better patient outcomes."
+msgstr "حلول متقدمة لطب الأسنان مدعومة بالذكاء الاصطناعي للممارسات الحديثة، توفر دقة وكفاءة ونتائج أفضل للمرضى."
+
+msgid "Dental Anxiety Assessment"
+msgstr "تقييم قلق علاج الأسنان"
+
+
+msgid "Toggle site language"
+msgstr "تبديل لغة الموقع"
+
+msgid "Sensory Fear Triggers"
+msgstr "محفزات الخوف الحسي"
+
+msgid "Scared of the clinic smell"
+msgstr "الخوف من رائحة العيادة"
+
+msgid "Check if the smell of the dental clinic makes you feel scared or anxious."
+msgstr "حدد هذا الخيار إذا كانت رائحة عيادة الأسنان تجعلك تشعر بالخوف أو القلق."
+
+msgid "Scared of strange tastes"
+msgstr "الخوف من الطعم الغريب"
+
+msgid "Check if unfamiliar tastes at the dentist make you anxious."
+msgstr "حدد هذا الخيار إذا كانت الطعوم غير المألوفة لدى طبيب الأسنان تسبب لك القلق."
+
+msgid "Scared of pinch feeling"
+msgstr "الخوف من الإحساس بالوخز"
+
+msgid "Check if you feel scared by the pinch of dental instruments or injections."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالخوف من وخز أدوات الأسنان أو الحقن."
+
+msgid "Scared of numbness"
+msgstr "الخوف من التنميل"
+
+msgid "Check if numbness from anesthesia or procedures causes you anxiety."
+msgstr "حدد هذا الخيار إذا كان التنميل الناتج عن التخدير أو الإجراءات يسبب لك القلق."
+
+msgid "Scared of extraction"
+msgstr "الخوف من خلع الأسنان"
+
+msgid "Check if you are afraid of having a tooth extracted."
+msgstr "حدد هذا الخيار إذا كنت تخاف من خلع أحد الأسنان."
+
+msgid "Environmental Comfort"
+msgstr "الراحة البيئية"
+
+msgid "Waiting area is OK"
+msgstr "منطقة الانتظار مريحة"
+
+msgid "Check if you feel comfortable in the dental waiting area."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالراحة في منطقة الانتظار."
+
+msgid "Scared in waiting area"
+msgstr "الخوف في منطقة الانتظار"
+
+msgid "Check if you feel scared or uneasy while waiting for your appointment."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالخوف أو التوتر أثناء انتظار موعدك."
+
+msgid "Clinic smell is OK"
+msgstr "رائحة العيادة لا تزعجني"
+
+msgid "Check if the dental clinic smell does not bother you."
+msgstr "حدد هذا الخيار إذا كانت رائحة العيادة لا تسبب لك أي إزعاج."
+
+msgid "Behavioral Readiness & Past Experience"
+msgstr "الاستعداد السلوكي والخبرة السابقة"
+
+msgid "Scared of examination"
+msgstr "الخوف من الفحص"
+
+msgid "Check if you feel anxious or scared during dental check-ups or exams."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالقلق أو الخوف أثناء الفحص أو الكشف."
+
+msgid "Examination is OK"
+msgstr "الفحص لا يسبب لي قلقًا"
+
+msgid "Check if dental examinations do not make you feel anxious."
+msgstr "حدد هذا الخيار إذا كان فحص الأسنان لا يجعلك تشعر بالقلق."
+
+msgid "Scared of teeth cleaning"
+msgstr "الخوف من تنظيف الأسنان"
+
+msgid "Check if you are afraid of the teeth cleaning process at the dentist."
+msgstr "حدد هذا الخيار إذا كنت تخاف من عملية تنظيف الأسنان."
+
+msgid "Happy with teeth cleaning"
+msgstr "مرتاح أثناء تنظيف الأسنان"
+
+msgid "Check if you feel happy or comfortable when your teeth are being cleaned at the dentist."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالراحة أو الاطمئنان أثناء تنظيف الأسنان."
+
+msgid "Family & Background"
+msgstr "الخلفية العائلية"
+
+msgid "Middle child"
+msgstr "الابن الأوسط"
+
+msgid "Check if you are a middle child in your family (not the oldest or youngest)."
+msgstr "حدد هذا الخيار إذا كنت الابن الأوسط في العائلة."
+
+msgid "Shy at dentist"
+msgstr "الخجل عند طبيب الأسنان"
+
+msgid "Check if you feel shy or reserved when you visit the dentist."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالخجل أو التحفظ أثناء زيارة طبيب الأسنان."
+
+msgid "Other Features"
+msgstr "عوامل أخرى"
+
+msgid "Doctor mask is OK"
+msgstr "قناع الطبيب لا يزعجني"
+
+msgid "Check if you are comfortable with the dentist wearing a mask."
+msgstr "حدد هذا الخيار إذا كنت مرتاحًا لارتداء الطبيب القناع."
+
+msgid "Pinch on hand is OK"
+msgstr "الوخز في اليد لا يزعجني"
+
+msgid "Check if you are okay with a pinch on your hand (e.g., for anesthesia or procedures)."
+msgstr "حدد هذا الخيار إذا كنت لا تمانع الوخز في اليد."
+
+msgid "Strange taste is OK"
+msgstr "الطعم الغريب لا يزعجني"
+
+msgid "Check if unfamiliar tastes at the dentist do not bother you."
+msgstr "حدد هذا الخيار إذا كانت الطعوم غير المألوفة لا تسبب لك إزعاجًا."
+
+msgid "Hospital"
+msgstr "المستشفى"
+
+msgid "Check if you usually visit the hospital for dental care."
+msgstr "حدد هذا الخيار إذا كنت تتلقى علاج الأسنان عادةً في المستشفى."
+
+msgid "Scared of laying down"
+msgstr "الخوف من الاستلقاء"
+
+msgid "Check if you feel anxious or scared when lying down in the dental chair."
+msgstr "حدد هذا الخيار إذا كنت تشعر بالقلق أو الخوف عند الاستلقاء على كرسي الأسنان."
+
+msgid "Loss of Control"
+msgstr "فقدان السيطرة"
+
+msgid "Losing control (0–10):"
+msgstr "الخوف من فقدان السيطرة (0–10):"
+
+msgid "Rate from 0 (no fear) to 10 (extreme fear) how much you fear losing control during dental visits."
+msgstr "قيّم من 0 (لا يوجد خوف) إلى 10 (خوف شديد) مدى خوفك من فقدان السيطرة أثناء زيارة طبيب الأسنان."
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Processing, please wait..."
+msgstr "جارٍ المعالجة، يرجى الانتظار..."
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "An error occurred. Please try again."
+msgstr "حدث خطأ. يرجى المحاولة مرة أخرى."
+
+msgid "Captcha verification failed"
+msgstr "فشل التحقق من رمز التحقق (Captcha)"
+
+msgid "Our AI detected significant signs of dental anxiety based on your responses."
+msgstr "اكتشف نظام الذكاء الاصطناعي لدينا مؤشرات واضحة على وجود قلق من علاج الأسنان بناءً على إجاباتك."
+
+msgid "Try relaxation techniques like deep breathing before your appointment."
+msgstr "جرّب تقنيات الاسترخاء مثل التنفس العميق قبل موعدك."
+
+msgid "Bring a trusted friend or family member to support you."
+msgstr "اصطحب صديقًا موثوقًا أو أحد أفراد العائلة لدعمك."
+
+msgid "Let your dentist know about your anxiety so they can adapt their approach."
+msgstr "أخبر طبيب الأسنان بقلقك حتى يتمكن من تكييف أسلوبه بما يناسبك."
+
+msgid "Consider scheduling a consultation to discuss your concerns before treatment."
+msgstr "فكّر في حجز استشارة لمناقشة مخاوفك قبل بدء العلاج."
+
+msgid "Your responses suggest you are generally comfortable with dental visits."
+msgstr "تشير إجاباتك إلى أنك تشعر بالراحة بشكل عام أثناء زيارات طبيب الأسنان."
+
+msgid "Continue maintaining positive dental habits."
+msgstr "استمر في الحفاظ على عادات صحية إيجابية للعناية بالأسنان."
+
+msgid "Share your confidence with others who may be anxious."
+msgstr "شارك ثقتك مع الآخرين الذين قد يشعرون بالقلق."
+
+msgid "If you ever feel nervous, talk to your dental team—they are there to help."
+msgstr "إذا شعرت بالتوتر في أي وقت، تحدث مع فريق طب الأسنان — فهم موجودون لمساعدتك."
+
+msgid "Assessment Result"
+msgstr "نتائج التقييم"
+
+msgid "Not Anxious"
+msgstr "غير قلق"
+
+msgid "Anxious"
+msgstr "قلق"
+
+msgid "Our Services - Teledentify"
+msgstr "خدماتنا"
+
+
+msgid "Behavioral Expectation"
+msgstr "التوقع السلوكي"
+
+msgid "Child expects behavior: Scared"
+msgstr "توقع سلوك الطفل: خائف"
+
+msgid "Check if you expect your child to feel scared or anxious during the dental visit."
+msgstr "حدد هذا الخيار إذا كنت تتوقع أن يشعر طفلك بالخوف أو القلق أثناء زيارة طبيب الأسنان."
+
+msgid "Child expects behavior: OK"
+msgstr "توقع سلوك الطفل: طبيعي"
+
+msgid "Check if you expect your child to behave calmly and cooperatively during the dental visit."
+msgstr "حدد هذا الخيار إذا كنت تتوقع أن يتصرف طفلك بهدوء وتعاون أثناء زيارة طبيب الأسنان."
+
+msgid "Behavior group indicator"
+msgstr "مؤشر مجموعة السلوك"
+
+msgid "Check if your child fits into a specific behavioral group as advised by a professional."
+msgstr "حدد هذا الخيار إذا كان طفلك ينتمي إلى مجموعة سلوكية محددة بناءً على تقييم مختص."
+
+msgid "Sensory Triggers"
+msgstr "المحفزات الحسية"
+
+msgid "Afraid of pinch feeling"
+msgstr "الخوف من الإحساس بالوخز"
+
+msgid "Check if your child is afraid of the pinch sensation from dental instruments or injections."
+msgstr "حدد هذا الخيار إذا كان طفلك يخاف من الإحساس بالوخز الناتج عن أدوات الأسنان أو الحقن."
+
+msgid "Check if your child is comfortable with a pinch on the hand, such as for anesthesia."
+msgstr "حدد هذا الخيار إذا كان طفلك مرتاحًا للوخز في اليد مثل المستخدم في التخدير."
+
+msgid "Instrument sound OK"
+msgstr "صوت أدوات الأسنان لا يزعج الطفل"
+
+msgid "Check if your child is not bothered by the sound of dental instruments."
+msgstr "حدد هذا الخيار إذا كان صوت أدوات الأسنان لا يسبب إزعاجًا لطفلك."
+
+msgid "Instrument sound scares child"
+msgstr "صوت أدوات الأسنان يخيف الطفل"
+
+msgid "Check if your child feels scared or anxious when hearing dental equipment sounds."
+msgstr "حدد هذا الخيار إذا كان طفلك يشعر بالخوف أو القلق عند سماع أصوات معدات الأسنان."
+
+msgid "Extraction OK"
+msgstr "خلع الأسنان مقبول للطفل"
+
+msgid "Check if your child is comfortable with tooth extraction procedures."
+msgstr "حدد هذا الخيار إذا كان طفلك مرتاحًا لإجراءات خلع الأسنان."
+
+msgid "Chief complaint: Extraction"
+msgstr "الشكوى الرئيسية: خلع الأسنان"
+
+msgid "Check if the main reason for the dental visit is tooth extraction."
+msgstr "حدد هذا الخيار إذا كان السبب الرئيسي لزيارة طبيب الأسنان هو خلع الأسنان."
+
+msgid "Anxiety Factors"
+msgstr "عوامل القلق"
+
+msgid "Mother late anxiety: Very anxious"
+msgstr "قلق الأم مؤخرًا: قلق شديد"
+
+msgid "Check if the mother has shown high anxiety about the dental visit recently."
+msgstr "حدد هذا الخيار إذا أظهرت الأم مؤخرًا مستوى مرتفعًا من القلق تجاه زيارة طبيب الأسنان."
+
+msgid "Father slight anxiety (S_P)"
+msgstr "قلق الأب البسيط (S_P)"
+
+msgid "Check if the father is slightly anxious about the dental visit (S_P indicator)."
+msgstr "حدد هذا الخيار إذا كان الأب يشعر بقلق بسيط تجاه زيارة طبيب الأسنان."
+
+msgid "Father fairly anxious (Wr)"
+msgstr "قلق الأب المتوسط (Wr)"
+
+msgid "Check if the father is fairly anxious about the dental visit (Wr indicator)."
+msgstr "حدد هذا الخيار إذا كان الأب يشعر بقلق متوسط تجاه زيارة طبيب الأسنان."
+
+msgid "Father anxiety score 8"
+msgstr "درجة قلق الأب: 8"
+
+msgid "Check if the father's anxiety score is 8 (on a standardized scale)."
+msgstr "حدد هذا الخيار إذا كانت درجة قلق الأب تساوي 8 على مقياس معياري."
+
+msgid "Mother tomorrow: Slightly anxious"
+msgstr "قلق الأم غدًا: قلق بسيط"
+
+msgid "Check if the mother is expected to be slightly anxious about the dental visit tomorrow."
+msgstr "حدد هذا الخيار إذا كان من المتوقع أن تشعر الأم بقلق بسيط تجاه زيارة الغد."
+
+msgid "Father tomorrow: Fairly anxious"
+msgstr "قلق الأب غدًا: قلق متوسط"
+
+msgid "Check if the father is expected to be fairly anxious about the dental visit tomorrow."
+msgstr "حدد هذا الخيار إذا كان من المتوقع أن يشعر الأب بقلق متوسط تجاه زيارة الغد."
+
+msgid "Background"
+msgstr "الخلفية العامة"
+
+msgid "Parents are married"
+msgstr "الوالدان متزوجان"
+
+msgid "Check if the child's parents are married."
+msgstr "حدد هذا الخيار إذا كان والدا الطفل متزوجين."
+
+msgid "Check if the dental visit is at the hospital."
+msgstr "حدد هذا الخيار إذا كانت زيارة طبيب الأسنان تتم في المستشفى."
+
+msgid "Numeric Inputs"
+msgstr "المدخلات الرقمية"
+
+msgid "Child Number:"
+msgstr "ترتيب الطفل:"
+
+msgid "Enter the child's birth order or number in the family (e.g., 1 for oldest, 2 for second child)."
+msgstr "أدخل ترتيب الطفل في العائلة (مثلًا: 1 للأكبر، 2 للطفل الثاني)."
+
+msgid "Child Length (Height):"
+msgstr "طول الطفل (الطول):"
+
+msgid "Enter the child's height in centimeters."
+msgstr "أدخل طول الطفل بالسنتيمتر."
+
+msgid "Rate from 0 (no fear) to 10 (extreme fear) how much your child fears losing control during dental visits."
+msgstr "قيّم من 0 (لا خوف) إلى 10 (خوف شديد) مدى خوف طفلك من فقدان السيطرة أثناء زيارة طبيب الأسنان."
+
+msgid "Predict Behavior"
+msgstr "توقع السلوك"
+
+msgid "Your responses suggest cooperative behavior is likely during dental visits."
+msgstr "تشير إجاباتك إلى أن السلوك المتعاون مرجّح أثناء زيارات طبيب الأسنان."
+
+msgid "Continue supporting your child's positive attitude toward dental care."
+msgstr "استمر في دعم الموقف الإيجابي لطفلك تجاه العناية بالأسنان."
+
+msgid "Reinforce good experiences with praise."
+msgstr "عزّز التجارب الإيجابية بالتشجيع والمدح."
+
+msgid "Maintain open communication with your dental team."
+msgstr "حافظ على تواصل مفتوح مع فريق طب الأسنان."
+
+msgid "Scared"
+msgstr "خائف"
+
+msgid "Not Scared"
+msgstr "غير خائف"
+
+msgid "Uncooperative"
+msgstr "غير متعاون"
+
+msgid "Our AI detected signs of potential uncooperative behavior during dental visits."
+msgstr "اكتشف نظام الذكاء الاصطناعي لدينا مؤشرات محتملة على سلوك غير متعاون أثناء زيارات طبيب الأسنان."
+
+msgid "Prepare your child by explaining what will happen at the dentist."
+msgstr "حضّر طفلك من خلال شرح ما سيحدث عند طبيب الأسنان."
+
+msgid "Bring a comfort item (toy, blanket) to help them feel secure."
+msgstr "اصطحب عنصرًا مريحًا (لعبة أو بطانية) لمساعدة طفلك على الشعور بالأمان."
+
+msgid "Practice positive reinforcement before and after the visit."
+msgstr "استخدم التعزيز الإيجابي قبل الزيارة وبعدها."
+
+msgid "Let the dental team know about any previous challenges."
+msgstr "أبلغ فريق طب الأسنان بأي تحديات سابقة واجهها طفلك."
+
+msgid "Prediction Error: %(error)s"
+msgstr "خطأ في التنبؤ: %(error)s"
+
+# ──────────────────────────────────────────────
+# Block 6 — Dental History
+# ──────────────────────────────────────────────
+
+msgid "Dental History"
+msgstr "التاريخ السني"
+
+msgid "Your previous dental treatments and visit history"
+msgstr "سجل علاجاتك السنية السابقة وتاريخ زياراتك"
+
+msgid "Dental History — doctor can update"
+msgstr "التاريخ السني — يمكن للطبيب تعديله"
+
+msgid "Last updated:"
+msgstr "آخر تحديث:"
+
+msgid "Visit History"
+msgstr "تاريخ الزيارات"
+
+msgid "Treatment History"
+msgstr "تاريخ العلاجات"
+
+msgid "Previous Dental Visit"
+msgstr "الزيارة السنية السابقة"
+
+msgid "Visit Reason"
+msgstr "سبب الزيارة"
+
+msgid "Fillings History"
+msgstr "تاريخ الحشوات"
+
+msgid "Extractions History"
+msgstr "تاريخ الخلع"
+
+msgid "Pulp Therapy"
+msgstr "علاج العصب"
+
+msgid "Steel Crowns"
+msgstr "تيجان فولاذية"
+
+msgid "Recent Dental Pain"
+msgstr "ألم سني حديث"
+
+msgid "Save Dental History"
+msgstr "حفظ التاريخ السني"
+
+msgid "Dental history saved successfully."
+msgstr "تم حفظ التاريخ السني بنجاح."
+
+msgid "Dental history updated successfully."
+msgstr "تم تحديث التاريخ السني بنجاح."
+
+msgid "Less than 6 months ago"
+msgstr "منذ أقل من 6 أشهر"
+
+msgid "6 months – 1 year ago"
+msgstr "منذ 6 أشهر إلى سنة"
+
+msgid "1 – 2 years ago"
+msgstr "منذ سنة إلى سنتين"
+
+msgid "More than 2 years ago"
+msgstr "منذ أكثر من سنتين"
+
+msgid "Routine checkup"
+msgstr "فحص دوري"
+
+msgid "Pain / emergency"
+msgstr "ألم / طارئ"
+
+msgid "Trauma"
+msgstr "إصابة"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "-- Select --"
+msgstr "-- اختر --"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+# ──────────────────────────────────────────────
+# Block 7 — AI Prediction History Views
+# ──────────────────────────────────────────────
+
+msgid "AI Predictions"
+msgstr "تنبؤات الذكاء الاصطناعي"
+
+msgid "Your past dental AI assessment results"
+msgstr "نتائج تقييماتك السنية السابقة بالذكاء الاصطناعي"
+
+msgid "AI Prediction Results"
+msgstr "نتائج تنبؤات الذكاء الاصطناعي"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Assessment"
+msgstr "التقييم"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "Confidence"
+msgstr "مستوى الثقة"
+
+msgid "Dental Anxiety"
+msgstr "قلق الأسنان"
+
+msgid "Behavior"
+msgstr "السلوك"
+
+msgid "No AI assessments have been run yet."
+msgstr "لم يتم إجراء أي تقييم بعد."
+
+msgid "No AI assessments have been run for this patient yet."
+msgstr "لم يتم إجراء أي تقييم لهذا المريض بعد."
+
+msgid "Run Anxiety Assessment"
+msgstr "إجراء تقييم القلق"
+
+msgid "Run Behavior Assessment"
+msgstr "إجراء تقييم السلوك"
+
+# ──────────────────────────────────────────────
+# Block 8 — Medical Records
+# ──────────────────────────────────────────────
+
+msgid "Medical Records"
+msgstr "السجلات الطبية"
+
+msgid "Medical Records — Visit History"
+msgstr "السجلات الطبية — تاريخ الزيارات"
+
+msgid "Add New Record"
+msgstr "إضافة سجل جديد"
+
+msgid "Back to Patients"
+msgstr "العودة إلى المرضى"
+
+msgid "Back to Records"
+msgstr "العودة إلى السجلات"
+
+msgid "Visit Date"
+msgstr "تاريخ الزيارة"
+
+msgid "Diagnosis"
+msgstr "التشخيص"
+
+msgid "Treatment"
+msgstr "العلاج"
+
+msgid "Notes"
+msgstr "الملاحظات"
+
+msgid "Attachment"
+msgstr "المرفق"
+
+msgid "Allowed: pdf, jpg, png, docx"
+msgstr "المسموح به: pdf، jpg، png، docx"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "No medical records yet for this patient."
+msgstr "لا توجد سجلات طبية لهذا المريض بعد."
+
+msgid "Add First Record"
+msgstr "إضافة أول سجل"
+
+msgid "New Record"
+msgstr "سجل جديد"
+
+msgid "Edit Record"
+msgstr "تعديل السجل"
+
+msgid "New Medical Record"
+msgstr "سجل طبي جديد"
+
+msgid "Edit Medical Record"
+msgstr "تعديل السجل الطبي"
+
+msgid "Visit Information"
+msgstr "معلومات الزيارة"
+
+msgid "Clinical Notes"
+msgstr "الملاحظات السريرية"
+
+msgid "Current:"
+msgstr "الحالي:"
+
+msgid "Save Record"
+msgstr "حفظ السجل"
+
+msgid "Medical record saved successfully."
+msgstr "تم حفظ السجل الطبي بنجاح."
+
+msgid "Medical record updated successfully."
+msgstr "تم تحديث السجل الطبي بنجاح."
+
+# ──────────────────────────────────────────────
+# Block 9 — CSV Export
+# ──────────────────────────────────────────────
+
+msgid "Export Data"
+msgstr "إستخراج البيانات"
+
+msgid "Export Patient Data"
+msgstr "إستخراج بيانات المرضى"
+
+msgid "Download CSV files for your patients only"
+msgstr "تنزيل ملفات CSV لمرضاك فقط"
+
+msgid "Back to Dashboard"
+msgstr "العودة إلى لوحة التحكم"
+
+msgid "Patients"
+msgstr "المرضى"
+
+msgid "Demographics and profile data for all your assigned patients."
+msgstr "البيانات الديموغرافية وبيانات الملف الشخصي لجميع مرضاك."
+
+msgid "Columns:"
+msgstr "الأعمدة:"
+
+msgid "Download patients.csv"
+msgstr "تنزيل patients.csv"
+
+msgid "All AI assessment results (anxiety & behavior) for your patients."
+msgstr "جميع نتائج تقييمات الذكاء الاصطناعي (القلق والسلوك) لمرضاك."
+
+msgid "Download predictions.csv"
+msgstr "تنزيل predictions.csv"
+
+msgid "All visit records you have entered for your patients."
+msgstr "جميع سجلات الزيارات التي أدخلتها لمرضاك."
+
+msgid "Download medical_records.csv"
+msgstr "تنزيل medical_records.csv"
+
+msgid "Research Dataset"
+msgstr "مجموعة بيانات البحث"
+
+msgid "Merged flat table combining all patient data — profile, medical history, oral habits, dental history, and AI predictions."
+msgstr "جدول مدمج يجمع جميع بيانات المرضى — الملف الشخصي، التاريخ الطبي، العادات الفموية، التاريخ السني، وتنبؤات الذكاء الاصطناعي."
+
+msgid "One row per patient. Ideal for data analysis and ML research."
+msgstr "صف واحد لكل مريض. مثالي لتحليل البيانات وأبحاث التعلم الآلي."
+
+msgid "Download research_dataset.csv"
+msgstr "تنزيل research_dataset.csv"
+
+# ──────────────────────────────────────────────
+# Patient Dashboard
+# ──────────────────────────────────────────────
+
+msgid "My Dashboard"
+msgstr "لوحة التحكم الخاصة بي"
+
+msgid "Welcome back,"
+msgstr "مرحباً بعودتك،"
+
+msgid "My Predictions"
+msgstr "تنبؤاتي"
+
+msgid "My Doctor"
+msgstr "طبيبي"
+
+msgid "Prediction History"
+msgstr "سجل التنبؤات"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Uncooperative Behavior"
+msgstr "السلوك غير المتعاون"
+
+msgid "No Predictions Yet"
+msgstr "لا توجد تنبؤات بعد"
+
+msgid "Use the AI services above to get your first dental assessment."
+msgstr "استخدم خدمات الذكاء الاصطناعي للحصول على أول تقييم لأسنانك."
+
+# ──────────────────────────────────────────────
+# Medical History (Blocks 3–4)
+# ──────────────────────────────────────────────
+
+msgid "Medical History"
+msgstr "التاريخ الطبي"
+
+msgid "Premature Birth"
+msgstr "الولادة المبكرة"
+
+msgid "Systemic Disease"
+msgstr "مرض جهازي"
+
+msgid "e.g. Diabetes, Asthma — leave blank if none"
+msgstr "مثل: السكري، الربو — اتركه فارغاً إن لم يوجد"
+
+msgid "Medications Affecting Saliva"
+msgstr "أدوية تؤثر على اللعاب"
+
+msgid "Special Healthcare Needs"
+msgstr "احتياجات رعاية صحية خاصة"
+
+msgid "Mouth Breathing"
+msgstr "التنفس عن طريق الفم"
+
+msgid "Save Medical History"
+msgstr "حفظ التاريخ الطبي"
+
+msgid "Medical history saved successfully."
+msgstr "تم حفظ التاريخ الطبي بنجاح."
+
+msgid "Medical history updated successfully."
+msgstr "تم تحديث التاريخ الطبي بنجاح."
+
+# ──────────────────────────────────────────────
+# Common UI / Navigation
+# ──────────────────────────────────────────────
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Doctors"
+msgstr "الأطباء"
+
+msgid "Pending Doctors"
+msgstr "الأطباء قيد الانتظار"
+
+msgid "No Pending Doctors"
+msgstr "لا يوجد أطباء قيد انتظار الموافقة"
+
+msgid "All doctor registration requests have been processed."
+msgstr "تمت معالجة جميع طلبات تسجيل الأطباء."
+
+msgid "Role"
+msgstr "الدور"
+
+msgid "Approved At"
+msgstr "تمت الموافقة في"
+
+msgid "All active and admin doctors on the platform"
+msgstr "جميع الأطباء النشطين وأطباء الإدارة على المنصة."
+
+msgid "Review and manage doctor registration requests"
+msgstr "مراجعة وإدارة طلبات تسجيل الأطباء."
+
+msgid "Platform usage breakdown and prediction analytics"
+msgstr "تحليل تفصيلي لاستخدام المنصة والتحليلات التنبؤية."
+
+msgid "Uncooperative Behavior Prediction"
+msgstr "السلوك غير المتعاون"
+
+msgid "System Statistics"
+msgstr "إحصائيات النظام"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Register"
+msgstr "إنشاء حساب"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Loading..."
+msgstr "جارٍ التحميل..."
+
+# ──────────────────────────────────────────────
+# Register page
+# ──────────────────────────────────────────────
+
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+msgid "Join Teledentify to access AI dental assessments"
+msgstr "انضم إلى Teledentify للوصول إلى تقييمات الأسنان بالذكاء الاصطناعي"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
+
+msgid "Register as"
+msgstr "سجّل بوصفك"
+
+msgid "Doctor"
+msgstr "طبيب"
+
+msgid "Select Your Doctor"
+msgstr "اختر طبيبك"
+
+msgid "Choose a username"
+msgstr "اختر اسم مستخدم"
+
+msgid "Enter your email"
+msgstr "أدخل بريدك الإلكتروني"
+
+msgid "At least 6 characters"
+msgstr "6 أحرف على الأقل"
+
+msgid "Repeat your password"
+msgstr "أعد كتابة كلمة المرور"
+
+msgid "Already have an account?"
+msgstr "هل لديك حساب بالفعل؟"
+
+msgid "Username already taken."
+msgstr "اسم المستخدم مُستخدم بالفعل."
+
+msgid "Email already registered."
+msgstr "البريد الإلكتروني مسجّل بالفعل."
+
+msgid "Please select your doctor."
+msgstr "الرجاء اختيار طبيبك."
+
+msgid "Your doctor account has been created. Please wait for admin approval before logging in."
+msgstr "تم إنشاء حساب الطبيب الخاص بك. يرجى الانتظار حتى يتم الموافقة عليه من قِبل المسؤول قبل تسجيل الدخول."
+
+msgid "Account created successfully. Please log in."
+msgstr "تم إنشاء الحساب بنجاح. يرجى تسجيل الدخول."
+
+# ──────────────────────────────────────────────
+# Login page
+# ──────────────────────────────────────────────
+
+msgid "Welcome Back"
+msgstr "مرحباً بعودتك"
+
+msgid "Sign in to your Teledentify account"
+msgstr "سجّل دخولك إلى حسابك في Teledentify"
+
+msgid "Enter your password"
+msgstr "أدخل كلمة المرور"
+
+msgid "Remember Me"
+msgstr "تذكّرني"
+
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+msgid "Invalid email or password."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+# ──────────────────────────────────────────────
+# Admin dashboard
+# ──────────────────────────────────────────────
+
+msgid "Admin Dashboard"
+msgstr "لوحة تحكم المسؤول"
+
+msgid "Total Patients"
+msgstr "إجمالي المرضى"
+
+msgid "Active Doctors"
+msgstr "الأطباء النشطون"
+
+msgid "Pending Approval"
+msgstr "قيد الموافقة"
+
+msgid "Total Predictions"
+msgstr "إجمالي التنبؤات"
+
+msgid "Export Users"
+msgstr "إستخراج بيانات المستخدمين"
+
+msgid "Export Predictions"
+msgstr "إستخراج بيانات التنبؤات"
+
+# ──────────────────────────────────────────────
+# Doctor dashboard
+# ──────────────────────────────────────────────
+
+msgid "Doctor Dashboard"
+msgstr "لوحة تحكم الطبيب"
+
+msgid "Welcome,"
+msgstr "مرحباً،"
+
+msgid "My Patients"
+msgstr "مرضاي"
+
+msgid "Anxiety Predictions"
+msgstr "تنبؤات القلق"
+
+msgid "Behavior Predictions"
+msgstr "تنبؤات السلوك"
+
+msgid "Patient"
+msgstr "المريض"
+
+msgid "Registered"
+msgstr "تاريخ التسجيل"
+
+msgid "Predictions"
+msgstr "التنبؤات"
+
+msgid "No Patients Yet"
+msgstr "لا يوجد مرضى بعد"
+
+msgid "Patients who select you during registration will appear here."
+msgstr "سيظهر هنا المرضى الذين يختارونك عند التسجيل."
+
+# ──────────────────────────────────────────────
+# Base layout (header / footer)
+# ──────────────────────────────────────────────
+
+msgid "Language toggle"
+msgstr "تبديل اللغة"
+
+msgid "Licensed Dental Professionals"
+msgstr "أطباء أسنان مرخّصون"
+
+msgid "Professional dental care from the comfort of your home. Trusted for convenient, expert oral health assessments."
+msgstr "رعاية أسنان احترافية من راحة منزلك. موثوق بها لتقييمات صحة الفم بسهولة واحترافية."
+
+msgid "Mon – Fri, 8 AM – 8 PM KSA"
+msgstr "من الاثنين إلى الجمعة، 8 صباحاً – 8 مساءً (بتوقيت المملكة)"
+
+msgid "© 2025 Teledentify. All rights reserved."
+msgstr "© 2025 Teledentify. جميع الحقوق محفوظة."
+
+msgid "Back to top"
+msgstr "العودة إلى الأعلى"
+
+# ──────────────────────────────────────────────
+# Prediction result labels (stored in DB, displayed via _(pred.result_label))
+# ──────────────────────────────────────────────
+
+msgid "High Anxiety"
+msgstr "قلق مرتفع"
+
+msgid "Low Anxiety"
+msgstr "قلق منخفض"
+
+msgid "Cooperative"
+msgstr "متعاون"
+
+# ──────────────────────────────────────────────
+# Misc missing strings
+# ──────────────────────────────────────────────
+
+msgid "Statistics"
+msgstr "الإحصائيات"
+
+msgid "Dr."
+msgstr "د."
+
+msgid "Assigned Doctor"
+msgstr "الطبيب المعالج"
+
+msgid "Registered At"
+msgstr "تاريخ التسجيل"
+
+msgid "All registered patients on the platform"
+msgstr "جميع المرضى المسجّلين على المنصة"
+
+msgid "No patients have registered on the platform yet."
+msgstr "لم يسجّل أي مريض على المنصة بعد."
+
+msgid "-- Select your doctor --"
+msgstr "-- اختار الطبيب --"
+
+msgid "Start Your Assessment"
+msgstr "ابدأ تقييمك الان"
+
+
+#: app/services/prediction_service.py
+msgid "Your responses indicate low dental anxiety. You appear comfortable with most dental procedures."
+msgstr "تشير إجاباتك إلى قلق منخفض تجاه طب الأسنان. يبدو أنك مرتاح مع معظم الإجراءات السنّية."
+
+#: app/services/prediction_service.py
+msgid "Maintain regular dental check-ups every 6 months."
+msgstr "احرص على إجراء فحوصات الأسنان الدورية كل 6 أشهر."
+
+#: app/services/prediction_service.py
+msgid "Continue practicing good oral hygiene at home."
+msgstr "واصل ممارسة نظافة الفم الجيدة في المنزل."
+
+#: app/services/prediction_service.py
+msgid "Communicate openly with your dentist about any concerns."
+msgstr "تواصل بصراحة مع طبيب أسنانك بشأن أي مخاوف."
+
+#: app/services/prediction_service.py
+msgid "Your responses indicate elevated dental anxiety. This is common and manageable with the right support."
+msgstr "تشير إجاباتك إلى قلق مرتفع تجاه طب الأسنان. هذا أمر شائع ويمكن التعامل معه بالدعم المناسب."
+
+#: app/services/prediction_service.py
+msgid "Talk to your dentist about your fears before treatment begins."
+msgstr "تحدث مع طبيب أسنانك عن مخاوفك قبل بدء العلاج."
+
+#: app/services/prediction_service.py
+msgid "Ask about sedation or comfort options available at the clinic."
+msgstr "اسأل عن خيارات التخدير أو الراحة المتاحة في العيادة."
+
+#: app/services/prediction_service.py
+msgid "Practice deep breathing or relaxation exercises before appointments."
+msgstr "مارس تمارين التنفس العميق أو الاسترخاء قبل المواعيد."
+
+#: app/services/prediction_service.py
+msgid "Consider gradual exposure techniques with a dental professional."
+msgstr "فكّر في تقنيات التعرض التدريجي بمساعدة متخصص في طب الأسنان."
+
+
+#: app/services/prediction_service.py
+msgid "The child is predicted to be cooperative during the dental visit."
+msgstr "يُتوقع أن يكون الطفل متعاوناً خلال زيارة طبيب الأسنان."
+
+#: app/services/prediction_service.py
+msgid "Maintain a calm and positive environment throughout the visit."
+msgstr "حافظ على بيئة هادئة وإيجابية طوال فترة الزيارة."
+
+#: app/services/prediction_service.py
+msgid "Praise the child for their cooperative behavior."
+msgstr "امدح الطفل على سلوكه التعاوني."
+
+#: app/services/prediction_service.py
+msgid "Schedule short appointments to sustain comfort levels."
+msgstr "احجز مواعيد قصيرة للحفاظ على مستوى الراحة."
+
+#: app/services/prediction_service.py
+msgid "Uncooperative"
+msgstr "غير متعاون"
+
+#: app/services/prediction_service.py
+msgid "The child may show uncooperative behavior during the dental visit."
+msgstr "قد يُظهر الطفل سلوكاً غير متعاون خلال زيارة طبيب الأسنان."
+
+#: app/services/prediction_service.py
+msgid "Consider tell-show-do technique to familiarize the child with procedures."
+msgstr "فكّر في استخدام تقنية \"أخبر-أرِ-افعل\" لتعريف الطفل بالإجراءات."
+
+#: app/services/prediction_service.py
+msgid "Use positive reinforcement and praise during the visit."
+msgstr "استخدم التعزيز الإيجابي والمديح خلال الزيارة."
+
+#: app/services/prediction_service.py
+msgid "Discuss behavior management or sedation options with the dentist."
+msgstr "ناقش خيارات إدارة السلوك أو التخدير مع طبيب الأسنان."
+
+#: app/services/prediction_service.py
+msgid "Involve the child in the process to reduce fear and build trust."
+msgstr "أشرك الطفل في العملية لتقليل الخوف وبناء الثقة."
+
+# ──────────────────────────────────────────────
+# Patient Profile page
+# ──────────────────────────────────────────────
+
+msgid "My Profile"
+msgstr "ملفي الشخصي"
+
+msgid "Your demographic information"
+msgstr "معلوماتك الديموغرافية"
+
+msgid "Personal Information"
+msgstr "المعلومات الشخصية"
+
+msgid "Family Background"
+msgstr "الخلفية العائلية"
+
+msgid "Socioeconomic Information"
+msgstr "المعلومات الاجتماعية والاقتصادية"
+
+msgid "Age"
+msgstr "العمر"
+
+msgid "Sex"
+msgstr "الجنس"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Nationality"
+msgstr "الجنسية"
+
+msgid "e.g. Saudi Arabian"
+msgstr "مثال: سعودي"
+
+msgid "e.g. 25"
+msgstr "مثال: 25"
+
+msgid "e.g. 1"
+msgstr "مثال: 1"
+
+msgid "e.g. 3"
+msgstr "مثال: 3"
+
+msgid "Birth Order"
+msgstr "ترتيب الولادة"
+
+msgid "Number of Siblings"
+msgstr "عدد الأشقاء"
+
+msgid "Parent Education Level"
+msgstr "مستوى تعليم الوالدين"
+
+msgid "None"
+msgstr "لا يوجد"
+
+msgid "Primary"
+msgstr "ابتدائي"
+
+msgid "Secondary"
+msgstr "ثانوي"
+
+msgid "University"
+msgstr "جامعي"
+
+msgid "Postgraduate"
+msgstr "دراسات عليا"
+
+msgid "Household Income"
+msgstr "دخل الأسرة"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Middle"
+msgstr "متوسط"
+
+msgid "High"
+msgstr "مرتفع"
+
+msgid "Residence Type"
+msgstr "نوع السكن"
+
+msgid "Urban"
+msgstr "حضري"
+
+msgid "Suburban"
+msgstr "ضواحي"
+
+msgid "Rural"
+msgstr "ريفي"
+
+msgid "Save Profile"
+msgstr "حفظ الملف الشخصي"
+
+msgid "Profile saved successfully."
+msgstr "تم حفظ الملف الشخصي بنجاح."
+
+# ──────────────────────────────────────────────
+# Error pages (404 / 500 / 403)
+# ──────────────────────────────────────────────
+
+msgid "Page Not Found"
+msgstr "الصفحة غير موجودة"
+
+msgid "The page you are looking for doesn't exist or has been moved."
+msgstr "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
+
+msgid "Back to Home"
+msgstr "العودة إلى الرئيسية"
+
+msgid "Server Error"
+msgstr "خطأ في الخادم"
+
+msgid "Something Went Wrong"
+msgstr "حدث خطأ ما"
+
+msgid "An unexpected error occurred on our end. Please try again in a moment."
+msgstr "حدث خطأ غير متوقع من جانبنا. يرجى المحاولة مرة أخرى."
+
+msgid "If the problem persists, please contact us."
+msgstr "إذا استمرت المشكلة، يرجى التواصل معنا."
+
+# ──────────────────────────────────────────────
+# Password reset flow
+# ──────────────────────────────────────────────
+
+msgid "Forgot your password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+msgid "Contact your clinic administrator to reset it."
+msgstr "تواصل مع مسؤول العيادة لإعادة تعيينها."
+
+msgid "Reset Password"
+msgstr "إعادة تعيين كلمة المرور"
+
+msgid "Reset password for"
+msgstr "إعادة تعيين كلمة مرور"
+
+msgid "Set New Password"
+msgstr "تعيين كلمة مرور جديدة"
+
+msgid "Your account requires a new password before you can continue."
+msgstr "يتطلب حسابك تعيين كلمة مرور جديدة قبل المتابعة."
+
+msgid "New Password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Confirm New Password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+msgid "Enter new password"
+msgstr "أدخل كلمة المرور الجديدة"
+
+msgid "Confirm new password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+msgid "Set New Password"
+msgstr "تعيين كلمة مرور جديدة"
+
+msgid "Password updated successfully. Welcome!"
+msgstr "تم تحديث كلمة المرور بنجاح. مرحباً!"
+
+# ──────────────────────────────────────────────
+# Admin panel additions
+# ──────────────────────────────────────────────
+
+msgid "Temporary password for %(username)s: %(password)s — Share this with the user now. It will not be shown again."
+msgstr "كلمة المرور المؤقتة لـ %(username)s: %(password)s — شاركها مع المستخدم الآن. لن تُعرض مرة أخرى."
+
+msgid "User not found."
+msgstr "المستخدم غير موجود."
+
+msgid "Admin Doctor"
+msgstr "طبيب مسؤول"
+
+msgid "Predictions Breakdown"
+msgstr "تفاصيل التنبؤات"
+
+# ──────────────────────────────────────────────
+# Homepage additions
+# ──────────────────────────────────────────────
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Page"
+msgstr "صفحة"
+
+msgid "total"
+msgstr "إجمالي"
+
+msgid "Simple & Fast"
+msgstr "سهل وسريع"
+
+msgid "Personalized recommendations"
+msgstr "توصيات مخصصة"
+
+# ──────────────────────────────────────────────
+# pts-toolbar — search / filter / sort
+# ──────────────────────────────────────────────
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search by name or email…"
+msgstr "ابحث بالاسم أو البريد الإلكتروني…"
+
+msgid "Search by patient name or email…"
+msgstr "ابحث باسم المريض أو بريده الإلكتروني…"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Clear search"
+msgstr "مسح البحث"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Joined"
+msgstr "الانضمام"
+
+msgid "Filter by join date"
+msgstr "تصفية حسب تاريخ الانضمام"
+
+msgid "All time"
+msgstr "كل الأوقات"
+
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+msgid "Name A–Z"
+msgstr "الاسم أ–ي"
+
+msgid "Sort by joined"
+msgstr "ترتيب حسب الانضمام"
+
+msgid "Toggle sort order"
+msgstr "تبديل ترتيب الفرز"
+
+msgid "Oldest first"
+msgstr "الأقدم أولًا"
+
+msgid "Newest first"
+msgstr "الأحدث أولًا"
+
+msgid "doctor"
+msgstr "طبيب"
+
+msgid "doctors"
+msgstr "أطباء"
+
+msgid "patient"
+msgstr "مريض"
+
+msgid "patients"
+msgstr "مرضى"
+
+msgid "Active filters"
+msgstr "الفلاتر النشطة"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Remove search filter"
+msgstr "حذف فلتر البحث"
+
+msgid "Remove date filter"
+msgstr "حذف فلتر التاريخ"
+
+msgid "Clear all"
+msgstr "مسح الكل"
+
+msgid "Clear filters"
+msgstr "مسح الفلاتر"
+
+msgid "No doctors match your search"
+msgstr "لا يوجد أطباء يطابقون بحثك"
+
+msgid "No Doctors Yet"
+msgstr "لا يوجد أطباء بعد"
+
+msgid "No active doctors have been approved yet."
+msgstr "لم تتم الموافقة على أي طبيب نشط حتى الآن."
+
+msgid "No patients match your search"
+msgstr "لا يوجد مرضى يطابقون بحثك"
+
+# ──────────────────────────────────────────────
+# Temporary password flash message
+# ──────────────────────────────────────────────
+
+msgid "Temporary Password Reset"
+msgstr "إعادة تعيين كلمة المرور المؤقتة"
+
+msgid "Password reset for doctor"
+msgstr "تمت إعادة تعيين كلمة مرور الطبيب"
+
+msgid "Temporary Password"
+msgstr "كلمة المرور المؤقتة"
+
+msgid "Share this with the user now. It will not be shown again."
+msgstr "شارك هذه مع المستخدم الآن. لن تُعرض مرة أخرى."
+
+# ──────────────────────────────────────────────
+# Activate / Suspend actions
+# ──────────────────────────────────────────────
+
+msgid "Suspend"
+msgstr "تعليق الحساب"
+
+msgid "Activate"
+msgstr "تفعيل الحساب"
+
+msgid "Please confirm your password to continue."
+msgstr "يرجى تأكيد كلمة المرور للمتابعة."
+
+msgid "Confirm Identity"
+msgstr "تأكيد الهوية"
+
+msgid "Identity confirmed. Click Suspend or Activate again to apply the change."
+msgstr "تم تأكيد الهوية. انقر على تعليق أو تفعيل مرة أخرى لتطبيق التغيير."
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Change Password"
+msgstr "تغيير كلمة المرور"
+
+msgid "Enter your current password, then choose a new one."
+msgstr "أدخل كلمة مرورك الحالية، ثم اختر كلمة مرور جديدة."
+
+msgid "Incorrect password. Deletion cancelled."
+msgstr "كلمة مرور خاطئة. تم إلغاء الحذف."
+
+msgid "Update Password"
+msgstr "تحديث كلمة المرور"
+
+msgid "Suspended"
+msgstr "موقوف"
+
+msgid "has been activated."
+msgstr "تم تفعيل حسابه."
+
+msgid "has been suspended."
+msgstr "تم تعليق حسابه."
+
+msgid "Your account has been suspended. Please contact your administrator."
+msgstr "تم تعليق حسابك. يرجى التواصل مع المسؤول."
+
+msgid "Promote to Admin"
+msgstr "ترقية إلى مسؤول"
+
+msgid "Demote to Doctor"
+msgstr "تخفيض إلى طبيب"
+
+msgid "Promote"
+msgstr "ترقية"
+
+msgid "Demote"
+msgstr "تخفيض"
+
+msgid "has been promoted to Admin Doctor."
+msgstr "تمت ترقيته إلى طبيب مسؤول."
+
+msgid "has been demoted to Doctor."
+msgstr "تم تخفيضه إلى طبيب."
+
+msgid "You cannot change your own role."
+msgstr "لا يمكنك تغيير دورك الخاص."
+
+msgid "User not found or invalid role."
+msgstr "المستخدم غير موجود أو الدور غير صالح."
+
+# ──────────────────────────────────────────────
+# View Patients / Delete Account
+# ──────────────────────────────────────────────
+
+msgid "View Patients"
+msgstr "عرض المرضى"
+
+msgid "Delete Account"
+msgstr "حذف الحساب"
+
+msgid "Delete Permanently"
+msgstr "حذف نهائي"
+
+msgid "This action is permanent and cannot be undone. All data for this account will be deleted."
+msgstr "هذا الإجراء دائم ولا يمكن التراجع عنه. سيتم حذف جميع بيانات هذا الحساب."
+
+msgid "Type"
+msgstr "اكتب"
+
+msgid "to confirm"
+msgstr "للتأكيد"
+
+msgid "has been permanently deleted."
+msgstr "تم حذفه نهائياً."
+
+msgid "You cannot delete your own account."
+msgstr "لا يمكنك حذف حسابك الخاص."
+
+msgid "Username did not match. Deletion cancelled."
+msgstr "اسم المستخدم غير مطابق. تم إلغاء الحذف."
+
+# ── Password reset flow (new strings) ─────────────────────────
+
+msgid "An administrator has reset your password. Enter a new password of your choice below — your temporary password will stop working after this."
+msgstr "قام مسؤول النظام بإعادة تعيين كلمة مرورك. أدخل كلمة مرور جديدة من اختيارك أدناه — ستتوقف كلمة المرور المؤقتة عن العمل بعد ذلك."
+
+msgid "Unassigned"
+msgstr "غير مُعيَّن"
+
+msgid "Unassigned only"
+msgstr "غير المُعيَّنين فقط"
+
+msgid "You are about to reset the password for"
+msgstr "أنت على وشك إعادة تعيين كلمة المرور لـ"
+
+msgid "Their current password will stop working immediately."
+msgstr "ستتوقف كلمة المرور الحالية عن العمل فورًا."
+
+msgid "A one-time temporary password will be generated and shown to you."
+msgstr "سيتم إنشاء كلمة مرور مؤقتة لمرة واحدة وعرضها لك."
+
+msgid "They will be forced to set a new password on next login."
+msgstr "سيُجبر المستخدم على تعيين كلمة مرور جديدة عند تسجيل الدخول التالي."
+
+msgid "You must share the temporary password with the user yourself — it will not be emailed automatically."
+msgstr "يجب عليك مشاركة كلمة المرور المؤقتة مع المستخدم بنفسك — لن تُرسَل تلقائيًا عبر البريد الإلكتروني."
+
+msgid "Yes, Reset Password"
+msgstr "نعم، إعادة التعيين"
+
+# Medical history sections
+msgid "Birth & Development"
+msgstr "الولادة والنمو"
+
+msgid "Health Conditions"
+msgstr "الحالات الصحية"
+
+msgid "Your systemic health information"
+msgstr "معلوماتك الصحية العامة"
+
+msgid "Medical History — doctor can update"
+msgstr "السجل الطبي — يمكن للطبيب التعديل"
+
+msgid "Patient Profile — read only"
+msgstr "ملف المريض — للعرض فقط"
+
+# Sudo / elevate page
+msgid "Confirm Your Identity"
+msgstr "تأكيد هويتك"
+
+msgid "You are about to perform a sensitive action. Please re-enter your password to continue."
+msgstr "أنت على وشك تنفيذ إجراء حساس. يرجى إعادة إدخال كلمة المرور للمتابعة."
+
+msgid "Once confirmed, your elevated access will be valid for 15 minutes before you need to re-confirm again."
+msgstr "بعد التأكيد، سيظل وصولك الموسّع صالحاً لمدة 15 دقيقة قبل أن تحتاج إلى إعادة التأكيد."
+
+msgid "Please confirm your password to continue."
+msgstr "يرجى تأكيد كلمة المرور للمتابعة."
+
+msgid "Your Password"
+msgstr "كلمة المرور"
+
+msgid "Enter your current password"
+msgstr "أدخل كلمة المرور الحالية"
+
+msgid "Not you? Log out"
+msgstr "لست أنت؟ تسجيل الخروج"
+
+msgid "Identity confirmed. Now click 'Reset Password' again on the user — a temporary password will be generated for you to share."
+msgstr "تم تأكيد هويتك. انقر على «إعادة تعيين كلمة المرور» مجدداً على المستخدم — سيتم توليد كلمة مرور مؤقتة لمشاركتها معه."
+
+# Admin patients list
+msgid "View Profile"
+msgstr "عرض الملف الشخصي"
+
+msgid "Reassign Doctor"
+msgstr "إعادة تعيين الطبيب"
+
+msgid "Reassign"
+msgstr "إعادة تعيين"
+
+msgid "to a different doctor."
+msgstr "إلى طبيب آخر."
+
+msgid "Currently assigned to"
+msgstr "مُعيَّن حالياً إلى"
+
+msgid "Select Doctor"
+msgstr "اختر الطبيب"
+
+msgid "Unassign (no doctor)"
+msgstr "إلغاء التعيين (بدون طبيب)"
+
+msgid "reassigned to"
+msgstr "تمت إعادة تعيينه إلى"
+
+msgid "Your current password"
+msgstr "كلمة مرورك الحالية"
+
+# ── Doctor Profile pages ───────────────────────────────────────
+
+msgid "My Profile"
+msgstr "ملفي الشخصي"
+
+msgid "Manage your professional information"
+msgstr "إدارة معلوماتك المهنية"
+
+msgid "Complete Your Profile"
+msgstr "أكمل ملفك الشخصي"
+
+msgid "Help the admin review your registration by providing your professional details."
+msgstr "ساعد المسؤول في مراجعة تسجيلك بتقديم تفاصيلك المهنية."
+
+msgid "Skip for now"
+msgstr "تخطي الآن"
+
+msgid "Awaiting approval"
+msgstr "في انتظار الموافقة"
+
+msgid "Last saved"
+msgstr "آخر حفظ"
+
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "Last updated:"
+msgstr "آخر تحديث:"
+
+msgid "Updated"
+msgstr "تم التحديث"
+
+msgid "reviews"
+msgstr "تقييم"
+
+msgid "Change photo"
+msgstr "تغيير الصورة"
+
+msgid "Add photo"
+msgstr "إضافة صورة"
+
+msgid "Profile photo"
+msgstr "صورة الملف الشخصي"
+
+msgid "End time must be after start time."
+msgstr "يجب أن يكون وقت الانتهاء بعد وقت البداية."
+
+# ── Profile card sections ──────────────────────────────────────
+
+msgid "Basic Information"
+msgstr "المعلومات الأساسية"
+
+msgid "Professional Details"
+msgstr "التفاصيل المهنية"
+
+msgid "Education & Qualifications"
+msgstr "التعليم والمؤهلات"
+
+msgid "Availability & Booking"
+msgstr "التوفر والحجز"
+
+msgid "Contact Information"
+msgstr "معلومات التواصل"
+
+msgid "Visible only to your assigned patients and admin."
+msgstr "مرئي لمرضاك المُعيَّنين والمسؤول فقط."
+
+# ── Form field labels ──────────────────────────────────────────
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Profile Picture"
+msgstr "صورة الملف الشخصي"
+
+msgid "Medical Title"
+msgstr "اللقب الطبي"
+
+msgid "Specialty"
+msgstr "التخصص"
+
+msgid "Gender"
+msgstr "الجنس"
+
+msgid "Languages Spoken"
+msgstr "اللغات المتحدث بها"
+
+msgid "Years of Experience"
+msgstr "سنوات الخبرة"
+
+msgid "Current Hospital / Clinic"
+msgstr "المستشفى / العيادة الحالية"
+
+msgid "Medical License Number"
+msgstr "رقم الترخيص الطبي"
+
+msgid "Degree(s)"
+msgstr "الدرجة العلمية"
+
+msgid "University"
+msgstr "الجامعة"
+
+msgid "Graduation Year"
+msgstr "سنة التخرج"
+
+msgid "Additional Training / Fellowships"
+msgstr "التدريب الإضافي / الزمالات"
+
+msgid "Available Days"
+msgstr "أيام التوفر"
+
+msgid "Time Slots"
+msgstr "الفترات الزمنية"
+
+msgid "Appointment Duration"
+msgstr "مدة الموعد"
+
+msgid "Consultation Fees"
+msgstr "رسوم الاستشارة"
+
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+msgid "Contact Email"
+msgstr "البريد الإلكتروني للتواصل"
+
+msgid "Save Profile"
+msgstr "حفظ الملف الشخصي"
+
+# ── Form field descriptions ────────────────────────────────────
+
+msgid "e.g. Consultant, Specialist, General Practitioner"
+msgstr "مثال: استشاري، أخصائي، طبيب عام"
+
+msgid "e.g. Pediatric Dentistry, Orthodontics"
+msgstr "مثال: طب أسنان الأطفال، تقويم الأسنان"
+
+msgid "Comma-separated, e.g. English, Arabic, French"
+msgstr "مفصولة بفواصل، مثال: الإنجليزية، العربية، الفرنسية"
+
+msgid "e.g. BDS, MDS, PhD"
+msgstr "مثال: بكالوريوس أسنان، ماجستير، دكتوراه"
+
+msgid "e.g. Mon, Tue, Wed, Thu"
+msgstr "مثال: الإثنين، الثلاثاء، الأربعاء، الخميس"
+
+msgid "e.g. 09:00–13:00, 15:00–18:00"
+msgstr "مثال: 09:00–13:00، 15:00–18:00"
+
+# ── Form placeholders ──────────────────────────────────────────
+
+msgid "e.g. Dr. Jane Smith"
+msgstr "مثال: د. محمد أحمد"
+
+msgid "e.g. Consultant"
+msgstr "مثال: استشاري"
+
+msgid "e.g. Pediatric Dentistry"
+msgstr "مثال: طب أسنان الأطفال"
+
+msgid "e.g. English, Arabic, French"
+msgstr "مثال: العربية، الإنجليزية، الفرنسية"
+
+msgid "Hospital or Clinic name"
+msgstr "اسم المستشفى أو العيادة"
+
+msgid "e.g. SA-2024-XXXXX"
+msgstr "مثال: SA-2024-XXXXX"
+
+msgid "BDS, MDS…"
+msgstr "بكالوريوس أسنان، ماجستير..."
+
+msgid "University or institution name"
+msgstr "اسم الجامعة أو المؤسسة"
+
+msgid "Fellowships, certificates, workshops…"
+msgstr "زمالات، شهادات، ورش عمل..."
+
+# ── Gender choices ─────────────────────────────────────────────
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Other"
+msgstr "آخر"
+
+# ── Validation messages ────────────────────────────────────────
+
+msgid "Images only (jpg, png)."
+msgstr "الصور فقط (jpg، png)."
+
+# ── Day abbreviations (used in day picker) ─────────────────────
+
+msgid "Mon"
+msgstr "إثنين"
+
+msgid "Tue"
+msgstr "ثلاثاء"
+
+msgid "Wed"
+msgstr "أربعاء"
+
+msgid "Thu"
+msgstr "خميس"
+
+msgid "Fri"
+msgstr "جمعة"
+
+msgid "Sat"
+msgstr "سبت"
+
+msgid "Sun"
+msgstr "أحد"
+
+# ── Availability input addons ──────────────────────────────────
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "min"
+msgstr "دقيقة"
+
+msgid "SAR"
+msgstr "ر.س"
+
+# ── Admin doctor profile view ──────────────────────────────────
+
+msgid "Doctor Profile"
+msgstr "الملف الشخصي للطبيب"
+
+msgid "No Profile Submitted"
+msgstr "لم يتم تقديم الملف الشخصي"
+
+msgid "This doctor skipped the profile step during registration."
+msgstr "تخطى هذا الطبيب خطوة الملف الشخصي أثناء التسجيل."
+
+msgid "Languages"
+msgstr "اللغات"
+
+msgid "Hospital / Clinic"
+msgstr "المستشفى / العيادة"
+
+msgid "License Number"
+msgstr "رقم الترخيص"
+
+msgid "Additional Training"
+msgstr "التدريب الإضافي"
+
+msgid "Appt. Duration"
+msgstr "مدة الموعد"
+
+msgid "Account Email"
+msgstr "البريد الإلكتروني للحساب"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "yrs"
+msgstr "سنة"
+
+# ── Status badges ──────────────────────────────────────────────
+
+msgid "Pending"
+msgstr "قيد المراجعة"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Suspended"
+msgstr "موقوف"
+
+msgid "Admin Doctor"
+msgstr "طبيب مسؤول"
+
+# ── Action buttons ─────────────────────────────────────────────
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Approve"
+msgstr "موافقة"
+
+msgid "Reject"
+msgstr "رفض"
+
+msgid "Approve Dr."
+msgstr "الموافقة على د."
+
+msgid "Reject and remove Dr."
+msgstr "رفض وإزالة د."
+
+msgid "Dr."
+msgstr "د."
+
+# ── Patient reassignment ────────────────────────────────────────
+
+msgid "unassigned from doctor."
+msgstr "تمت إزالة تعيينه من الطبيب."
+
+msgid "Currently unassigned"
+msgstr "غير مُعيَّن حالياً"
+
+# ── Password / identity ─────────────────────────────────────────
+
+msgid "Current Password"
+msgstr "كلمة المرور الحالية"
+
+msgid "Password updated successfully."
+msgstr "تم تحديث كلمة المرور بنجاح."
+
+msgid "Current password is incorrect."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "Incorrect password."
+msgstr "كلمة المرور غير صحيحة."
+
+msgid "Identity confirmed. Click the role action again to apply the change."
+msgstr "تم تأكيد الهوية. انقر على إجراء الدور مرة أخرى لتطبيق التغيير."
+
+msgid "Identity confirmed. You have 15 minutes of elevated access — click the action again to proceed."
+msgstr "تم تأكيد الهوية. لديك 15 دقيقة من الوصول المرتفع — انقر على الإجراء مرة أخرى للمتابعة."
+
+msgid "Password must contain at least one uppercase letter."
+msgstr "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل."
+
+msgid "Password must contain at least one number."
+msgstr "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل."
+
+msgid "Password must contain at least one special character (!@#$%^&* etc.)."
+msgstr "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل (!@#$%^&* إلخ)."
+
+# ── Homepage how-it-works steps ─────────────────────────────────
+
+msgid "Step"
+msgstr "الخطوة"
+
+msgid "Select one of our expert-driven AI services:"
+msgstr "اختر إحدى خدمات الذكاء الاصطناعي المتخصصة لدينا:"
+
+msgid "Fill in the secure form with the child's details:"
+msgstr "أدخل تفاصيل الطفل في النموذج الآمن:"
+
+msgid "Our AI processes your data and delivers:"
+msgstr "يعالج الذكاء الاصطناعي لدينا بياناتك ويقدم:"
+
+msgid "Use the insights to make a difference:"
+msgstr "استخدم الرؤى لإحداث فارق حقيقي:"
+
+# ── Photo instructions (index.html) ────────────────────────────
+
+msgid "The phone camera lens should be aligned with the child's mouth and positioned at a distance of 10 to 15 cm."
+msgstr "يجب محاذاة عدسة كاميرا الهاتف مع فم الطفل وتثبيتها على بُعد 10 إلى 15 سم."
+
+msgid "The phone camera lens should be aligned with the tilted head and positioned at a distance of 10 to 15 cm."
+msgstr "يجب محاذاة عدسة الكاميرا مع الرأس المائل وتثبيتها على بُعد 10 إلى 15 سم."
+
+msgid "The person taking the photo should position themselves above the child's head level."
+msgstr "يجب على الشخص الذي يلتقط الصورة أن يضع نفسه فوق مستوى رأس الطفل."
+
+msgid "The person taking the photo should position themselves below the child's head level."
+msgstr "يجب على الشخص الذي يلتقط الصورة أن يضع نفسه أسفل مستوى رأس الطفل."
+
+# ── Services page ───────────────────────────────────────────────
+
+msgid "Predicts a child's BMI group based on psychological and behavioral indicators for comprehensive care planning."
+msgstr "يتنبأ بمجموعة مؤشر كتلة الجسم للطفل بناءً على المؤشرات النفسية والسلوكية لتخطيط رعاية شاملة."
+
+# ── Auth / account status ───────────────────────────────────────
+
+msgid "Awaiting Approval"
+msgstr "بانتظار الموافقة"
+
+msgid "Back to Login"
+msgstr "العودة إلى تسجيل الدخول"
+
+msgid "Your doctor account is under review"
+msgstr "حسابك الطبي قيد المراجعة"
+
+msgid "Thank you for registering as a doctor on Teledentify."
+msgstr "شكراً لتسجيلك كطبيب في تيلي دنتيفاي."
+
+msgid "Your account is currently pending approval by the admin doctor. You will be able to log in once your account has been approved."
+msgstr "حسابك قيد المراجعة من قِبَل الطبيب المسؤول. ستتمكن من تسجيل الدخول بمجرد الموافقة على حسابك."
+
+msgid "If you believe this is taking too long, please contact us."
+msgstr "إذا كنت تعتقد أن هذا يستغرق وقتاً طويلاً، يرجى التواصل معنا."
+
+msgid "Profile saved. Your registration request has been sent to the admin for review."
+msgstr "تم حفظ ملفك الشخصي. تم إرسال طلب تسجيلك إلى المسؤول للمراجعة."
+
+# ── Error pages ─────────────────────────────────────────────────
+
+msgid "Access Forbidden"
+msgstr "الوصول محظور"
+
+msgid "You do not have permission to access this page."
+msgstr "ليس لديك إذن للوصول إلى هذه الصفحة."
+
+msgid "Please log in to access this page."
+msgstr "يرجى تسجيل الدخول للوصول إلى هذه الصفحة."
+
+# ── Admin actions ───────────────────────────────────────────────
+
+msgid "You cannot reset your own password from here. Use 'Change Password' in the top menu."
+msgstr "لا يمكنك إعادة تعيين كلمة مرورك من هنا. استخدم 'تغيير كلمة المرور' في القائمة العلوية."
+
+msgid "Patient not found."
+msgstr "المريض غير موجود."
+
+# ── Doctor profile actions ──────────────────────────────────────
+
+msgid "Profile updated successfully."
+msgstr "تم تحديث الملف الشخصي بنجاح."
+
+msgid "Invalid rating value."
+msgstr "قيمة التقييم غير صالحة."
+
+msgid "Thank you for your rating!"
+msgstr "شكراً على تقييمك!"
+
+# ── Validation ──────────────────────────────────────────────────
+
+msgid "This username is not available."
+msgstr "اسم المستخدم هذا غير متاح."
+
+msgid "This email is not available."
+msgstr "هذا البريد الإلكتروني غير متاح."
+
+msgid "Please complete the reCAPTCHA before submitting."
+msgstr "يرجى إكمال reCAPTCHA قبل الإرسال."
+
+# ── Patient profile fields ──────────────────────────────────────
+
+msgid "Parent Education"
+msgstr "تعليم الوالدين"
+
+msgid "Last updated by patient:"
+msgstr "آخر تحديث من قِبَل المريض:"
+
+msgid "Your feeding history and oral hygiene habits"
+msgstr "تاريخ تغذيتك وعادات صحة الفم"
+
+# ── Diet & Oral Habits section titles ──────────────────────────
+
+msgid "Diet & Oral Habits"
+msgstr "النظام الغذائي والعادات الفموية"
+
+msgid "Diet & Oral Habits — doctor can update"
+msgstr "النظام الغذائي والعادات الفموية — يمكن للطبيب التحديث"
+
+msgid "Diet & Sugar Intake"
+msgstr "النظام الغذائي واستهلاك السكر"
+
+msgid "Feeding History"
+msgstr "تاريخ التغذية"
+
+msgid "Oral Hygiene"
+msgstr "نظافة الفم"
+
+msgid "Save Diet & Oral Habits"
+msgstr "حفظ النظام الغذائي والعادات الفموية"
+
+msgid "Diet & oral habits saved successfully."
+msgstr "تم حفظ النظام الغذائي والعادات الفموية بنجاح."
+
+msgid "Diet & oral habits updated successfully."
+msgstr "تم تحديث النظام الغذائي والعادات الفموية بنجاح."
+
+# ── Feeding / oral habits form fields ──────────────────────────
+
+msgid "Breastfeeding Duration"
+msgstr "مدة الرضاعة الطبيعية"
+
+msgid "Bottle Feeding"
+msgstr "الرضاعة بالزجاجة"
+
+msgid "Sleeping with Bottle"
+msgstr "النوم مع الزجاجة"
+
+msgid "Sweetened Milk"
+msgstr "الحليب المحلى"
+
+msgid "Night Feeding"
+msgstr "الرضاعة الليلية"
+
+msgid "Daily Sugar Frequency"
+msgstr "تكرار تناول السكر يومياً"
+
+msgid "Snacking Between Meals"
+msgstr "تناول الوجبات الخفيفة بين الوجبات"
+
+msgid "Sugary Drinks"
+msgstr "المشروبات السكرية"
+
+msgid "Brushing Start Age"
+msgstr "عمر البدء بتفريش الأسنان"
+
+msgid "Brushing Frequency"
+msgstr "تكرار التفريش"
+
+msgid "Who Brushes"
+msgstr "من يقوم بالتفريش"
+
+msgid "Fluoride Toothpaste"
+msgstr "معجون أسنان بالفلوريد"
+
+msgid "Toothpaste Amount"
+msgstr "كمية معجون الأسنان"
+
+msgid "Floss Use"
+msgstr "استخدام خيط الأسنان"
+
+msgid "Fluoride Varnish History"
+msgstr "تاريخ ورنيش الفلوريد"
+
+# ── Feeding / oral habits select choices ───────────────────────
+
+msgid "Never"
+msgstr "أبداً"
+
+msgid "Never started"
+msgstr "لم يبدأ قط"
+
+msgid "0 – 6 months"
+msgstr "0 – 6 أشهر"
+
+msgid "6 – 12 months"
+msgstr "6 – 12 شهراً"
+
+msgid "> 12 months"
+msgstr "أكثر من 12 شهراً"
+
+msgid "Before 1 year"
+msgstr "قبل سنة واحدة"
+
+msgid "1 – 2 years"
+msgstr "1 – 2 سنتين"
+
+msgid "2 – 3 years"
+msgstr "2 – 3 سنوات"
+
+msgid "After 3 years"
+msgstr "بعد 3 سنوات"
+
+msgid "Once / day"
+msgstr "مرة / يوم"
+
+msgid "Twice / day"
+msgstr "مرتين / يوم"
+
+msgid "1 – 2 times / day"
+msgstr "1 – 2 مرات / يوم"
+
+msgid "3 – 4 times / day"
+msgstr "3 – 4 مرات / يوم"
+
+msgid "5+ times / day"
+msgstr "5+ مرات / يوم"
+
+msgid "3+ times / day"
+msgstr "3+ مرات / يوم"
+
+msgid "Child alone"
+msgstr "الطفل وحده"
+
+msgid "Parent"
+msgstr "الوالد / الوالدة"
+
+msgid "Child & Parent"
+msgstr "الطفل والوالد"
+
+msgid "Smear"
+msgstr "كمية مسحة"
+
+msgid "Pea size"
+msgstr "حجم حبة البازلاء"
+
+msgid "Adult amount"
+msgstr "كمية البالغين"
+
+
+# ──────────────────────────────────────────────
+# Caries Detection — form & results
+# ──────────────────────────────────────────────
+
+msgid "AI-Powered"
+msgstr "مدعوم بالذكاء الاصطناعي"
+
+msgid "AI-powered image analysis that automatically identifies tooth decay, enabling early diagnosis and timely treatment for better dental outcomes."
+msgstr "تحليل صور مدعوم بالذكاء الاصطناعي يرصد تسوس الأسنان تلقائياً، مما يتيح التشخيص المبكر والعلاج في الوقت المناسب لنتائج سنية أفضل."
+
+msgid "Upload a dental photo and our AI will analyze it using three specialized models to detect caries, missing teeth, and fillings."
+msgstr "ارفع صورة سنية وسيحللها الذكاء الاصطناعي باستخدام ثلاثة نماذج متخصصة للكشف عن التسوس والأسنان المفقودة والحشوات."
+
+msgid "Missing Teeth"
+msgstr "الأسنان المفقودة"
+
+msgid "Filling Detection"
+msgstr "كشف الحشوات"
+
+msgid "Drop your dental image here"
+msgstr "أسقط صورة أسنانك هنا"
+
+msgid "or click to browse"
+msgstr "أو انقر للتصفح"
+
+msgid "JPG or PNG, max 10 MB"
+msgstr "JPG أو PNG، بحد أقصى 10 ميجابايت"
+
+msgid "Change image"
+msgstr "تغيير الصورة"
+
+msgid "Analyze Image"
+msgstr "تحليل الصورة"
+
+msgid "Guidelines"
+msgstr "الإرشادات"
+
+msgid "Photo Instructions"
+msgstr "تعليمات التصوير"
+
+msgid "Follow these simple guidelines to capture clear dental photos for accurate assessment."
+msgstr "اتبع هذه الإرشادات البسيطة لالتقاط صور أسنان واضحة للحصول على تقييم دقيق."
+
+msgid "Follow these simple guidelines to capture clear dental photos for accurate assessment"
+msgstr "اتبع هذه الإرشادات البسيطة لالتقاط صور أسنان واضحة للحصول على تقييم دقيق"
+
+msgid "Analyzing your image"
+msgstr "جارٍ تحليل صورتك"
+
+msgid "Our AI models are processing your dental photo. This may take a moment..."
+msgstr "تقوم نماذج الذكاء الاصطناعي بمعالجة صورتك السنية. قد يستغرق ذلك لحظة..."
+
+msgid "Uploading"
+msgstr "جارٍ الرفع"
+
+msgid "Detecting Caries"
+msgstr "كشف التسوس"
+
+msgid "Detecting Fillings"
+msgstr "كشف الحشوات"
+
+msgid "Finalizing"
+msgstr "جارٍ الإنهاء"
+
+msgid "Detection Results"
+msgstr "نتائج الكشف"
+
+msgid "Three specialized AI models analyzed your dental image. Review the annotated results below."
+msgstr "حللت ثلاثة نماذج ذكاء اصطناعي متخصصة صورتك السنية. راجع النتائج الموضحة أدناه."
+
+msgid "Download Original Image"
+msgstr "تنزيل الصورة الأصلية"
+
+msgid "Model 1"
+msgstr "النموذج 1"
+
+msgid "Caries & Missing Detection"
+msgstr "كشف التسوس والأسنان المفقودة"
+
+msgid "Model 1 — Caries and Missing teeth"
+msgstr "النموذج 1 — التسوس والأسنان المفقودة"
+
+msgid "Caries"
+msgstr "تسوس"
+
+msgid "Missing"
+msgstr "مفقود"
+
+msgid "Fillings"
+msgstr "حشوات"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Model 2"
+msgstr "النموذج 2"
+
+msgid "Model 2 — Filling detection"
+msgstr "النموذج 2 — كشف الحشوات"
+
+msgid "Model 3"
+msgstr "النموذج 3"
+
+msgid "Caries Confirmation"
+msgstr "تأكيد التسوس"
+
+msgid "Model 3 — Caries confirmation"
+msgstr "النموذج 3 — تأكيد التسوس"
+
+msgid "Detections"
+msgstr "اكتشافات"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "No Issues Detected"
+msgstr "لم يتم اكتشاف مشكلات"
+
+msgid "Our AI models did not detect any caries, missing teeth, or fillings in the uploaded image."
+msgstr "لم تكتشف نماذج الذكاء الاصطناعي أي تسوس أو أسنان مفقودة أو حشوات في الصورة المرفوعة."
+
+msgid "These results are AI-generated and should be reviewed by a qualified dental professional."
+msgstr "هذه النتائج مولّدة بالذكاء الاصطناعي ويجب مراجعتها من قِبل طبيب أسنان مؤهل."
+
+msgid "No Issues"
+msgstr "لا مشكلات"
+
+msgid "Run Caries Detection"
+msgstr "إجراء كشف التسوس"
+
+# ──────────────────────────────────────────────
+# Doctors list page (patient-facing)
+# ──────────────────────────────────────────────
+
+msgid "Find a Doctor"
+msgstr "ابحث عن طبيب"
+
+msgid "Browse our verified specialists and send a join request to get started."
+msgstr "تصفح متخصصينا المعتمدين وأرسل طلب انضمام للبدء."
+
+msgid "Browse our specialists and send a join request to get started."
+msgstr "تصفح أطباءنا وأرسل طلب انضمام للبدء."
+
+msgid "Search by doctor name…"
+msgstr "ابحث باسم الطبيب…"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Top Rated"
+msgstr "الأعلى تقييماً"
+
+msgid "Lowest Rated"
+msgstr "الأدنى تقييماً"
+
+msgid "Newest"
+msgstr "الأحدث"
+
+msgid "Oldest"
+msgstr "الأقدم"
+
+msgid "Name A→Z"
+msgstr "الاسم أ→ي"
+
+msgid "Name Z→A"
+msgstr "الاسم ي→أ"
+
+msgid "Most Experienced"
+msgstr "الأكثر خبرة"
+
+msgid "My Requests"
+msgstr "طلباتي"
+
+msgid "All Doctors"
+msgstr "جميع الأطباء"
+
+msgid "Approved"
+msgstr "موافق عليه"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "doctor(s) found"
+msgstr "طبيب/أطباء موجودون"
+
+msgid "page"
+msgstr "صفحة"
+
+msgid "Re-apply"
+msgstr "إعادة التقديم"
+
+msgid "No ratings yet"
+msgstr "لا يوجد تقييمات بعد"
+
+msgid "Select"
+msgstr "اختيار"
+
+msgid "➕ Select"
+msgstr "➕ اختيار"
+
+msgid "No Doctors Found"
+msgstr "لا يوجد أطباء"
+
+msgid "Try adjusting your search or filters."
+msgstr "حاول تعديل البحث أو الفلاتر."
+
+msgid "Clear Filters"
+msgstr "مسح الفلاتر"
+
+msgid "✕ Clear Filters"
+msgstr "✕ مسح الفلاتر"
+
+msgid "yrs exp."
+msgstr "سنة خبرة"
+
+msgid "Contact details are visible to approved patients only."
+msgstr "تفاصيل التواصل مرئية للمرضى الموافق عليهم فقط."
+
+# ──────────────────────────────────────────────
+# Doctor public profile page
+# ──────────────────────────────────────────────
+
+msgid "Back to Doctors"
+msgstr "العودة إلى الأطباء"
+
+msgid "Accepting Patients"
+msgstr "يقبل مرضى جدد"
+
+msgid "Currently Not Available"
+msgstr "غير متاح حالياً"
+
+msgid "Professional"
+msgstr "المعلومات المهنية"
+
+msgid "Hospital / Clinic"
+msgstr "المستشفى / العيادة"
+
+msgid "Experience"
+msgstr "الخبرة"
+
+msgid "years"
+msgstr "سنوات"
+
+msgid "Languages"
+msgstr "اللغات"
+
+msgid "Education"
+msgstr "التعليم"
+
+msgid "Degree"
+msgstr "الدرجة العلمية"
+
+msgid "University"
+msgstr "الجامعة"
+
+msgid "Graduated"
+msgstr "سنة التخرج"
+
+msgid "Additional Training"
+msgstr "تدريب إضافي"
+
+msgid "Availability"
+msgstr "أوقات التوفر"
+
+msgid "Available Days"
+msgstr "الأيام المتاحة"
+
+msgid "Time Slots"
+msgstr "الفترات الزمنية"
+
+msgid "Appointment Duration"
+msgstr "مدة الموعد"
+
+msgid "Consultation Fee"
+msgstr "رسوم الاستشارة"
+
+msgid "SAR"
+msgstr "ريال"
+
+# ──────────────────────────────────────────────
+# Patient dashboard additions
+# ──────────────────────────────────────────────
+
+msgid "Your doctor is currently unavailable. Appointment booking is disabled until they return."
+msgstr "طبيبك غير متاح حالياً. تم تعطيل حجز المواعيد حتى يعود."
+
+msgid "This doctor is currently unavailable"
+msgstr "هذا الطبيب غير متاح حالياً"
+
+msgid "Your assigned doctor is currently unavailable. Please find a new doctor."
+msgstr "طبيبك المعالج غير متاح حالياً. يرجى البحث عن طبيب آخر."
+
+msgid "Your doctor is currently unavailable"
+msgstr "طبيبك غير متاح حالياً"
+
+msgid "View Profile"
+msgstr "عرض الملف الشخصي"
+
+msgid "Get Your Assessment Now"
+msgstr "احصل على تقييمك الآن"
+
+msgid "No Doctor Assigned Yet"
+msgstr "لم يتم تعيين طبيب بعد"
+
+msgid "yrs experience"
+msgstr "سنة خبرة"
+
+# ──────────────────────────────────────────────
+# Patient requests / spam cap
+# ──────────────────────────────────────────────
+
+msgid "You have too many pending requests. Please cancel some before sending new ones."
+msgstr "لديك عدد كبير من الطلبات المعلقة. يرجى إلغاء بعضها قبل إرسال طلبات جديدة."
+
+
+# ──────────────────────────────────────────────
+# Admin / Doctor — Export buttons
+# ──────────────────────────────────────────────
+
+msgid "Export AI Predictions"
+msgstr "إستخراج توقعات الذكاء الاصطناعي"
+
+msgid "Export Caries Results"
+msgstr "إستخراج نتائج تسوس الأسنان"
+
+msgid "Export Caries Images"
+msgstr "إستخراج صور تسوس الأسنان"
+
+msgid "Export Appointments"
+msgstr "إستخراج المواعيد"
+
+msgid "Export Medical Records"
+msgstr "إستخراج السجلات الطبية"
+
+msgid "Export Doctor Profiles"
+msgstr "إستخراج ملفات الأطباء"
+
+# ──────────────────────────────────────────────
+# Admin / Doctor — Navigation tabs
+# ──────────────────────────────────────────────
+
+msgid "Patient Requests"
+msgstr "طلبات المرضى"
+
+msgid "My Appointments"
+msgstr "مواعيدي"
+
+# ──────────────────────────────────────────────
+# Doctor — Flash messages
+# ──────────────────────────────────────────────
+
+msgid "Patient approved and added to your list."
+msgstr "تمت الموافقة على المريض وإضافته إلى قائمتك."
+
+msgid "Request rejected."
+msgstr "تم رفض الطلب."
+
+msgid "Appointment marked as visited. The patient can now submit a rating."
+msgstr "تم تحديد الموعد كمكتمل. يمكن للمريض الآن تقديم تقييم."
+
+msgid "Patient removed from your list. Any upcoming appointments have been cancelled."
+msgstr "تمت إزالة المريض من قائمتك. تم إلغاء جميع المواعيد القادمة."
+
+msgid "You have reached your maximum patient capacity. Increase it in your profile settings."
+msgstr "لقد وصلت إلى الحد الأقصى لعدد المرضى. يمكنك زيادته من إعدادات ملفك الشخصي."
+
+msgid "Request not found or already resolved."
+msgstr "الطلب غير موجود أو تمت معالجته بالفعل."
+
+msgid "This appointment cannot be marked as visited."
+msgstr "لا يمكن تحديد هذا الموعد كمكتمل."
+
+msgid "Appointment not found."
+msgstr "الموعد غير موجود."
+
+msgid "Patient not found in your list."
+msgstr "المريض غير موجود في قائمتك."
+
+msgid "You can only rate a doctor after completing at least one appointment."
+msgstr "يمكنك تقييم الطبيب فقط بعد إتمام موعد واحد على الأقل."
+
+# ──────────────────────────────────────────────
+# Admin — Statistics page
+# ──────────────────────────────────────────────
+
+msgid "Total Bookings"
+msgstr "إجمالي الحجوزات"
+
+msgid "Booked"
+msgstr "محجوز"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Cancelled"
+msgstr "ملغي"
+
+msgid "Completion Rate"
+msgstr "معدل الاكتمال"
+
+msgid "Cancellation rate:"
+msgstr "معدل الإلغاء:"
+
+msgid "Patient Profile Completion"
+msgstr "اكتمال ملفات المرضى"
+
+msgid "Records filled in (out of"
+msgstr "سجلات مكتملة (من أصل"
+
+msgid "patients)"
+msgstr "مريض)"
+
+msgid "Basic Profile"
+msgstr "الملف الأساسي"
+
+msgid "Oral Habits"
+msgstr "عادات الفم"
+
+msgid "Doctor Ratings Overview"
+msgstr "نظرة عامة على تقييمات الأطباء"
+
+msgid "Platform Average Rating"
+msgstr "متوسط التقييم على المنصة"
+
+msgid "Based on"
+msgstr "بناءً على"
+
+msgid "Doctors Reviewed"
+msgstr "الأطباء المقيَّمون"
+
+msgid "out of"
+msgstr "من أصل"
+
+msgid "active doctors"
+msgstr "طبيب نشط"
+
+msgid "Total Reviews"
+msgstr "إجمالي التقييمات"
+
+msgid "across all doctors"
+msgstr "عبر جميع الأطباء"
+
+# ──────────────────────────────────────────────
+# Session / Security (app/__init__.py)
+# ──────────────────────────────────────────────
+
+msgid "Your session has expired. Please log in again."
+msgstr "انتهت صلاحية جلستك. يرجى تسجيل الدخول مجدداً."
+
+msgid "Please set a new password before continuing."
+msgstr "يرجى تعيين كلمة مرور جديدة قبل المتابعة."
+
+# ──────────────────────────────────────────────
+# Auth (auth/routes.py)
+# ──────────────────────────────────────────────
+
+msgid "Account temporarily locked due to too many failed attempts. Try again in 15 minutes."
+msgstr "تم تأمين الحساب مؤقتاً بسبب كثرة المحاولات الفاشلة. يرجى المحاولة مرة أخرى بعد 15 دقيقة."
+
+msgid "Please complete the CAPTCHA."
+msgstr "يرجى إكمال التحقق من أنك لست روبوتاً."
+
+msgid "Profile picture must be a JPG or PNG image."
+msgstr "يجب أن تكون صورة الملف الشخصي بصيغة JPG أو PNG."
+
+# ──────────────────────────────────────────────
+# Admin — Doctor approval / rejection
+# ──────────────────────────────────────────────
+
+msgid "Dr. %(name)s has been approved successfully."
+msgstr "تمت الموافقة على الدكتور %(name)s بنجاح."
+
+msgid "Doctor not found or already processed."
+msgstr "الطبيب غير موجود أو تم معالجته مسبقاً."
+
+msgid "Doctor account has been rejected and removed."
+msgstr "تم رفض حساب الطبيب وإزالته."
+
+# ──────────────────────────────────────────────
+# Appointment flow — Doctor actions
+# ──────────────────────────────────────────────
+
+msgid "Appointment confirmed. The patient has been notified."
+msgstr "تم تأكيد الموعد. تم إشعار المريض."
+
+msgid "This appointment cannot be confirmed (it may have already been resolved)."
+msgstr "لا يمكن تأكيد هذا الموعد (قد يكون تمت معالجته مسبقاً)."
+
+msgid "Appointment request declined. The patient has been notified."
+msgstr "تم رفض طلب الموعد. تم إشعار المريض."
+
+msgid "This appointment cannot be declined (it may have already been resolved)."
+msgstr "لا يمكن رفض هذا الموعد (قد يكون تمت معالجته مسبقاً)."
+
+msgid "Appointment marked as not attended. The patient has been notified."
+msgstr "تم تحديد الموعد كغياب. تم إشعار المريض."
+
+msgid "This appointment cannot be updated (it may not be confirmed yet)."
+msgstr "لا يمكن تحديث هذا الموعد (قد لا يكون تم تأكيده بعد)."
+
+msgid "This appointment cannot be marked as visited (it may not be confirmed yet)."
+msgstr "لا يمكن تحديد هذا الموعد كمكتمل (قد لا يكون تم تأكيده بعد)."
+
+msgid "You can only rate a doctor after at least one appointment is marked as visited."
+msgstr "يمكنك تقييم الطبيب فقط بعد أن يتم تحديد موعد واحد على الأقل كمكتمل."
+
+# ──────────────────────────────────────────────
+# Appointment flow — Patient actions
+# ──────────────────────────────────────────────
+
+msgid "Appointment booked for %(date)s at %(time)s!"
+msgstr "تم حجز الموعد في %(date)s الساعة %(time)s!"
+
+msgid "That slot was just taken. Please choose another."
+msgstr "تم حجز هذا الوقت للتو. يرجى اختيار وقت آخر."
+
+msgid "You already have a booking for that slot."
+msgstr "لديك بالفعل حجز في هذا الوقت."
+
+msgid "Appointments can only be cancelled at least 24 hours in advance."
+msgstr "يمكن إلغاء المواعيد قبل 24 ساعة على الأقل من موعدها."
+
+msgid "Appointment cancelled successfully."
+msgstr "تم إلغاء الموعد بنجاح."
+
+msgid "Please select a date and time slot."
+msgstr "يرجى اختيار تاريخ ووقت للموعد."
+
+msgid "Invalid date."
+msgstr "التاريخ غير صالح."
+
+msgid "Invalid or unavailable time slot."
+msgstr "الوقت المحدد غير صالح أو غير متاح."
+
+# ──────────────────────────────────────────────
+# Patient — Doctor management
+# ──────────────────────────────────────────────
+
+msgid "You need an approved doctor before booking an appointment."
+msgstr "تحتاج إلى طبيب معتمد قبل حجز موعد."
+
+msgid "This is already your assigned doctor."
+msgstr "هذا هو طبيبك المعيّن بالفعل."
+
+msgid "You have left your previous doctor. Your request to the new doctor has been sent."
+msgstr "لقد غادرت عيادة طبيبك السابق. تم إرسال طلبك إلى الطبيب الجديد."
+
+msgid "Could not complete the switch. Please try again."
+msgstr "تعذّر إتمام التبديل. يرجى المحاولة مرة أخرى."
+
+msgid "You don't have an assigned doctor."
+msgstr "لم يتم تعيين طبيب لك بعد."
+
+msgid "You have left your doctor's practice. Any upcoming appointments have been cancelled. You can now find a new doctor."
+msgstr "لقد غادرت عيادة طبيبك. تم إلغاء جميع مواعيدك القادمة. يمكنك الآن البحث عن طبيب جديد."
+
+msgid "Could not complete the request."
+msgstr "تعذّر إتمام الطلب."
+
+# ──────────────────────────────────────────────
+# Patient — Doctor join requests
+# ──────────────────────────────────────────────
+
+msgid "You already have a %(status)s request for this doctor."
+msgstr "لديك بالفعل طلب %(status)s لهذا الطبيب."
+
+msgid "Your re-application has been sent. The doctor will review your request."
+msgstr "تم إرسال طلبك من جديد. سيقوم الطبيب بمراجعته."
+
+msgid "Request sent! The doctor will review your request shortly."
+msgstr "تم إرسال الطلب! سيقوم الطبيب بمراجعته قريباً."
+
+msgid "Request cancelled."
+msgstr "تم إلغاء الطلب."
+
+msgid "This request can no longer be cancelled."
+msgstr "لا يمكن إلغاء هذا الطلب بعد الآن."
+
+msgid "No pending request found."
+msgstr "لا يوجد طلب معلق."
+
+msgid "pending"
+msgstr "معلّق"
+
+msgid "approved"
+msgstr "مقبول"
+
+msgid "rejected"
+msgstr "مرفوض"
+
+# ──────────────────────────────────────────────
+# New translations added
+# ──────────────────────────────────────────────
+
+msgid "Admin Panel"
+msgstr "لوحة الإدارة"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "No new notifications"
+msgstr "لا توجد إشعارات جديدة"
+
+msgid "Profile Settings"
+msgstr "إعدادات الملف الشخصي"
+
+msgid "View dashboard"
+msgstr "عرض لوحة التحكم"
+
+msgid "Appointment Confirmed!"
+msgstr "تم تأكيد الموعد!"
+
+msgid "Appointment Declined"
+msgstr "تم رفض الموعد"
+
+msgid "Appointment Visited!"
+msgstr "تمت زيارة الموعد!"
+
+msgid "Appointment Not Attended"
+msgstr "لم يُحضر الموعد"
+
+msgid "Your appointment on %(date)s at %(time)s has been confirmed by your doctor."
+msgstr "تم تأكيد موعدك في %(date)s الساعة %(time)s من قِبل طبيبك."
+
+msgid "Your appointment request for %(date)s at %(time)s was declined."
+msgstr "تم رفض طلب موعدك في %(date)s الساعة %(time)s."
+
+msgid "Your appointment on %(date)s has been marked as visited."
+msgstr "تم تحديد موعدك في %(date)s كمكتمل."
+
+msgid "Your appointment on %(date)s was marked as not attended."
+msgstr "تم تحديد موعدك في %(date)s على أنه لم يُحضر."
+
+msgid "View appointments"
+msgstr "عرض المواعيد"
+
+msgid "Rate your doctor"
+msgstr "قيّم طبيبك"
+
+msgid "Request Approved!"
+msgstr "تمت الموافقة على الطلب!"
+
+msgid "Request Update"
+msgstr "تحديث الطلب"
+
+msgid "Find another doctor"
+msgstr "ابحث عن طبيب آخر"
+
+msgid "Your Doctor"
+msgstr "طبيبك"
+
+msgid "Next Appointment"
+msgstr "الموعد القادم"
+
+msgid "Manage"
+msgstr "إدارة"
+
+msgid "Leave Doctor"
+msgstr "مغادرة الطبيب"
+
+msgid "Leave your current doctor? Upcoming appointments will be cancelled."
+msgstr "هل تريد مغادرة طبيبك الحالي؟ سيتم إلغاء المواعيد القادمة."
+
+msgid "Leave this doctor's practice? Your upcoming appointments will be cancelled and you will need to re-apply to see a doctor."
+msgstr "هل تريد مغادرة عيادة هذا الطبيب؟ سيتم إلغاء مواعيدك القادمة وستحتاج إلى إعادة التقديم لرؤية طبيب."
+
+msgid "Review now"
+msgstr "قيّم الآن"
+
+msgid "Select a Date"
+msgstr "اختر تاريخاً"
+
+msgid "Choose a Time Slot"
+msgstr "اختر وقت الموعد"
+
+msgid "Select a date and available time slot with your doctor."
+msgstr "اختر تاريخاً ووقتاً متاحاً مع طبيبك."
+
+msgid "Confirm Booking"
+msgstr "تأكيد الحجز"
+
+msgid "Taken"
+msgstr "محجوز"
+
+msgid "Locked"
+msgstr "مقفل"
+
+msgid "Notes for the doctor"
+msgstr "ملاحظات للطبيب"
+
+msgid "Any symptoms, concerns, or preparation notes…"
+msgstr "أي أعراض أو مخاوف أو ملاحظات تحضيرية..."
+
+msgid "optional"
+msgstr "اختياري"
+
+msgid "No time selected yet"
+msgstr "لم يتم اختيار وقت بعد"
+
+msgid "No Available Days"
+msgstr "لا أيام متاحة"
+
+msgid "No Slots on This Day"
+msgstr "لا أوقات متاحة في هذا اليوم"
+
+msgid "All slots are taken or none were configured. Try another date."
+msgstr "جميع الأوقات محجوزة أو لم تُكوَّن. جرب تاريخاً آخر."
+
+msgid "Schedule Not Fully Set Up"
+msgstr "لم يكتمل إعداد الجدول"
+
+msgid "Your doctor has not configured their working schedule yet. Please check back later or contact them directly."
+msgstr "لم يقم طبيبك بإعداد جدول عمله بعد. يرجى التحقق لاحقاً أو التواصل معه مباشرة."
+
+msgid "Your doctor has set their available days but has not added time slots or appointment duration yet. Please check back later or contact them directly."
+msgstr "حدّد طبيبك أيام عمله لكنه لم يضف الأوقات أو مدة الموعد بعد. يرجى التحقق لاحقاً أو التواصل معه مباشرة."
+
+msgid "Your Upcoming Appointments"
+msgstr "مواعيدك القادمة"
+
+msgid "Cancel this appointment?"
+msgstr "هل تريد إلغاء هذا الموعد؟"
+
+msgid "Cannot cancel within 24 hours of appointment"
+msgstr "لا يمكن الإلغاء خلال 24 ساعة من الموعد"
+
+msgid "appointment(s)"
+msgstr "موعد(مواعيد)"
+
+msgid "appt."
+msgstr "موعد"
+
+msgid "Send Request"
+msgstr "إرسال طلب"
+
+msgid "Cancel Request"
+msgstr "إلغاء الطلب"
+
+msgid "Switch"
+msgstr "تبديل"
+
+msgid "Assigned"
+msgstr "معيَّن"
+
+msgid "Full"
+msgstr "ممتلئ"
+
+msgid "At full capacity"
+msgstr "وصل للحد الأقصى"
+
+msgid "Capacity full"
+msgstr "الطاقة الاستيعابية ممتلئة"
+
+msgid "Patient Capacity"
+msgstr "طاقة استيعاب المرضى"
+
+msgid "Pending Requests"
+msgstr "الطلبات المعلقة"
+
+msgid "No Requests Yet"
+msgstr "لا طلبات بعد"
+
+msgid "Requests"
+msgstr "الطلبات"
+
+msgid "Cancel this request?"
+msgstr "هل تريد إلغاء هذا الطلب؟"
+
+msgid "Switch to this doctor? This will leave your current doctor."
+msgstr "هل تريد التحول إلى هذا الطبيب؟ سيتم مغادرة طبيبك الحالي."
+
+msgid "Switch to this doctor? Your upcoming appointments will be cancelled."
+msgstr "هل تريد التحول إلى هذا الطبيب؟ سيتم إلغاء مواعيدك القادمة."
+
+msgid "View Doctor Profile"
+msgstr "عرض ملف الطبيب"
+
+msgid "You already have an assigned doctor"
+msgstr "لديك بالفعل طبيب معيَّن"
+
+msgid "You are at full capacity. Increase your limit in"
+msgstr "لقد وصلت للحد الأقصى. يمكنك زيادة الحد من"
+
+msgid "You can browse doctors below. Selecting a new doctor will cancel your upcoming appointments and submit a new join request."
+msgstr "يمكنك تصفح الأطباء أدناه. اختيار طبيب جديد سيلغي مواعيدك القادمة ويرسل طلب انضمام جديد."
+
+msgid "Showing filtered results"
+msgstr "عرض النتائج المصفّاة"
+
+msgid "patients assigned"
+msgstr "مريض مسجّل"
+
+msgid "capacity"
+msgstr "الطاقة"
+
+msgid "new"
+msgstr "جديد"
+
+msgid "Book Appointment"
+msgstr "حجز موعد"
+
+msgid "Rate Your Doctor"
+msgstr "قيّم طبيبك"
+
+msgid "Contact Info"
+msgstr "معلومات الاتصال"
+
+msgid "Ratings & Reviews"
+msgstr "التقييمات والمراجعات"
+
+msgid "Submit Rating"
+msgstr "إرسال التقييم"
+
+msgid "Update Rating"
+msgstr "تحديث التقييم"
+
+msgid "Click a star to rate"
+msgstr "انقر على نجمة للتقييم"
+
+msgid "Optional: share details about your experience…"
+msgstr "اختياري: شارك تفاصيل تجربتك..."
+
+msgid "Share your experience to help other patients."
+msgstr "شارك تجربتك لمساعدة المرضى الآخرين."
+
+msgid "You rated this doctor"
+msgstr "لقد قيّمت هذا الطبيب"
+
+msgid "You can update your rating below."
+msgstr "يمكنك تحديث تقييمك أدناه."
+
+msgid "You can rate this doctor after at least one appointment is marked as visited."
+msgstr "يمكنك تقييم هذا الطبيب بعد أن يتم تحديد موعد واحد على الأقل كمكتمل."
+
+msgid "No ratings yet"
+msgstr "لا تقييمات بعد"
+
+msgid "stars"
+msgstr "نجوم"
+
+msgid "Currently"
+msgstr "حالياً"
+
+msgid "Excellent"
+msgstr "ممتاز"
+
+msgid "Very Good"
+msgstr "جيد جداً"
+
+msgid "Good"
+msgstr "جيد"
+
+msgid "Fair"
+msgstr "مقبول"
+
+msgid "Poor"
+msgstr "ضعيف"
+
+msgid "Appointments"
+msgstr "المواعيد"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Upcoming"
+msgstr "القادمة"
+
+msgid "Past"
+msgstr "السابقة"
+
+msgid "Visited"
+msgstr "تمت الزيارة"
+
+msgid "Not Visited"
+msgstr "لم يُحضر"
+
+msgid "Mark as Visited"
+msgstr "تحديد كمكتمل"
+
+msgid "Decline this appointment request?"
+msgstr "هل تريد رفض طلب الموعد هذا؟"
+
+msgid "No appointments scheduled for today."
+msgstr "لا مواعيد مجدولة لليوم."
+
+msgid "No upcoming appointments. Patients can book slots from their dashboard."
+msgstr "لا مواعيد قادمة. يمكن للمرضى حجز أوقات من لوحة التحكم الخاصة بهم."
+
+msgid "No past appointments found."
+msgstr "لم يتم العثور على مواعيد سابقة."
+
+msgid "View and track your scheduled patient appointments."
+msgstr "عرض وتتبع مواعيد مرضاك المجدولة."
+
+msgid "View all appointments"
+msgstr "عرض جميع المواعيد"
+
+msgid "Prev"
+msgstr "السابق"
+
+msgid "session"
+msgstr "جلسة"
+
+msgid "min / slot"
+msgstr "دقيقة / وقت"
+
+msgid "Reject this patient request?"
+msgstr "هل تريد رفض طلب المريض هذا؟"
+
+msgid "Remove patient"
+msgstr "إزالة المريض"
+
+msgid "Review patients who have requested to join your practice."
+msgstr "مراجعة المرضى الذين طلبوا الانضمام إلى عيادتك."
+
+msgid "When patients request to join your practice, they will appear here."
+msgstr "عندما يطلب المرضى الانضمام إلى عيادتك، ستظهر طلباتهم هنا."
+
+msgid "You have 1 new patient request waiting for your review."
+msgstr "لديك طلب مريض جديد ينتظر مراجعتك."
+
+msgid "Download structured data files for your assigned patients only"
+msgstr "تنزيل ملفات البيانات المنظمة لمرضاك المعيّنين فقط"
+
+msgid "All exports are scoped to your assigned patients only. Data is provided for clinical and research use in accordance with applicable regulations."
+msgstr "تشمل جميع الإستخراجات مرضاك المعيّنين فقط. البيانات مقدمة للاستخدام السريري والبحثي وفقاً للأنظمة المعمول بها."
+
+msgid "Dental anxiety and uncooperative behavior assessment results for your patients."
+msgstr "نتائج تقييم القلق السني والسلوك غير المتعاون لمرضاك."
+
+msgid "All visit records you have entered for your patients, including diagnoses, treatments, and notes."
+msgstr "جميع سجلات الزيارات التي أدخلتها لمرضاك، بما في ذلك التشخيصات والعلاجات والملاحظات."
+
+msgid "Caries detection results and annotated images for your patients. The ZIP contains the original upload and 3 annotated model outputs per prediction."
+msgstr "نتائج كشف التسوس والصور المعالَجة لمرضاك. يحتوي ملف ZIP على الصورة الأصلية و3 مخرجات نماذج معالَجة لكل تنبؤ."
+
+msgid "One row per patient combining profile, medical history, oral habits, dental history, and AI prediction outcomes. Ideal for data analysis and ML research."
+msgstr "صف واحد لكل مريض يجمع الملف الشخصي والتاريخ الطبي وعادات الفم والتاريخ السني ونتائج التنبؤ بالذكاء الاصطناعي. مثالي لتحليل البيانات وأبحاث التعلم الآلي."
+
+msgid "Please select a dental image to analyze."
+msgstr "يرجى اختيار صورة سنية للتحليل."
+
+msgid "Original"
+msgstr "الأصلية"
+
+msgid "Doctor View"
+msgstr "لوحة التحكم كطبيب"
+
+msgid "No ratings yet. Ratings from your patients will appear here."
+msgstr "لا تقييمات بعد. ستظهر هنا تقييمات مرضاك."
+
+msgid "View all notifications"
+msgstr "عرض كل الإشعارات"
+
+msgid "View patient requests"
+msgstr "عرض طلبات المرضى"
+

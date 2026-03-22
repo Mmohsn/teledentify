@@ -1,0 +1,521 @@
+/* ═══════════════════════════════════════════════════════════
+   Caries Detection Page — Hero, Upload, Instructions, Loading
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Badge ────────────────────────────────────────────────── */
+.caries-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #3D735C, #4a8a6e);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    margin-bottom: 0.8rem;
+}
+.caries-badge--light {
+    background: #eaf5f0;
+    color: #3D735C;
+}
+
+/* ── Hero / Upload Section ────────────────────────────────── */
+.caries-hero {
+    background: linear-gradient(160deg, #f2f9f6 0%, #dceee5 40%, #c8e2d4 100%);
+    padding: 3.5rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+}
+.caries-hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,115,92,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.caries-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -40px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,115,92,0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+.caries-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.caries-hero-text h1 {
+    font-size: 2.4rem;
+    color: #2a5c47;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+.caries-hero-text > p {
+    color: #5a8a72;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 480px;
+}
+
+/* Feature chips */
+.caries-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+.caries-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #fff;
+    border: 1px solid #c8e2d4;
+    border-radius: 30px;
+    padding: 0.4rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #3D735C;
+    box-shadow: 0 2px 8px rgba(61,115,92,0.06);
+}
+.caries-feature-icon {
+    display: flex;
+    color: #3D735C;
+}
+
+/* ── Upload Card ──────────────────────────────────────────── */
+.caries-hero-upload {
+    position: relative;
+    z-index: 1;
+}
+.caries-upload-form {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 12px 48px rgba(61,115,92,0.12), 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid rgba(61,115,92,0.08);
+}
+
+/* Dropzone */
+.caries-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px dashed #B2D7C7;
+    border-radius: 16px;
+    padding: 2.5rem 1.5rem;
+    background: #fafdf9;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    min-height: 200px;
+    position: relative;
+}
+.caries-dropzone:hover,
+.caries-dropzone.dragover {
+    border-color: #3D735C;
+    background: #f0f8f4;
+    box-shadow: 0 0 0 4px rgba(61,115,92,0.08);
+}
+.caries-dropzone.has-file {
+    border-style: solid;
+    border-color: #3D735C;
+    background: #f4faf7;
+    padding: 1.2rem;
+}
+.caries-dropzone input[type="file"] {
+    display: none;
+}
+
+/* Idle state */
+.caries-dropzone-idle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+.caries-dropzone-icon {
+    background: #eaf5f0;
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+}
+.caries-dropzone:hover .caries-dropzone-icon {
+    transform: translateY(-3px);
+}
+.caries-dropzone-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a5c47;
+}
+.caries-dropzone-sub {
+    font-size: 0.9rem;
+    color: #7aad94;
+}
+.caries-dropzone-hint {
+    font-size: 0.78rem;
+    color: #aaa;
+    margin-top: 0.3rem;
+    padding: 0.25rem 0.8rem;
+    background: #f0f0f0;
+    border-radius: 20px;
+}
+
+/* Preview state — hidden by default, shown when parent has .has-file */
+.caries-dropzone-preview {
+    display: none;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+}
+.caries-dropzone.has-file .caries-dropzone-idle {
+    display: none !important;
+}
+.caries-dropzone.has-file .caries-dropzone-preview {
+    display: flex !important;
+}
+.caries-dropzone-preview img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #B2D7C7;
+    flex-shrink: 0;
+}
+.caries-preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+.caries-preview-name {
+    font-weight: 600;
+    color: #2a5c47;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.caries-preview-size {
+    font-size: 0.82rem;
+    color: #888;
+}
+.caries-preview-change {
+    background: none;
+    border: 1.5px solid #B2D7C7;
+    color: #3D735C;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 0.3rem;
+    transition: all 0.2s;
+    align-self: flex-start;
+}
+.caries-preview-change:hover {
+    background: #3D735C;
+    color: #fff;
+    border-color: #3D735C;
+}
+
+/* Form footer */
+.caries-form-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+.caries-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #3D735C 0%, #4a8a6e 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(61,115,92,0.2);
+    width: 100%;
+    justify-content: center;
+}
+.caries-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(61,115,92,0.3);
+}
+.caries-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── Instructions Section ─────────────────────────────────── */
+.caries-instructions-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 5% 3rem;
+}
+.caries-instructions-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.caries-instructions-header h2 {
+    font-size: 2rem;
+    color: #2a5c47;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+.caries-instructions-header > p {
+    color: #7aad94;
+    font-size: 1rem;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.caries-instructions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Instruction card */
+.ci-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 1.8rem;
+    border: 1px solid #e0ede6;
+    box-shadow: 0 4px 20px rgba(61,115,92,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+.ci-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(61,115,92,0.12);
+}
+.ci-card-num {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: rgba(61,115,92,0.08);
+    line-height: 1;
+    pointer-events: none;
+}
+html[dir="rtl"] .ci-card-num {
+    right: auto;
+    left: 1.2rem;
+}
+.ci-card-body h3 {
+    font-size: 1.1rem;
+    color: #2a5c47;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    padding-right: 2.5rem;
+}
+html[dir="rtl"] .ci-card-body h3 {
+    padding-right: 0;
+    padding-left: 2.5rem;
+}
+.ci-card-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+.ci-card-body li {
+    position: relative;
+    padding-left: 1.3rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.55;
+}
+html[dir="rtl"] .ci-card-body li {
+    padding-left: 0;
+    padding-right: 1.3rem;
+}
+.ci-card-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3D735C;
+}
+html[dir="rtl"] .ci-card-body li::before {
+    left: auto;
+    right: 0;
+}
+
+/* Instruction images */
+.ci-card-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+.ci-card-images img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1.5px solid #e0ede6;
+    transition: transform 0.2s;
+}
+.ci-card-images img:hover {
+    transform: scale(1.03);
+}
+
+/* ── Loading Overlay ──────────────────────────────────────── */
+.caries-loading-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(242, 249, 246, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.caries-loading-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    box-shadow: 0 12px 48px rgba(61,115,92,0.14);
+    max-width: 420px;
+    width: 90%;
+    animation: modalFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.caries-loading-card h3 {
+    color: #2a5c47;
+    font-size: 1.2rem;
+    margin: 1.2rem 0 0.4rem;
+}
+.caries-loading-card > p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Spinner */
+.caries-loading-spinner {
+    display: inline-block;
+}
+.caries-spinner-ring {
+    animation: spinRing 1.2s linear infinite;
+    transform-origin: center;
+}
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+/* Loading steps */
+.caries-loading-steps {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+.caries-lstep {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #bbb;
+    padding: 0.3rem 0.8rem;
+    background: #f5f5f5;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+.caries-lstep.active {
+    color: #fff;
+    background: #3D735C;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .caries-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .caries-hero-text {
+        text-align: center;
+    }
+    .caries-hero-text > p {
+        max-width: none;
+    }
+    .caries-features {
+        justify-content: center;
+    }
+    .caries-instructions-grid {
+        grid-template-columns: 1fr;
+    }
+    .caries-hero-text h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .caries-hero {
+        padding: 2rem 4% 2.5rem;
+    }
+    .caries-upload-form {
+        padding: 1.2rem;
+    }
+    .caries-dropzone {
+        padding: 1.8rem 1rem;
+        min-height: 160px;
+    }
+    .caries-dropzone-preview {
+        flex-direction: column;
+        text-align: center;
+    }
+    .caries-dropzone-preview img {
+        width: 100%;
+        height: auto;
+        max-height: 180px;
+    }
+    .caries-preview-change {
+        align-self: center;
+    }
+    .ci-card {
+        padding: 1.2rem;
+    }
+    .ci-card-images img {
+        height: 90px;
+    }
+    .caries-loading-card {
+        padding: 2rem 1.5rem;
+    }
+    .caries-instructions-section {
+        padding: 2.5rem 4% 2rem;
+    }
+}

@@ -1,0 +1,30 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Pending Approval') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card pending-card">
+
+        <div class="pending-icon" aria-hidden="true">⏳</div>
+
+        <h2>{{ _('Awaiting Approval') }}</h2>
+        <p class="auth-subtitle">{{ _('Your doctor account is under review') }}</p>
+
+        <div class="pending-body">
+            <p>{{ _('Thank you for registering as a doctor on Teledentify.') }}</p>
+            <p>{{ _('Your account is currently pending approval by the admin doctor. You will be able to log in once your account has been approved.') }}</p>
+            <p class="pending-note">{{ _('If you believe this is taking too long, please contact us.') }}</p>
+        </div>
+
+        <a href="{{ url_for('auth.login') }}" class="pending-back-btn">
+            ← {{ _('Back to Login') }}
+        </a>
+
+    </div>
+</div>
+{% endblock %}

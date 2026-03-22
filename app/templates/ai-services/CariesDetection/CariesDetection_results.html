@@ -1,0 +1,190 @@
+<div class="caries-results-header">
+    <div class="caries-results-icon">
+        <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#3D735C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="#3D735C" stroke-width="2"/></svg>
+    </div>
+    <h2>{{ _('Detection Results') }}</h2>
+    <p>{{ _('Three specialized AI models analyzed your dental image. Review the annotated results below.') }}</p>
+</div>
+
+{% set has_any = (m1_caries > 0 or m1_missing > 0 or m2_fillings > 0 or m3_count > 0) %}
+
+{% if has_any %}
+{# ── Summary Stats Bar ──────────────────────────────────── #}
+<div class="caries-summary-bar">
+    {% if m1_caries > 0 %}
+    <div class="caries-summary-item">
+        <span class="caries-summary-num">{{ m1_caries }}</span>
+        <span class="caries-summary-label">{{ _('Caries') }}</span>
+    </div>
+    {% endif %}
+    {% if m1_missing > 0 %}
+    <div class="caries-summary-item">
+        <span class="caries-summary-num">{{ m1_missing }}</span>
+        <span class="caries-summary-label">{{ _('Missing') }}</span>
+    </div>
+    {% endif %}
+    {% if m2_fillings > 0 %}
+    <div class="caries-summary-item">
+        <span class="caries-summary-num">{{ m2_fillings }}</span>
+        <span class="caries-summary-label">{{ _('Fillings') }}</span>
+    </div>
+    {% endif %}
+    {% if m3_count > 0 %}
+    <div class="caries-summary-item">
+        <span class="caries-summary-num">{{ m3_count }}</span>
+        <span class="caries-summary-label">{{ _('Confirmed') }}</span>
+    </div>
+    {% endif %}
+</div>
+
+{# ── Original image download (patients only — server link) ── #}
+{% if prediction_id %}
+<div style="text-align:center;margin-bottom:0.8rem">
+    <a href="{{ url_for('ai.download_caries_image', prediction_id=prediction_id, filename='original.jpg') }}"
+       class="caries-download-btn">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        {{ _('Download Original Image') }}
+    </a>
+</div>
+{% endif %}
+
+{# ── Results Grid — only cards with detections ─────────── #}
+<div class="caries-results-grid">
+    {% if m1_caries > 0 or m1_missing > 0 %}
+    <div class="caries-result-card">
+        <div class="caries-result-card-header">
+            <span class="caries-result-badge caries-result-badge--green">{{ _('Model 1') }}</span>
+            <h4>{{ _('Caries & Missing Detection') }}</h4>
+        </div>
+        <div class="caries-result-img-wrap">
+            <img src="data:image/jpeg;base64,{{ img1_b64 }}" alt="{{ _('Model 1 — Caries and Missing teeth') }}" id="caries-img-m1">
+        </div>
+        <div class="caries-result-stats">
+            {% if m1_caries > 0 %}
+            <span class="caries-stat">
+                <span class="caries-stat-num">{{ m1_caries }}</span>
+                {{ _('Caries') }}
+            </span>
+            {% endif %}
+            {% if m1_missing > 0 %}
+            <span class="caries-stat">
+                <span class="caries-stat-num">{{ m1_missing }}</span>
+                {{ _('Missing') }}
+            </span>
+            {% endif %}
+        </div>
+        {% if prediction_id %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <a href="{{ url_for('ai.download_caries_image', prediction_id=prediction_id, filename='result_model1.jpg') }}" class="caries-download-btn">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </a>
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <button type="button" class="caries-download-btn" onclick="downloadBase64('caries-img-m1', 'caries_model1.jpg')">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if m2_fillings > 0 %}
+    <div class="caries-result-card">
+        <div class="caries-result-card-header">
+            <span class="caries-result-badge caries-result-badge--amber">{{ _('Model 2') }}</span>
+            <h4>{{ _('Filling Detection') }}</h4>
+        </div>
+        <div class="caries-result-img-wrap">
+            <img src="data:image/jpeg;base64,{{ img2_b64 }}" alt="{{ _('Model 2 — Filling detection') }}" id="caries-img-m2">
+        </div>
+        <div class="caries-result-stats">
+            <span class="caries-stat">
+                <span class="caries-stat-num">{{ m2_fillings }}</span>
+                {{ _('Fillings') }}
+            </span>
+        </div>
+        {% if prediction_id %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <a href="{{ url_for('ai.download_caries_image', prediction_id=prediction_id, filename='result_model2.jpg') }}" class="caries-download-btn">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </a>
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <button type="button" class="caries-download-btn" onclick="downloadBase64('caries-img-m2', 'caries_model2.jpg')">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if m3_count > 0 %}
+    <div class="caries-result-card">
+        <div class="caries-result-card-header">
+            <span class="caries-result-badge caries-result-badge--teal">{{ _('Model 3') }}</span>
+            <h4>{{ _('Caries Confirmation') }}</h4>
+        </div>
+        <div class="caries-result-img-wrap">
+            <img src="data:image/jpeg;base64,{{ img3_b64 }}" alt="{{ _('Model 3 — Caries confirmation') }}" id="caries-img-m3">
+        </div>
+        <div class="caries-result-stats">
+            <span class="caries-stat">
+                <span class="caries-stat-num">{{ m3_count }}</span>
+                {{ _('Detections') }}
+            </span>
+        </div>
+        {% if prediction_id %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <a href="{{ url_for('ai.download_caries_image', prediction_id=prediction_id, filename='result_model3.jpg') }}" class="caries-download-btn">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </a>
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:0.5rem 0.8rem 0.8rem">
+            <button type="button" class="caries-download-btn" onclick="downloadBase64('caries-img-m3', 'caries_model3.jpg')">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ _('Download') }}
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% else %}
+{# ── No detections found ───────────────────────────────── #}
+<div class="caries-no-detections">
+    <div class="caries-no-detections-icon">
+        <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#3D735C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="#3D735C" stroke-width="2"/></svg>
+    </div>
+    <h3>{{ _('No Issues Detected') }}</h3>
+    <p>{{ _('Our AI models did not detect any caries, missing teeth, or fillings in the uploaded image.') }}</p>
+</div>
+{% endif %}
+
+<p class="caries-results-disclaimer">
+    {{ _('These results are AI-generated and should be reviewed by a qualified dental professional.') }}
+</p>
+
+{# ── JS blob-download fallback for non-patient users ───── #}
+{% if not prediction_id %}
+<script>
+function downloadBase64(imgId, filename) {
+    var img = document.getElementById(imgId);
+    if (!img) return;
+    var a = document.createElement('a');
+    a.href = img.src;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+</script>
+{% endif %}

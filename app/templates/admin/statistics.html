@@ -1,0 +1,358 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Statistics') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+/* ── Analytics sections ─────────────────────────────────── */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.analytics-card {
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+}
+
+.analytics-card__title {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted, #6b7280);
+    margin: 0 0 .75rem;
+}
+
+.analytics-card__value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text, #111827);
+    line-height: 1;
+}
+
+.analytics-card__sub {
+    font-size: .8rem;
+    color: var(--muted, #6b7280);
+    margin-top: .3rem;
+}
+
+/* Appointment status pills */
+.appt-status-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.appt-status-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--border, #f3f4f6);
+    font-size: .875rem;
+}
+.appt-status-list li:last-child { border-bottom: none; }
+.appt-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-inline-end: .5rem;
+    flex-shrink: 0;
+}
+.appt-dot--booked    { background: #3b82f6; }
+.appt-dot--completed { background: #10b981; }
+.appt-dot--cancelled { background: #ef4444; }
+.appt-count { font-weight: 600; }
+
+/* Progress bars (profile completion) */
+.completion-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.completion-item { margin-bottom: .85rem; }
+.completion-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    color: var(--muted, #6b7280);
+    margin-bottom: .3rem;
+}
+.completion-label strong { color: var(--text, #111827); }
+.completion-bar-wrap {
+    background: var(--border, #e5e7eb);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+}
+.completion-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    transition: width .4s ease;
+    min-width: 2px;
+}
+
+/* Star rating display */
+.star-row {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .5rem;
+}
+.star-val {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text, #111827);
+}
+.stars {
+    display: flex;
+    gap: 2px;
+    font-size: 1.1rem;
+}
+.star-count { font-size: .8rem; color: var(--muted, #6b7280); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('System Statistics') }}</h1>
+            <p class="admin-page-sub">{{ _('Platform usage breakdown and prediction analytics') }}</p>
+        </div>
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.export_users') }}" class="admin-btn admin-btn--outline">
+                📋 {{ _('Export Users') }}
+            </a>
+            <a href="{{ url_for('admin.export_predictions') }}" class="admin-btn admin-btn--outline">
+                📊 {{ _('Export Predictions') }}
+            </a>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'admin/_tabs.html' %}
+
+    <!-- ── Top-level summary cards ───────────────────────── -->
+    <section class="admin-stats-grid">
+
+        <div class="stat-card stat-card--patients">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_patients }}</span>
+                <span class="stat-label">{{ _('Total Patients') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--doctors">
+            <div class="stat-icon">🩺</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_doctors_active }}</span>
+                <span class="stat-label">{{ _('Active Doctors') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--pending">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_doctors_pending }}</span>
+                <span class="stat-label">{{ _('Pending Approval') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--predictions">
+            <div class="stat-icon">🦷</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_predictions }}</span>
+                <span class="stat-label">{{ _('Total Predictions') }}</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ── Predictions Breakdown ─────────────────────────── -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Predictions Breakdown') }}</h2>
+        <div class="admin-breakdown-grid">
+
+            <div class="breakdown-card">
+                <div class="breakdown-label">😰 {{ _('Dental Anxiety') }}</div>
+                <div class="breakdown-value">{{ stats.anxiety_predictions }}</div>
+                {% if stats.total_predictions > 0 %}
+                {% set pct = (stats.anxiety_predictions / stats.total_predictions * 100) | round(1) %}
+                {% else %}{% set pct = 0 %}{% endif %}
+                <div class="breakdown-bar-wrap">
+                    <div class="breakdown-bar" style="width: {{ pct }}%"></div>
+                </div>
+                <div class="breakdown-pct">{{ pct }}%</div>
+            </div>
+
+            <div class="breakdown-card">
+                <div class="breakdown-label">🧒 {{ _('Uncooperative Behavior') }}</div>
+                <div class="breakdown-value">{{ stats.behavior_predictions }}</div>
+                {% if stats.total_predictions > 0 %}
+                {% set pct = (stats.behavior_predictions / stats.total_predictions * 100) | round(1) %}
+                {% else %}{% set pct = 0 %}{% endif %}
+                <div class="breakdown-bar-wrap">
+                    <div class="breakdown-bar" style="width: {{ pct }}%"></div>
+                </div>
+                <div class="breakdown-pct">{{ pct }}%</div>
+            </div>
+
+            <div class="breakdown-card">
+                <div class="breakdown-label">🦷 {{ _('Caries Detection') }}</div>
+                <div class="breakdown-value">{{ stats.caries_predictions }}</div>
+                {% if stats.total_predictions > 0 %}
+                {% set pct = (stats.caries_predictions / stats.total_predictions * 100) | round(1) %}
+                {% else %}{% set pct = 0 %}{% endif %}
+                <div class="breakdown-bar-wrap">
+                    <div class="breakdown-bar" style="width: {{ pct }}%"></div>
+                </div>
+                <div class="breakdown-pct">{{ pct }}%</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── Appointments ──────────────────────────────────── -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Appointments') }}</h2>
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p class="analytics-card__title">{{ _('Total Bookings') }}</p>
+                <div class="analytics-card__value">{{ stats.appt_total }}</div>
+                <ul class="appt-status-list">
+                    <li>
+                        <span><span class="appt-dot appt-dot--booked"></span>{{ _('Booked') }}</span>
+                        <span class="appt-count">{{ stats.appt_booked }}</span>
+                    </li>
+                    <li>
+                        <span><span class="appt-dot appt-dot--completed"></span>{{ _('Completed') }}</span>
+                        <span class="appt-count">{{ stats.appt_completed }}</span>
+                    </li>
+                    <li>
+                        <span><span class="appt-dot appt-dot--cancelled"></span>{{ _('Cancelled') }}</span>
+                        <span class="appt-count">{{ stats.appt_cancelled }}</span>
+                    </li>
+                </ul>
+            </div>
+
+            {% if stats.appt_total > 0 %}
+            <div class="analytics-card">
+                <p class="analytics-card__title">{{ _('Completion Rate') }}</p>
+                <div class="analytics-card__value">
+                    {{ (stats.appt_completed / stats.appt_total * 100) | round(1) }}%
+                </div>
+                <p class="analytics-card__sub">
+                    {{ _('Cancellation rate:') }}
+                    {{ (stats.appt_cancelled / stats.appt_total * 100) | round(1) }}%
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- ── Patient Profile Completion ───────────────────── -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Patient Profile Completion') }}</h2>
+        <div class="analytics-grid">
+
+            <div class="analytics-card" style="grid-column: span 2; min-width: 0;">
+                <p class="analytics-card__title">
+                    {{ _('Records filled in (out of') }} {{ stats.total_patients }} {{ _('patients)') }}
+                </p>
+                <ul class="completion-list">
+
+                    <li class="completion-item">
+                        {% set pct = (stats.patients_with_profile / stats.total_patients_for_pct * 100) | round(1) %}
+                        <div class="completion-label">
+                            <span>{{ _('Basic Profile') }}</span>
+                            <strong>{{ stats.patients_with_profile }} ({{ pct }}%)</strong>
+                        </div>
+                        <div class="completion-bar-wrap">
+                            <div class="completion-bar" style="width: {{ pct }}%"></div>
+                        </div>
+                    </li>
+
+                    <li class="completion-item">
+                        {% set pct = (stats.patients_with_medical / stats.total_patients_for_pct * 100) | round(1) %}
+                        <div class="completion-label">
+                            <span>{{ _('Medical History') }}</span>
+                            <strong>{{ stats.patients_with_medical }} ({{ pct }}%)</strong>
+                        </div>
+                        <div class="completion-bar-wrap">
+                            <div class="completion-bar" style="width: {{ pct }}%"></div>
+                        </div>
+                    </li>
+
+                    <li class="completion-item">
+                        {% set pct = (stats.patients_with_dental / stats.total_patients_for_pct * 100) | round(1) %}
+                        <div class="completion-label">
+                            <span>{{ _('Dental History') }}</span>
+                            <strong>{{ stats.patients_with_dental }} ({{ pct }}%)</strong>
+                        </div>
+                        <div class="completion-bar-wrap">
+                            <div class="completion-bar" style="width: {{ pct }}%"></div>
+                        </div>
+                    </li>
+
+                    <li class="completion-item">
+                        {% set pct = (stats.patients_with_oral / stats.total_patients_for_pct * 100) | round(1) %}
+                        <div class="completion-label">
+                            <span>{{ _('Oral Habits') }}</span>
+                            <strong>{{ stats.patients_with_oral }} ({{ pct }}%)</strong>
+                        </div>
+                        <div class="completion-bar-wrap">
+                            <div class="completion-bar" style="width: {{ pct }}%"></div>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── Doctor Ratings ────────────────────────────────── -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Doctor Ratings Overview') }}</h2>
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p class="analytics-card__title">{{ _('Platform Average Rating') }}</p>
+                <div class="star-row">
+                    <span class="star-val">{{ stats.avg_rating }}</span>
+                    <span class="stars">
+                        {% for i in range(1, 6) %}
+                            {% if stats.avg_rating >= i %}⭐
+                            {% elif stats.avg_rating >= i - 0.5 %}🌟
+                            {% else %}☆{% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+                <p class="star-count">
+                    {{ _('Based on') }} {{ stats.total_ratings }} {{ _('reviews') }}
+                </p>
+            </div>
+
+            <div class="analytics-card">
+                <p class="analytics-card__title">{{ _('Doctors Reviewed') }}</p>
+                <div class="analytics-card__value">{{ stats.doctors_rated }}</div>
+                <p class="analytics-card__sub">
+                    {{ _('out of') }} {{ stats.total_doctors_active }} {{ _('active doctors') }}
+                </p>
+            </div>
+
+            <div class="analytics-card">
+                <p class="analytics-card__title">{{ _('Total Reviews') }}</p>
+                <div class="analytics-card__value">{{ stats.total_ratings }}</div>
+                <p class="analytics-card__sub">{{ _('across all doctors') }}</p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

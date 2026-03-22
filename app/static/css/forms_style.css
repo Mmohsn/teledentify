@@ -1,0 +1,132 @@
+/* Dental Anxiety Prediction Form Styles */
+
+.dental-anxiety-form-container {
+    max-width: 680px;
+    margin: 3rem auto;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(61, 115, 92, 0.13);
+    padding: 2.5rem 2rem 2rem 2rem;
+}
+
+.dental-anxiety-form-container h2 {
+    color: #3D735C;
+    font-family: 'CodecPro', sans-serif;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.dental-anxiety-form fieldset {
+    border: 1.5px solid #B2D7C7;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f2f9f6 0%, #D0E6DD 100%);
+    margin-bottom: 1.7rem;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 3px 16px rgba(61, 115, 92, 0.06);
+    transition: box-shadow 0.2s;
+}
+
+.dental-anxiety-form fieldset:hover {
+    box-shadow: 0 6px 24px rgba(61, 115, 92, 0.10);
+}
+
+.dental-anxiety-form fieldset + fieldset {
+    margin-top: 0.7rem;
+}
+
+.dental-anxiety-form legend {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.13rem;
+    color: #3D735C;
+    padding: 0 10px;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.dental-anxiety-form label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0.7rem;
+    color: #3D735C;
+    font-size: 1.08rem;
+    line-height: 1.5;
+}
+
+.dental-anxiety-form input[type="checkbox"] {
+    accent-color: #3D735C;
+    margin-top: 3px;
+    margin-right: 7px;
+}
+
+.dental-anxiety-form input[type="number"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1.5px solid #B2D7C7;
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dental-anxiety-form input[type="number"]:focus {
+    border-color: #3D735C;
+    box-shadow: 0 0 0 3px rgba(61, 115, 92, 0.10);
+}
+
+.dental-anxiety-form .input-description {
+    display: block;
+    font-size: 0.96rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    margin-left: 2.1rem;
+}
+
+.dental-anxiety-form button[type="submit"] {
+    background: #3D735C;
+    color: #fff;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 3px 12px rgba(61, 115, 92, 0.12);
+}
+
+.dental-anxiety-form button[type="submit"]:hover {
+    background: #4a8a6e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(61, 115, 92, 0.22);
+}
+
+/* RTL support */
+html[dir="rtl"] .dental-anxiety-form .input-description {
+    margin-left: 0;
+    margin-right: 2.1rem;
+}
+
+html[dir="rtl"] .dental-anxiety-form input[type="checkbox"] {
+    margin-right: 0;
+    margin-left: 7px;
+}
+
+@media (max-width: 600px) {
+    .dental-anxiety-form-container {
+        padding: 1.2rem 0.3rem;
+    }
+    .dental-anxiety-form label {
+        font-size: 0.98rem;
+    }
+    .dental-anxiety-form fieldset {
+        padding: 0.8rem 0.5rem;
+    }
+    .dental-anxiety-form legend {
+        font-size: 1rem;
+    }
+}

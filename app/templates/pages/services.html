@@ -1,0 +1,89 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Our Services') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- SERVICES HERO SECTION -->
+    <section class="services-hero">
+        <div class="hero-content">
+            <h1>{{ _('Our Specialized Services') }}</h1>
+            <p>{{ _('Advanced AI-powered dental care solutions for better patient outcomes and experiences.') }}</p>
+            <a href="#services-section" class="cta-button">{{ _('Get Started') }}</a>
+        </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="services-section" id="services-section">
+        <div class="services-container">
+
+            <!-- Service Card 1 -->
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <div class="service-content">
+                    <h3>{{ _('Dental Anxiety Prediction') }}</h3>
+                    <p>{{ _('Predicts whether a child is likely to experience dental anxiety during a visit, allowing for pre-emptive care strategies.') }}</p>
+                    <a href="{{ url_for('ai.anxiety_form') }}" class="cta-button">{{ _('Start') }}</a>
+                </div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <div class="service-content">
+                    <h3>{{ _('Behavioral Cooperation Prediction') }}</h3>
+                    <p>{{ _('Identifies children who may be uncooperative or fearful during treatment, enabling better preparation and approach.') }}</p>
+                    <a href="{{ url_for('ai.behavior_form') }}" class="cta-button">{{ _('Start') }}</a>
+                </div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <div class="service-content">
+                    <h3>{{ _('Dental Anxiety Severity Scoring') }}</h3>
+                    <p>{{ _('Provides an estimated anxiety severity score to guide tailored care strategies and interventions.') }}</p>
+                    <button class="cta-button coming-soon" disabled>{{ _('Coming Soon') }}</button>
+                </div>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <div class="service-content">
+                    <h3>{{ _('BMI Behavioral Risk Classification') }}</h3>
+                    <p>{{ _('Predicts a child\'s BMI group based on psychological and behavioral indicators for comprehensive care planning.') }}</p>
+                    <button class="cta-button coming-soon" disabled>{{ _('Coming Soon') }}</button>
+                </div>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="service-card">
+                <div class="service-number">05</div>
+                <div class="service-content">
+                    <h3>{{ _('Cognitive Behavioral Insight & Feature Analysis') }}</h3>
+                    <p>{{ _('Shows which behavioral and demographic factors most influence anxiety and cooperation patterns.') }}</p>
+                    <button class="cta-button coming-soon" disabled>{{ _('Coming Soon') }}</button>
+                </div>
+            </div>
+
+            <!-- Service Card 6 -->
+            <div class="service-card">
+                <div class="service-number">06</div>
+                <div class="service-content">
+                    <h3>{{ _('Behavioral Cluster Profiling') }}</h3>
+                    <p>{{ _('Groups children into behavioral profiles to enable personalized treatment planning and care approaches.') }}</p>
+                    <button class="cta-button coming-soon" disabled>{{ _('Coming Soon') }}</button>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,742 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Find a Doctor') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DOCTOR DISCOVERY PAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Assigned-doctor banner ───────────────────────────────────── */
+.dl-assigned-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #f0faf4 0%, #e8f5ed 100%);
+    border: 1.5px solid #a5d6a7;
+    border-radius: 16px;
+    padding: 1rem 1.4rem;
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+}
+.dl-banner-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #3D735C, #5a9e80);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(61,115,92,.25);
+}
+.dl-banner-body {
+    flex: 1;
+    min-width: 0;
+}
+.dl-banner-title {
+    font-weight: 700;
+    color: #1a4733;
+    font-size: .95rem;
+    margin-bottom: .15rem;
+}
+.dl-banner-sub {
+    font-size: .82rem;
+    color: #4a7a60;
+    line-height: 1.4;
+}
+.dl-banner-leave {
+    background: none;
+    border: 1.5px solid #c62828;
+    color: #c62828;
+    border-radius: 10px;
+    padding: .42rem 1rem;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.dl-banner-leave:hover { background: #c62828; color: #fff; }
+
+/* ── Search & Filter bar ──────────────────────────────────────── */
+.dl-filter-bar {
+    background: #fff;
+    border: 1.5px solid #e8f0ec;
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem 1.1rem;
+    margin-bottom: 1.6rem;
+    box-shadow: 0 2px 12px rgba(61,115,92,.07);
+}
+
+/* Search row */
+.dl-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    align-items: center;
+    margin-bottom: 1.1rem;
+}
+.dl-search-main {
+    position: relative;
+    flex: 3;
+    min-width: 220px;
+}
+.dl-search-icon {
+    position: absolute;
+    inset-inline-start: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3D735C;
+    opacity: .7;
+    pointer-events: none;
+}
+.dl-search-input {
+    width: 100%;
+    padding: .65rem 1rem .65rem 2.4rem;
+    border: 2px solid #B2D7C7;
+    border-radius: 12px;
+    font-size: .93rem;
+    background: #f9fdfc;
+    color: #1a2e25;
+    box-sizing: border-box;
+    transition: border-color .15s, box-shadow .15s;
+    font-weight: 500;
+}
+.dl-search-input:focus {
+    outline: none;
+    border-color: #3D735C;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(61,115,92,.1);
+}
+.dl-filter-inputs {
+    display: flex;
+    gap: .6rem;
+    flex: 2;
+    min-width: 240px;
+}
+.dl-filter-input {
+    flex: 1;
+    padding: .65rem .85rem;
+    border: 2px solid #B2D7C7;
+    border-radius: 12px;
+    font-size: .87rem;
+    background: #f9fdfc;
+    color: #333;
+    transition: border-color .15s, box-shadow .15s;
+    min-width: 0;
+}
+.dl-filter-input:focus {
+    outline: none;
+    border-color: #3D735C;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(61,115,92,.1);
+}
+.dl-search-btn {
+    white-space: nowrap;
+    padding: .65rem 1.3rem !important;
+    border-radius: 12px !important;
+    font-weight: 700;
+}
+.dl-clear-btn {
+    white-space: nowrap;
+    padding: .63rem 1rem !important;
+    border-radius: 12px !important;
+    color: #888 !important;
+    border-color: #ddd !important;
+}
+.dl-clear-btn:hover { background: #f5f5f5 !important; }
+
+/* Divider */
+.dl-filter-divider {
+    border: none;
+    border-top: 1px solid #f0f5f2;
+    margin: .7rem 0 .85rem;
+}
+
+/* Chip rows */
+.dl-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: .55rem;
+}
+.dl-chip-row:last-child { margin-bottom: 0; }
+.dl-chip-label {
+    font-size: .78rem;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-inline-end: .3rem;
+    white-space: nowrap;
+}
+.dl-chip {
+    font-size: .8rem;
+    font-weight: 600;
+    padding: .3rem .8rem;
+    border-radius: 20px;
+    border: 1.5px solid #dde8e2;
+    color: #4a7a60;
+    background: #f5fbf7;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+    white-space: nowrap;
+}
+.dl-chip:hover { background: #e2f0e8; border-color: #3D735C; }
+.dl-chip--active {
+    background: #3D735C;
+    color: #fff;
+    border-color: #3D735C;
+    box-shadow: 0 2px 8px rgba(61,115,92,.25);
+}
+.dl-filter-note {
+    font-size: .8rem;
+    color: #3D735C;
+    margin-top: .6rem;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+.dl-filter-note::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #3D735C;
+}
+
+/* ── Doctor grid & cards ──────────────────────────────────────── */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.doctor-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1.5px solid #e8f0ec;
+    box-shadow: 0 2px 12px rgba(61,115,92,.07);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .2s, transform .2s;
+    position: relative;
+}
+.doctor-card:hover {
+    box-shadow: 0 10px 32px rgba(61,115,92,.16);
+    transform: translateY(-3px);
+}
+.doctor-card--current {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76,175,80,.15), 0 4px 16px rgba(61,115,92,.1);
+}
+
+/* Card header gradient strip */
+.dc-card-header {
+    background: linear-gradient(135deg, #3D735C 0%, #58a07a 100%);
+    padding: 1.5rem 1.2rem 2.4rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    min-height: 64px;
+}
+.dc-header-badge {
+    font-size: .72rem;
+    font-weight: 700;
+    background: rgba(255,255,255,.22);
+    color: #fff;
+    border-radius: 20px;
+    padding: .22rem .65rem;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+}
+.dc-header-badge--current {
+    background: rgba(255,255,255,.9);
+    color: #2e7d32;
+}
+.dc-header-badge--exp {
+    background: rgba(255,255,255,.15);
+    color: rgba(255,255,255,.92);
+}
+
+/* Avatar — overlaps header */
+.dc-avatar-wrap {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.dc-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.16);
+    background: #e8f0ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    overflow: hidden;
+}
+.dc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card body */
+.dc-card-body {
+    padding: 2.7rem 1.3rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    flex: 1;
+}
+.dc-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #1a2e25;
+    text-align: center;
+    line-height: 1.2;
+}
+.dc-specialty {
+    font-size: .8rem;
+    font-weight: 700;
+    color: #3D735C;
+    background: #f0f9f4;
+    border: 1px solid #c8e6c9;
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    text-align: center;
+    margin-top: .1rem;
+}
+.dc-hospital {
+    font-size: .78rem;
+    color: #999;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    margin-top: .1rem;
+}
+
+/* Rating row */
+.dc-rating-row {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: .4rem;
+}
+.dc-stars { color: #f4a200; letter-spacing: 1px; font-size: .95rem; }
+.dc-rating-val {
+    font-weight: 700;
+    font-size: .9rem;
+    color: #333;
+}
+.dc-rating-count {
+    font-size: .75rem;
+    color: #bbb;
+}
+.dc-no-rating {
+    font-size: .77rem;
+    color: #ccc;
+    font-style: italic;
+}
+
+/* Divider before actions */
+.dc-actions-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #f0f5f2;
+    margin: .8rem 0 .6rem;
+}
+
+/* Actions */
+.dc-actions {
+    display: flex;
+    gap: .55rem;
+    width: 100%;
+    align-items: stretch;
+    padding: 0 .1rem;
+}
+.dc-actions .admin-btn {
+    flex: 1;
+    text-align: center;
+    font-size: .82rem;
+    padding: .52rem .6rem;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 10px !important;
+}
+.dc-actions form {
+    flex: 1;
+    display: flex;
+}
+.dc-actions form button {
+    flex: 1;
+    min-height: 38px;
+    font-size: .82rem;
+    padding: .52rem .6rem;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Status badges */
+.badge-pending  { background: #fff8e1; color: #b07000; border: 1.5px solid #ffe082; border-radius: 20px; padding: .22rem .8rem; font-size: .78rem; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: .3rem; }
+.badge-approved { background: #e8f5e9; color: #2e7d32; border: 1.5px solid #a5d6a7; border-radius: 20px; padding: .22rem .8rem; font-size: .78rem; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: .3rem; }
+.badge-rejected { background: #fdecea; color: #b71c1c; border: 1.5px solid #ef9a9a; border-radius: 20px; padding: .22rem .8rem; font-size: .78rem; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: .3rem; }
+
+/* Pending group (badge + cancel) */
+.dc-pending-group {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex: 1;
+    justify-content: center;
+}
+
+/* Cancel request button */
+.admin-btn--ghost-danger {
+    background: none;
+    border: 1.5px solid #e53935;
+    color: #e53935;
+    border-radius: 10px;
+    padding: .28rem .65rem;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+    min-height: 32px;
+}
+.admin-btn--ghost-danger:hover { background: #e53935; color: #fff; }
+
+/* Switch button */
+.admin-btn--switch {
+    background: #fff8e1;
+    border: 1.5px solid #ffe082;
+    color: #b07000;
+    font-weight: 700;
+}
+.admin-btn--switch:hover { background: #ffe082; color: #7a4f00; border-color: #f4a200; }
+
+/* Results count */
+.dl-results-count {
+    font-size: .85rem;
+    color: #888;
+    margin-bottom: 1rem;
+}
+.dl-results-count strong { color: #3D735C; }
+
+/* Pagination */
+.dl-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    margin-top: 2rem;
+}
+.dl-page-info {
+    font-size: .9rem;
+    color: #666;
+    padding: .4rem .8rem;
+    background: #f5f9f7;
+    border-radius: 8px;
+}
+</style>
+{% endblock %}
+
+{% macro list_state() %}
+<input type="hidden" name="back_page"       value="{{ pagination.page }}">
+<input type="hidden" name="back_search"     value="{{ search }}">
+<input type="hidden" name="back_specialty"  value="{{ specialty }}">
+<input type="hidden" name="back_hospital"   value="{{ hospital }}">
+<input type="hidden" name="back_sort"       value="{{ sort }}">
+<input type="hidden" name="back_req_filter" value="{{ req_filter }}">
+{% endmacro %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🔍 {{ _('Find a Doctor') }}</h1>
+            <p class="admin-page-sub">{{ _('Browse our verified specialists and send a join request to get started.') }}</p>
+        </div>
+    </div>
+
+    {% include 'patient/_tabs.html' %}
+
+    <!-- ── Assigned-doctor banner ───────────────────────────── -->
+    {% if my_doctor_id %}
+    <div class="dl-assigned-banner">
+        <div class="dl-banner-icon">✅</div>
+        <div class="dl-banner-body">
+            <div class="dl-banner-title">{{ _('You already have an assigned doctor') }}</div>
+            <div class="dl-banner-sub">
+                {{ _('You can browse doctors below. Selecting a new doctor will cancel your upcoming appointments and submit a new join request.') }}
+            </div>
+        </div>
+        <form method="POST" action="{{ url_for('patient.leave_doctor') }}" style="margin:0"
+              onsubmit="return confirm('{{ _('Leave your current doctor? Upcoming appointments will be cancelled.') }}')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="dl-banner-leave">🚪 {{ _('Leave Doctor') }}</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- ── Search & Filter bar ────────────────────────────── -->
+    <form method="GET" action="" class="dl-filter-bar" id="filterForm">
+
+        <!-- Search inputs row -->
+        <div class="dl-search-row">
+            <div class="dl-search-main">
+                <svg class="dl-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" name="search" value="{{ search }}"
+                       class="dl-search-input" placeholder="{{ _('Search by doctor name…') }}"
+                       autocomplete="off">
+            </div>
+            <div class="dl-filter-inputs">
+                <input type="text" name="specialty" value="{{ specialty }}"
+                       class="dl-filter-input" placeholder="🩺 {{ _('Specialty') }}">
+                <input type="text" name="hospital" value="{{ hospital }}"
+                       class="dl-filter-input" placeholder="🏥 {{ _('Hospital') }}">
+            </div>
+            <button type="submit" class="admin-btn admin-btn--primary dl-search-btn">🔍 {{ _('Search') }}</button>
+            {% if search or specialty or hospital or sort != 'rating_desc' or req_filter != 'all' %}
+            <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--outline dl-clear-btn">✕ {{ _('Clear all') }}</a>
+            {% endif %}
+        </div>
+
+        <hr class="dl-filter-divider">
+
+        <!-- Sort chips -->
+        <div class="dl-chip-row">
+            <span class="dl-chip-label">{{ _('Sort by') }}</span>
+            {% set sort_opts = [
+                ('rating_desc', '⭐ ' ~ _('Top Rated')),
+                ('rating_asc',  '⭐ ' ~ _('Lowest Rated')),
+                ('newest',      '🕐 ' ~ _('Newest')),
+                ('oldest',      '🕐 ' ~ _('Oldest')),
+                ('name_asc',    '🔤 ' ~ _('Name A→Z')),
+                ('name_desc',   '🔤 ' ~ _('Name Z→A')),
+                ('exp_desc',    '🏅 ' ~ _('Most Experienced')),
+            ] %}
+            {% for val, label in sort_opts %}
+            <a href="?search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ val }}&req_filter={{ req_filter }}"
+               class="dl-chip{% if sort == val %} dl-chip--active{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Request status filter chips -->
+        <div class="dl-chip-row">
+            <span class="dl-chip-label">{{ _('My Requests') }}</span>
+            {% set rf_opts = [
+                ('all',      _('All Doctors')),
+                ('pending',  '⏳ ' ~ _('Pending')),
+                ('approved', '✔ ' ~ _('Approved')),
+                ('rejected', '✖ ' ~ _('Rejected')),
+            ] %}
+            {% for val, label in rf_opts %}
+            <a href="?search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ sort }}&req_filter={{ val }}"
+               class="dl-chip{% if req_filter == val %} dl-chip--active{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if search or specialty or hospital %}
+        <p class="dl-filter-note">{{ _('Showing filtered results') }}</p>
+        {% endif %}
+    </form>
+
+    <!-- ── Results ─────────────────────────────────────────── -->
+    {% if pagination.items %}
+
+    <p class="dl-results-count">
+        <strong>{{ pagination.total }}</strong> {{ _('doctor(s) found') }}
+        {% if pagination.pages > 1 %} — {{ _('page') }} {{ pagination.page }}/{{ pagination.pages }}{% endif %}
+    </p>
+
+    <div class="doctor-grid">
+        {% for row in pagination.items %}
+        {% set doctor     = row[0] %}
+        {% set dp_name    = row[1] %}
+        {% set dp_spec    = row[2] %}
+        {% set dp_rating  = row[3] or 0 %}
+        {% set dp_pic     = row[4] %}
+        {% set dp_rev     = row[5] if row|length > 5 else 0 %}
+        {% set dp_exp     = row[6] if row|length > 6 else None %}
+        {% set dp_hosp    = row[7] if row|length > 7 else None %}
+        {% set req_status = request_map.get(doctor.id) %}
+        {% set is_current = (my_doctor_id == doctor.id) %}
+
+        <div class="doctor-card{% if is_current %} doctor-card--current{% endif %}">
+
+            <!-- Gradient header strip -->
+            <div class="dc-card-header">
+                {% if is_current %}
+                <span class="dc-header-badge dc-header-badge--current">✔ {{ _('Your Doctor') }}</span>
+                {% elif dp_exp %}
+                <span class="dc-header-badge dc-header-badge--exp">{{ dp_exp }}+ {{ _('yrs exp.') }}</span>
+                {% else %}
+                <span></span>
+                {% endif %}
+                {% if dp_rating >= 4.5 %}
+                <span class="dc-header-badge" style="background:rgba(244,162,0,.25);color:#fff8e1">🏆 {{ _('Top Rated') }}</span>
+                {% endif %}
+
+                <!-- Avatar (overlaps header/body boundary) -->
+                <div class="dc-avatar-wrap">
+                    <div class="dc-avatar">
+                        {% if dp_pic %}
+                        <img src="{{ url_for('doctor.serve_profile_picture', filename=dp_pic) }}"
+                             alt="{{ dp_name or doctor.username }}">
+                        {% else %}🩺{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card body -->
+            <div class="dc-card-body">
+                <div class="dc-name">{{ _('Dr.') }} {{ dp_name or doctor.username }}</div>
+
+                {% if dp_spec %}
+                <div class="dc-specialty">{{ _(dp_spec) }}</div>
+                {% endif %}
+
+                {% if dp_hosp %}
+                <div class="dc-hospital">🏥 {{ dp_hosp }}</div>
+                {% endif %}
+
+                <!-- Rating -->
+                {% if dp_rev %}
+                <div class="dc-rating-row">
+                    <span class="dc-stars">
+                        {% for i in range(1,6) %}{% if i <= dp_rating|int %}★{% elif (i - dp_rating) < 1 %}<span style="opacity:.55">★</span>{% else %}☆{% endif %}{% endfor %}
+                    </span>
+                    <span class="dc-rating-val">{{ "%.1f"|format(dp_rating) }}</span>
+                    <span class="dc-rating-count">({{ dp_rev }})</span>
+                </div>
+                {% else %}
+                <div class="dc-no-rating">{{ _('No ratings yet') }}</div>
+                {% endif %}
+
+                <hr class="dc-actions-divider">
+
+                <!-- Action buttons -->
+                <div class="dc-actions">
+                    <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
+                       class="admin-btn admin-btn--outline">
+                        👤 {{ _('Profile') }}
+                    </a>
+
+                    {% if is_current %}
+                    <span class="badge-approved">✔ {{ _('Assigned') }}</span>
+
+                    {% elif req_status == 'pending' %}
+                    <div class="dc-pending-group">
+                        <span class="badge-pending">⏳ {{ _('Pending') }}</span>
+                        <form method="POST"
+                              action="{{ url_for('patient.cancel_doctor_request_route', doctor_id=doctor.id) }}"
+                              style="margin:0">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            {{ list_state() }}
+                            <button type="submit" class="admin-btn--ghost-danger"
+                                    onclick="return confirm('{{ _('Cancel this request?') }}')">
+                                ✕
+                            </button>
+                        </form>
+                    </div>
+
+                    {% elif req_status == 'rejected' %}
+                    {% if my_doctor_id %}
+                    <form method="POST"
+                          action="{{ url_for('patient.switch_doctor', doctor_id=doctor.id) }}"
+                          onsubmit="return confirm('{{ _('Switch to this doctor? This will leave your current doctor.') }}')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {{ list_state() }}
+                        <button type="submit" class="admin-btn admin-btn--switch">🔄 {{ _('Switch') }}</button>
+                    </form>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('patient.request_doctor', doctor_id=doctor.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {{ list_state() }}
+                        <button type="submit" class="admin-btn admin-btn--primary">↩ {{ _('Re-apply') }}</button>
+                    </form>
+                    {% endif %}
+
+                    {% elif my_doctor_id %}
+                    <form method="POST"
+                          action="{{ url_for('patient.switch_doctor', doctor_id=doctor.id) }}"
+                          onsubmit="return confirm('{{ _('Switch to this doctor? Your upcoming appointments will be cancelled.') }}')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {{ list_state() }}
+                        <button type="submit" class="admin-btn admin-btn--switch">🔄 {{ _('Switch') }}</button>
+                    </form>
+
+                    {% else %}
+                    <form method="POST" action="{{ url_for('patient.request_doctor', doctor_id=doctor.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {{ list_state() }}
+                        <button type="submit" class="admin-btn admin-btn--primary">➕ {{ _('Select') }}</button>
+                    </form>
+                    {% endif %}
+
+                </div>
+            </div><!-- /.dc-card-body -->
+
+        </div><!-- /.doctor-card -->
+        {% endfor %}
+    </div><!-- /.doctor-grid -->
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="dl-pagination">
+        {% if pagination.has_prev %}
+        <a href="?page={{ pagination.prev_num }}&search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ sort }}&req_filter={{ req_filter }}"
+           class="admin-btn admin-btn--outline">‹ {{ _('Previous') }}</a>
+        {% endif %}
+        <span class="dl-page-info">{{ _('Page') }} {{ pagination.page }} / {{ pagination.pages }}</span>
+        {% if pagination.has_next %}
+        <a href="?page={{ pagination.next_num }}&search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ sort }}&req_filter={{ req_filter }}"
+           class="admin-btn admin-btn--outline">{{ _('Next') }} ›</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="admin-empty" style="margin-top:2rem">
+        <div class="admin-empty-icon">🩺</div>
+        <h3>{{ _('No Doctors Found') }}</h3>
+        <p>{{ _('Try adjusting your search or filters.') }}</p>
+        {% if search or specialty or hospital or req_filter != 'all' %}
+        <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--outline" style="margin-top:.8rem">
+            ✕ {{ _('Clear Filters') }}
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Dental Anxiety Assessment') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/forms_style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/results_style.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dental-anxiety-form-container">
+    <h2>{{ _('Dental Anxiety Assessment') }}</h2>
+    <form class="dental-anxiety-form" action="{{ url_for('ai.anxiety_form') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <fieldset>
+            <legend>{{ _('Sensory Fear Triggers') }}</legend>
+            <label><input type="checkbox" name="smell_in_clinic_Scared"> {{ _('Scared of the clinic smell') }}</label>
+            <span class="input-description">{{ _('Check if the smell of the dental clinic makes you feel scared or anxious.') }}</span>
+            <label><input type="checkbox" name="strange_taste_Scared"> {{ _('Scared of strange tastes') }}</label>
+            <span class="input-description">{{ _('Check if unfamiliar tastes at the dentist make you anxious.') }}</span>
+            <label><input type="checkbox" name="pinch_feeling_Scared"> {{ _('Scared of pinch feeling') }}</label>
+            <span class="input-description">{{ _('Check if you feel scared by the pinch of dental instruments or injections.') }}</span>
+            <label><input type="checkbox" name="numbness_Scared"> {{ _('Scared of numbness') }}</label>
+            <span class="input-description">{{ _('Check if numbness from anesthesia or procedures causes you anxiety.') }}</span>
+            <label><input type="checkbox" name="extraction_Scared"> {{ _('Scared of extraction') }}</label>
+            <span class="input-description">{{ _('Check if you are afraid of having a tooth extracted.') }}</span>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>{{ _('Environmental Comfort') }}</legend>
+            <label><input type="checkbox" name="wating_area_Ok"> {{ _('Waiting area is OK') }}</label>
+            <span class="input-description">{{ _('Check if you feel comfortable in the dental waiting area.') }}</span>
+            <label><input type="checkbox" name="wating_area_Scared"> {{ _('Scared in waiting area') }}</label>
+            <span class="input-description">{{ _('Check if you feel scared or uneasy while waiting for your appointment.') }}</span>
+            <label><input type="checkbox" name="smell_in_clinic_OK"> {{ _('Clinic smell is OK') }}</label>
+            <span class="input-description">{{ _('Check if the dental clinic smell does not bother you.') }}</span>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>{{ _('Behavioral Readiness & Past Experience') }}</legend>
+            <label><input type="checkbox" name="examination_Scared"> {{ _('Scared of examination') }}</label>
+            <span class="input-description">{{ _('Check if you feel anxious or scared during dental check-ups or exams.') }}</span>
+            <label><input type="checkbox" name="examination_OK"> {{ _('Examination is OK') }}</label>
+            <span class="input-description">{{ _('Check if dental examinations do not make you feel anxious.') }}</span>
+            <label><input type="checkbox" name="dentist_cleaning_teeth_Scared"> {{ _('Scared of teeth cleaning') }}</label>
+            <span class="input-description">{{ _('Check if you are afraid of the teeth cleaning process at the dentist.') }}</span>
+            <label><input type="checkbox" name="dentist_cleaning_teeth_Happy"> {{ _('Happy with teeth cleaning') }}</label>
+            <span class="input-description">{{ _('Check if you feel happy or comfortable when your teeth are being cleaned at the dentist.') }}</span>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>{{ _('Family & Background') }}</legend>
+            <label><input type="checkbox" name="BirthOrder_Middle"> {{ _('Middle child') }}</label>
+            <span class="input-description">{{ _('Check if you are a middle child in your family (not the oldest or youngest).') }}</span>
+            <label><input type="checkbox" name="shy_at_dentist"> {{ _('Shy at dentist') }}</label>
+            <span class="input-description">{{ _('Check if you feel shy or reserved when you visit the dentist.') }}</span>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>{{ _('Other Features') }}</legend>
+            <label><input type="checkbox" name="doctor_mask_OK"> {{ _('Doctor mask is OK') }}</label>
+            <span class="input-description">{{ _('Check if you are comfortable with the dentist wearing a mask.') }}</span>
+            <label><input type="checkbox" name="Pinch_Hand_Ok"> {{ _('Pinch on hand is OK') }}</label>
+            <span class="input-description">{{ _('Check if you are okay with a pinch on your hand (e.g., for anesthesia or procedures).') }}</span>
+            <label><input type="checkbox" name="strange_taste_OK"> {{ _('Strange taste is OK') }}</label>
+            <span class="input-description">{{ _('Check if unfamiliar tastes at the dentist do not bother you.') }}</span>
+            <label><input type="checkbox" name="Hospital_National Guard"> {{ _('Hospital') }}</label>
+            <span class="input-description">{{ _('Check if you usually visit the hospital for dental care.') }}</span>
+            <label><input type="checkbox" name="laying_down_Scared"> {{ _('Scared of laying down') }}</label>
+            <span class="input-description">{{ _('Check if you feel anxious or scared when lying down in the dental chair.') }}</span>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>{{ _('Loss of Control') }}</legend>
+            <label>{{ _('Losing control (0–10):') }}</label>
+            <span class="input-description">{{ _('Rate from 0 (no fear) to 10 (extreme fear) how much you fear losing control during dental visits.') }}</span>
+            <input type="number" name="losing_contorl" min="0" max="10" step="0.1" required>
+        </fieldset>
+        <br>
+
+        <div class="g-recaptcha" data-sitekey="{{ SITE_KEY }}"></div>
+        <button type="submit" id="submitBtn">{{ _('Submit') }}</button>
+
+        <div id="loadingOverlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1000;background:rgba(255,255,255,0.7);justify-content:center;align-items:center;">
+            <div class="loader"></div>
+            <span style="margin-top:1rem;font-size:1.2rem;color:#333;">{{ _('Processing, please wait...') }}</span>
+        </div>
+    </form>
+
+    <!-- Modal for results -->
+    <div id="resultModalOverlay" class="result-modal-overlay" style="display:none;">
+        <div class="result-modal" id="resultModal">
+            <button class="close-modal" onclick="closeResultModal()" aria-label="{{ _('Close') }}">&times;</button>
+            <div id="modalResultText"></div>
+            <button class="modal-action" onclick="closeResultModal()">{{ _('Close') }}</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<style>
+.loader {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #1b3c4b;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+<script>
+const form = document.querySelector('.dental-anxiety-form');
+const modalOverlay = document.getElementById('resultModalOverlay');
+const modalResultText = document.getElementById('modalResultText');
+const submitBtn = document.getElementById('submitBtn');
+const loadingOverlay = document.getElementById('loadingOverlay');
+
+function closeResultModal() {
+    modalOverlay.style.display = 'none';
+}
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!grecaptcha.getResponse()) {
+        alert("{{ _('Please complete the reCAPTCHA before submitting.') }}");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    loadingOverlay.style.display = 'flex';
+    const formData = new FormData(form);
+    fetch(form.action, { method: 'POST', body: formData })
+        .then(response => response.text())
+        .then(html => {
+            modalResultText.innerHTML = html;
+            modalOverlay.style.display = 'flex';
+            submitBtn.disabled = false;
+            loadingOverlay.style.display = 'none';
+            grecaptcha.reset();
+        })
+        .catch(() => {
+            modalResultText.textContent = "{{ _('An error occurred. Please try again.') }}";
+            modalOverlay.style.display = 'flex';
+            submitBtn.disabled = false;
+            loadingOverlay.style.display = 'none';
+            grecaptcha.reset();
+        });
+});
+
+modalOverlay.addEventListener('click', function(e) {
+    if (e.target === modalOverlay) closeResultModal();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+<nav class="admin-tabs">
+{% if request.blueprint == 'admin' %}
+    <a href="{{ url_for('admin.patient_profile', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
+        👤 {{ _('Profile') }}
+    </a>
+    <a href="{{ url_for('admin.patient_medical', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'medical' %} admin-tab--active{% endif %}">
+        🏥 {{ _('Medical History') }}
+    </a>
+    <a href="{{ url_for('admin.patient_dental', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'dental' %} admin-tab--active{% endif %}">
+        📋 {{ _('Dental History') }}
+    </a>
+    <a href="{{ url_for('admin.patient_predictions', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'ai' %} admin-tab--active{% endif %}">
+        🤖 {{ _('AI Predictions') }}
+    </a>
+    <a href="{{ url_for('admin.patient_records', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'records' %} admin-tab--active{% endif %}">
+        📁 {{ _('Medical Records') }}
+    </a>
+{% else %}
+    <a href="{{ url_for('doctor.patient_profile', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
+        👤 {{ _('Profile') }}
+    </a>
+    <a href="{{ url_for('medical.doctor_view', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'medical' %} admin-tab--active{% endif %}">
+        🏥 {{ _('Medical History') }}
+    </a>
+    <a href="{{ url_for('medical.doctor_dental_history', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'dental' %} admin-tab--active{% endif %}">
+        📋 {{ _('Dental History') }}
+    </a>
+    <a href="{{ url_for('ai.doctor_patient_predictions', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'ai' %} admin-tab--active{% endif %}">
+        🤖 {{ _('AI Predictions') }}
+    </a>
+    <a href="{{ url_for('doctor.medical_records', patient_id=patient.id) }}"
+       class="admin-tab{% if active_tab == 'records' %} admin-tab--active{% endif %}">
+        📁 {{ _('Medical Records') }}
+    </a>
+{% endif %}
+</nav>

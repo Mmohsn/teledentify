@@ -1,0 +1,103 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Admin Dashboard') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Admin Dashboard') }}</h1>
+            <p class="admin-page-sub">{{ _('Welcome back,') }} <strong>{{ current_user.username }}</strong></p>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'admin/_tabs.html' %}
+
+    <!-- Stats cards -->
+    <section class="admin-stats-grid">
+
+        <div class="stat-card stat-card--patients">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_patients }}</span>
+                <span class="stat-label">{{ _('Total Patients') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--doctors">
+            <div class="stat-icon">🩺</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_doctors_active }}</span>
+                <span class="stat-label">{{ _('Active Doctors') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--pending">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_doctors_pending }}</span>
+                <span class="stat-label">{{ _('Pending Approval') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--predictions">
+            <div class="stat-icon">🦷</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_predictions }}</span>
+                <span class="stat-label">{{ _('Total Predictions') }}</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Export -->
+    <section class="admin-section">
+        <h2 class="admin-section-title">{{ _('Export Data') }}</h2>
+        <div class="admin-export-grid">
+            <a href="{{ url_for('admin.export_users') }}" class="export-card">
+                <span class="export-icon">📋</span>
+                <span class="export-label">{{ _('Export Users') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+            <a href="{{ url_for('admin.export_predictions') }}" class="export-card">
+                <span class="export-icon">📊</span>
+                <span class="export-label">{{ _('Export AI Predictions') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+            <a href="{{ url_for('admin.export_caries') }}" class="export-card">
+                <span class="export-icon">🦷</span>
+                <span class="export-label">{{ _('Export Caries Results') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+            <a href="{{ url_for('admin.export_caries_images') }}" class="export-card">
+                <span class="export-icon">🖼️</span>
+                <span class="export-label">{{ _('Export Caries Images') }}</span>
+                <span class="export-hint">ZIP</span>
+            </a>
+            <a href="{{ url_for('admin.export_appointments') }}" class="export-card">
+                <span class="export-icon">📅</span>
+                <span class="export-label">{{ _('Export Appointments') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+            <a href="{{ url_for('admin.export_medical_records') }}" class="export-card">
+                <span class="export-icon">🏥</span>
+                <span class="export-label">{{ _('Export Medical Records') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+            <a href="{{ url_for('admin.export_doctor_profiles') }}" class="export-card">
+                <span class="export-icon">👨‍⚕️</span>
+                <span class="export-label">{{ _('Export Doctor Profiles') }}</span>
+                <span class="export-hint">CSV</span>
+            </a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

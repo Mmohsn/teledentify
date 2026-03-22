@@ -1,0 +1,29 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Server Error') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card pending-card">
+
+        <div class="pending-icon" aria-hidden="true">⚙️</div>
+
+        <h2>{{ _('Something Went Wrong') }}</h2>
+        <p class="auth-subtitle">500</p>
+
+        <div class="pending-body">
+            <p>{{ _('An unexpected error occurred on our end. Please try again in a moment.') }}</p>
+            <p class="pending-note">{{ _('If the problem persists, please contact us.') }}</p>
+        </div>
+
+        <a href="{{ url_for('pages.index') }}" class="pending-back-btn">
+            ← {{ _('Back to Home') }}
+        </a>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ patient.username }} — {{ _('Profile') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <p class="admin-page-sub">{{ _('Patient Profile — read only') }}</p>
+        </div>
+        <a href="{{ url_for('admin.patients_list') if request.blueprint == 'admin' else url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Patients') }}
+        </a>
+    </div>
+
+    <!-- Admin tabs (only when accessed from admin blueprint) -->
+    {% if request.blueprint == 'admin' %}{% include 'admin/_tabs.html' %}{% endif %}
+
+    <!-- Patient tab navigation -->
+    {% include 'doctor/_patient_tabs.html' %}
+
+    <div class="profile-grid">
+
+        <!-- Personal Information -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">{{ _('Personal Information') }}</h2>
+            <dl class="profile-dl">
+                <div class="profile-dl-row">
+                    <dt>{{ _('Age') }}</dt>
+                    <dd>{{ profile.age if profile.age else '—' }}</dd>
+                </div>
+                <div class="profile-dl-row">
+                    <dt>{{ _('Sex') }}</dt>
+                    <dd>{{ profile.sex | capitalize if profile.sex else '—' }}</dd>
+                </div>
+                <div class="profile-dl-row">
+                    <dt>{{ _('Nationality') }}</dt>
+                    <dd>{{ profile.nationality if profile.nationality else '—' }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Family Background -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">{{ _('Family Background') }}</h2>
+            <dl class="profile-dl">
+                <div class="profile-dl-row">
+                    <dt>{{ _('Birth Order') }}</dt>
+                    <dd>{{ profile.birth_order if profile.birth_order else '—' }}</dd>
+                </div>
+                <div class="profile-dl-row">
+                    <dt>{{ _('Number of Siblings') }}</dt>
+                    <dd>{{ profile.number_of_siblings if profile.number_of_siblings is not none else '—' }}</dd>
+                </div>
+                <div class="profile-dl-row">
+                    <dt>{{ _('Parent Education') }}</dt>
+                    <dd>{{ profile.parent_education | capitalize if profile.parent_education else '—' }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Socioeconomic Information -->
+        <div class="profile-card">
+            <h2 class="profile-card-title">{{ _('Socioeconomic Information') }}</h2>
+            <dl class="profile-dl">
+                <div class="profile-dl-row">
+                    <dt>{{ _('Household Income') }}</dt>
+                    <dd>{{ profile.household_income | capitalize if profile.household_income else '—' }}</dd>
+                </div>
+                <div class="profile-dl-row">
+                    <dt>{{ _('Residence Type') }}</dt>
+                    <dd>{{ profile.residence_type | capitalize if profile.residence_type else '—' }}</dd>
+                </div>
+            </dl>
+            {% if profile.updated_at %}
+            <p class="profile-updated" style="margin-top:1rem">
+                {{ _('Last updated by patient:') }} {{ profile.updated_at.strftime('%Y-%m-%d') }}
+            </p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

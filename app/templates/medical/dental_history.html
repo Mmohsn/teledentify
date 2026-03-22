@@ -1,0 +1,75 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Dental History') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Dental History') }}</h1>
+            <p class="admin-page-sub">{{ _('Your previous dental treatments and visit history') }}</p>
+        </div>
+        {% if dh.updated_at %}
+        <span class="profile-updated">
+            {{ _('Last updated:') }} {{ dh.updated_at.strftime('%Y-%m-%d %H:%M') }}
+        </span>
+        {% endif %}
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'patient/_tabs.html' %}
+
+    <form method="POST" action="{{ url_for('medical.dental_history') }}" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Card 1: Visit History -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🗓️ {{ _('Visit History') }}</h2>
+
+                {% for field in [form.previous_dental_visit, form.visit_reason] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Card 2: Treatment History -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🦷 {{ _('Treatment History') }}</h2>
+
+                {% for field in [form.fillings_history, form.extractions_history,
+                                 form.pulp_therapy, form.steel_crowns,
+                                 form.recent_dental_pain] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

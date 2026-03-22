@@ -1,0 +1,290 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Doctor Dashboard') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('Doctor Dashboard') }}</h1>
+            <p class="admin-page-sub">{{ _('Welcome,') }} <strong>{{ _('Dr.') }} {{ current_user.username }}</strong></p>
+        </div>
+        <a href="{{ url_for('doctor.export_page') }}" class="admin-btn admin-btn--outline">
+            📤 {{ _('Export Data') }}
+        </a>
+    </div>
+
+    {% include 'doctor/_tabs.html' %}
+
+    <!-- Pending requests banner -->
+    {% if pending_requests_count %}
+    <a href="{{ url_for('doctor.patient_requests') }}" class="req-banner">
+        <span class="req-banner-icon">🔔</span>
+        <span class="req-banner-text">
+            {% if pending_requests_count == 1 %}
+                {{ _('You have 1 new patient request waiting for your review.') }}
+            {% else %}
+                {{ _('You have %(n)s new patient requests waiting for your review.', n=pending_requests_count) }}
+            {% endif %}
+        </span>
+        <span class="req-banner-cta">{{ _('Review now') }} →</span>
+    </a>
+    {% endif %}
+
+    <!-- Stats -->
+    <section class="admin-stats-grid">
+
+        <div class="stat-card stat-card--patients">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_patients }}</span>
+                <span class="stat-label">{{ _('My Patients') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--predictions">
+            <div class="stat-icon">🦷</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.total_predictions }}</span>
+                <span class="stat-label">{{ _('Total Predictions') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--doctors">
+            <div class="stat-icon">😰</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.anxiety_predictions }}</span>
+                <span class="stat-label">{{ _('Anxiety Predictions') }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-card--pending">
+            <div class="stat-icon">🦷</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.behavior_predictions }}</span>
+                <span class="stat-label">{{ _('Behavior Predictions') }}</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Patients list -->
+    <section class="admin-section">
+
+        {# ══════════════════════════════════════════════════════
+           Patient Toolbar — header + search + filters
+           ══════════════════════════════════════════════════════ #}
+        <div class="pts-toolbar">
+
+            {# — Toolbar header ─────────────────────────────── #}
+            <div class="pts-toolbar__header">
+                <div class="pts-toolbar__title">
+                    <span class="pts-toolbar__icon" aria-hidden="true">
+                        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"
+                             width="20" height="20">
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M2 19c0-3.866 3.134-7 7-7h4c3.866 0 7 3.134 7 7"
+                                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="pts-toolbar__heading">{{ _('My Patients') }}</h2>
+                        {% if pagination %}
+                        <span class="pts-toolbar__count">
+                            {{ pagination.total }} {{ _('patient') if pagination.total == 1 else _('patients') }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {# — Search bar ─────────────────────────────────── #}
+            <form method="GET" action="" class="pts-form">
+                <div class="pts-search-bar">
+                    <div class="pts-search-field">
+                        <svg class="pts-search-field__icon" viewBox="0 0 20 20" fill="none"
+                             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M13.5 13.5l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" name="search" value="{{ search }}"
+                               class="pts-search-field__input"
+                               placeholder="{{ _('Search by patient name or email…') }}"
+                               autocomplete="off" spellcheck="false">
+                        {% if search %}
+                        <a href="?date_filter={{ date_filter }}&sort={{ sort }}"
+                           class="pts-search-field__clear" title="{{ _('Clear') }}" aria-label="{{ _('Clear search') }}">
+                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                 width="11" height="11">
+                                <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="pts-search-btn">
+                        {{ _('Search') }}
+                    </button>
+                </div>
+
+                {# — Filter + sort row ──────────────────────── #}
+                <div class="pts-controls">
+                    <div class="pts-filter-group">
+                        <span class="pts-filter-group__label">
+                            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                 width="13" height="13" aria-hidden="true">
+                                <path d="M2 4h12M5 8h6M8 12h0" stroke="currentColor" stroke-width="1.6"
+                                      stroke-linecap="round"/>
+                            </svg>
+                            {{ _('Joined') }}
+                        </span>
+                        <div class="pts-tabs" role="group" aria-label="{{ _('Filter by join date') }}">
+                            <a href="?search={{ search|urlencode }}&sort={{ sort }}"
+                               class="pts-tab {% if not date_filter %}pts-tab--active{% endif %}">
+                                {{ _('All time') }}
+                            </a>
+                            <a href="?search={{ search|urlencode }}&date_filter=7d&sort={{ sort }}"
+                               class="pts-tab {% if date_filter == '7d' %}pts-tab--active{% endif %}">
+                                {{ _('Last 7 days') }}
+                            </a>
+                            <a href="?search={{ search|urlencode }}&date_filter=30d&sort={{ sort }}"
+                               class="pts-tab {% if date_filter == '30d' %}pts-tab--active{% endif %}">
+                                {{ _('Last 30 days') }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="?search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={% if sort == 'asc' %}desc{% else %}asc{% endif %}"
+                       class="pts-sort-btn" aria-label="{{ _('Toggle sort order') }}">
+                        {% if sort == 'asc' %}
+                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                             width="13" height="13" aria-hidden="true">
+                            <path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.6"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{ _('Oldest first') }}
+                        {% else %}
+                        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                             width="13" height="13" aria-hidden="true">
+                            <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{ _('Newest first') }}
+                        {% endif %}
+                    </a>
+                </div>
+            </form>
+
+            {# — Active filter tags ─────────────────────────── #}
+            {% if search or date_filter %}
+            <div class="pts-active-tags">
+                <span class="pts-active-tags__label">{{ _('Active filters') }}</span>
+                {% if search %}
+                <span class="pts-tag">
+                    <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         width="10" height="10" aria-hidden="true">
+                        <circle cx="5" cy="5" r="3.5" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M8 8l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    &ldquo;{{ search }}&rdquo;
+                    <a href="?date_filter={{ date_filter }}&sort={{ sort }}"
+                       class="pts-tag__remove" aria-label="{{ _('Remove search filter') }}">&#x2715;</a>
+                </span>
+                {% endif %}
+                {% if date_filter %}
+                <span class="pts-tag pts-tag--date">
+                    <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         width="10" height="10" aria-hidden="true">
+                        <rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    {% if date_filter == '7d' %}{{ _('Last 7 days') }}{% else %}{{ _('Last 30 days') }}{% endif %}
+                    <a href="?search={{ search|urlencode }}&sort={{ sort }}"
+                       class="pts-tag__remove" aria-label="{{ _('Remove date filter') }}">&#x2715;</a>
+                </span>
+                {% endif %}
+                <a href="{{ url_for('doctor.dashboard') }}" class="pts-clear-all">{{ _('Clear all') }}</a>
+            </div>
+            {% endif %}
+
+        </div>{# /pts-toolbar #}
+
+        {% if pagination and pagination.items %}
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ _('Patient') }}</th>
+                        <th>{{ _('Email') }}</th>
+                        <th>{{ _('Registered') }}</th>
+                        <th>{{ _('Predictions') }}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in pagination.items %}
+                    <tr>
+                        <td class="td-num">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
+                        <td class="td-name">
+                            <span class="doctor-avatar">🧑</span>
+                            <a href="{{ url_for('doctor.patient_profile', patient_id=patient.id) }}"
+                               class="patient-link">{{ patient.username }}</a>
+                        </td>
+                        <td class="td-email">{{ patient.email }}</td>
+                        <td class="td-date">{{ patient.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <span class="pred-badge">{{ patient.predictions | length }}</span>
+                        </td>
+                        <td class="td-actions">
+                            <form method="POST"
+                                  action="{{ url_for('doctor.disconnect_patient', patient_id=patient.id) }}"
+                                  onsubmit="return confirm('{{ _('Remove %(name)s from your patient list? Their upcoming appointments will be cancelled.', name=patient.username) }}')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="pts-remove-btn" title="{{ _('Remove patient') }}">
+                                    ✕ {{ _('Remove') }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if pagination and pagination.pages > 1 %}
+        <div class="pagination-nav">
+            {% if pagination.has_prev %}
+            <a href="?page={{ pagination.prev_num }}&search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}"
+               class="admin-btn admin-btn--outline">‹ {{ _('Previous') }}</a>
+            {% endif %}
+            <span class="pagination-info">{{ _('Page') }} {{ pagination.page }} / {{ pagination.pages }} &nbsp;({{ pagination.total }} {{ _('total') }})</span>
+            {% if pagination.has_next %}
+            <a href="?page={{ pagination.next_num }}&search={{ search|urlencode }}&date_filter={{ date_filter }}&sort={{ sort }}"
+               class="admin-btn admin-btn--outline">{{ _('Next') }} ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="admin-empty">
+            <div class="admin-empty-icon">👥</div>
+            {% if search or date_filter %}
+            <h3>{{ _('No patients match your search') }}</h3>
+            <p><a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">{{ _('Clear filters') }}</a></p>
+            {% else %}
+            <h3>{{ _('No Patients Yet') }}</h3>
+            <p>{{ _('Patients who select you during registration will appear here.') }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %}

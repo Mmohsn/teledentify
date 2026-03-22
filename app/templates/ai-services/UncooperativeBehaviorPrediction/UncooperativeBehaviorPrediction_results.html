@@ -1,0 +1,11 @@
+<h2>{{ _('Assessment Result') }}</h2>
+<div style="margin-bottom:1rem;">
+    <span style="font-size:1.2rem;font-weight:600;color:#1b3c4b;"
+          data-result="{{ result_label|lower|replace(' ','_') }}">{{ result_label }}</span>
+</div>
+<div style="margin-bottom:1.1rem;color:#2d5a6f;font-size:1.05rem;">{{ explanation }}</div>
+<ul style="text-align:start;max-width:350px;margin:0 auto 0.5rem auto;padding-inline-start:1.2em;color:#444;font-size:0.98rem;">
+    {% for tip in tips %}
+    <li>{{ tip }}</li>
+    {% endfor %}
+</ul>

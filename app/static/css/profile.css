@@ -1,0 +1,641 @@
+/* ═══════════════════════════════════════════════════════════
+   Doctor Profile — Teledentify
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Profile Hero banner ───────────────────────────────────── */
+.prof-hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #1a4d36 0%, #3D735C 55%, #5a9e7c 100%);
+    box-shadow: 0 8px 32px rgba(61,115,92,0.22);
+}
+
+.prof-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.prof-hero__body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    padding: 2rem 2.4rem;
+    flex-wrap: wrap;
+}
+
+/* Avatar */
+.prof-hero__avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.prof-hero__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    display: block;
+}
+
+.prof-hero__avatar--placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 4px solid rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.prof-hero__avatar-edit {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: transform 0.15s;
+    text-decoration: none;
+}
+
+.prof-hero__avatar-edit:hover { transform: scale(1.12); }
+
+/* Hero text */
+.prof-hero__info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.prof-hero__name {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.3rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.prof-hero__sub {
+    font-size: 0.97rem;
+    color: rgba(255,255,255,0.82);
+    margin: 0 0 0.7rem;
+}
+
+/* Star rating in hero */
+.prof-hero__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.star { font-size: 1.1rem; line-height: 1; }
+.star--full  { color: #FFD700; }
+.star--half  { color: #FFD700; opacity: 0.6; }
+.star--empty { color: rgba(255,255,255,0.35); }
+
+.prof-hero__rating-text {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+    margin-inline-start: 0.4rem;
+}
+
+/* Last updated chip */
+.prof-hero__updated {
+    margin-inline-start: auto;
+    align-self: flex-start;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+}
+
+/* Hidden file input */
+.prof-file-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.prof-hidden-val {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ── Profile grid ─────────────────────────────────────────── */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.4rem;
+    margin-bottom: 2rem;
+}
+
+/* ── Profile card ─────────────────────────────────────────── */
+.profile-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid #ddeee7;
+    box-shadow: 0 2px 16px rgba(61,115,92,0.07);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.profile-card:hover {
+    box-shadow: 0 6px 28px rgba(61,115,92,0.13);
+}
+
+.profile-card--contact {
+    border-color: #c5dff0;
+    background: linear-gradient(160deg, #f8fcff 0%, #fff 100%);
+}
+
+.profile-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #2c5f47;
+    margin: 0;
+    padding: 1rem 1.4rem;
+    background: linear-gradient(90deg, #f0f9f4 0%, #fff 100%);
+    border-bottom: 1.5px solid #ddeee7;
+}
+
+.profile-card--contact .profile-card-title {
+    background: linear-gradient(90deg, #eef6fc 0%, #fff 100%);
+    border-bottom-color: #c5dff0;
+    color: #2c4f6a;
+}
+
+.pct-icon { font-size: 1.1rem; }
+
+/* card-note */
+.profile-card-note {
+    font-size: 0.83rem;
+    color: #4a7fa0;
+    background: rgba(197,223,240,0.3);
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
+    margin: 1rem 1.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* ── Form fields ──────────────────────────────────────────── */
+
+/* Two-column row — sits directly in .profile-card */
+.profile-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 1.4rem 0;
+}
+
+/* Last field-row in a card gets bottom padding */
+.profile-field-row:last-child { padding-bottom: 1.2rem; }
+
+/* Single field — sits directly in .profile-card */
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    padding: 1rem 1.4rem 0;
+}
+
+/* Last field in a card gets bottom padding */
+.profile-field:last-child { padding-bottom: 1.2rem; }
+
+/* Fields nested inside a field-row lose the horizontal card padding
+   (the row itself provides it) and their top padding (row handles it) */
+.profile-field-row .profile-field {
+    padding: 0;
+}
+
+.profile-field label {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #4a6a5c;
+    letter-spacing: 0.01em;
+}
+
+.profile-input,
+.profile-select {
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid #c8e0d4;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: #333;
+    background: #fafffe;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.profile-input::placeholder { color: #aac4b8; }
+
+.profile-input:focus,
+.profile-select:focus {
+    outline: none;
+    border-color: #3D735C;
+    box-shadow: 0 0 0 3px rgba(61,115,92,0.13);
+    background: #fff;
+}
+
+.profile-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D735C' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-color: #fafffe;
+    padding-right: 2.2rem;
+    cursor: pointer;
+}
+
+textarea.profile-input { resize: vertical; min-height: 80px; }
+
+/* Remove browser spinner arrows from number inputs so they match text inputs */
+.profile-input[type="number"]::-webkit-outer-spin-button,
+.profile-input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.profile-input[type="number"] { -moz-appearance: textfield; }
+
+.input-error { border-color: #e84a5f !important; }
+
+.field-errors {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.81rem;
+    color: #b71c1c;
+}
+
+.field-hint {
+    font-size: 0.79rem;
+    color: #8aab9c;
+    font-style: italic;
+}
+
+/* ── Input group (prefix / suffix as flex sibling) ─────────── */
+.input-group {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #c8e0d4;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.input-group:focus-within {
+    border-color: #3D735C;
+    box-shadow: 0 0 0 3px rgba(61,115,92,0.13);
+}
+
+.input-group .profile-input {
+    border: none;
+    border-radius: 0;
+    box-shadow: none !important;
+    background: #fafffe;
+    flex: 1;
+    min-width: 0;
+}
+
+.input-group .profile-input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none !important;
+    background: #fff;
+}
+
+.input-addon {
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+    background: #f0f8f4;
+    color: #3D735C;
+    font-size: 0.81rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-inline-start: 1.5px solid #c8e0d4;
+    user-select: none;
+}
+
+.input-addon--prefix {
+    border-inline-start: none;
+    border-inline-end: 1.5px solid #c8e0d4;
+}
+
+/* ── Stepper (± buttons) ──────────────────────────────────── */
+.stepper-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #c8e0d4;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fafffe;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.stepper-wrap:focus-within {
+    border-color: #3D735C;
+    box-shadow: 0 0 0 3px rgba(61,115,92,0.13);
+}
+
+.stepper-btn {
+    padding: 0 1rem;
+    background: #eef8f3;
+    border: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #3D735C;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.stepper-btn:hover  { background: #d5efdf; }
+.stepper-btn:active { background: #c0e5d0; }
+
+.stepper-input {
+    border: none !important;
+    border-radius: 0 !important;
+    text-align: center;
+    box-shadow: none !important;
+    background: transparent !important;
+    flex: 1;
+    min-width: 0;
+    -moz-appearance: textfield;
+}
+
+.stepper-input::-webkit-outer-spin-button,
+.stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ── Day picker pills ─────────────────────────────────────── */
+.day-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.15rem;
+}
+
+.day-pill {
+    padding: 0.38rem 0.85rem;
+    border: 1.5px solid #c8e0d4;
+    border-radius: 20px;
+    background: #f4faf7;
+    color: #4a6a5c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    line-height: 1.3;
+}
+
+.day-pill:hover {
+    border-color: #3D735C;
+    background: #e8f5ee;
+    color: #2c5f47;
+}
+
+.day-pill--active {
+    background: #3D735C;
+    border-color: #3D735C;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(61,115,92,0.28);
+}
+
+.day-pill--active:hover {
+    background: #2c5f47;
+    border-color: #2c5f47;
+    color: #fff;
+}
+
+/* ── Time slot builder ────────────────────────────────────── */
+.slot-builder {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem 0;
+}
+
+.slot-select { flex: 1; min-width: 90px; max-width: 120px; }
+
+.slot-sep {
+    color: #3D735C;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.slot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.6rem 1.4rem 0;
+    min-height: 0.5rem;
+}
+
+/* Give last element in card bottom padding */
+.slot-tags:last-child,
+.slot-builder:last-child { padding-bottom: 1.2rem; }
+
+.slot-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: linear-gradient(90deg, #e6f5ed, #d0eddf);
+    border: 1.5px solid #a8d8bb;
+    border-radius: 20px;
+    padding: 0.28rem 0.7rem 0.28rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2c5f47;
+}
+
+.slot-tag__remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #3D735C;
+    line-height: 1;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+}
+
+.slot-tag__remove:hover { opacity: 1; color: #c0392b; }
+
+/* ── Small button variant ─────────────────────────────────── */
+.admin-btn--sm {
+    padding: 0.45rem 1rem !important;
+    font-size: 0.87rem !important;
+    white-space: nowrap;
+}
+
+/* ── Submit row ───────────────────────────────────────────── */
+.profile-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid #eef5f1;
+    flex-wrap: wrap;
+}
+
+.prof-save-btn {
+    padding-inline: 2.2rem !important;
+    font-size: 1rem !important;
+}
+
+/* ── Last updated badge ───────────────────────────────────── */
+.profile-updated {
+    font-size: 0.82rem;
+    color: #999;
+    font-style: italic;
+    margin: 0;
+}
+
+/* ── Card body padding for read-only admin view ───────────── */
+.pdv-body {
+    padding: 0.8rem 1.4rem 1.2rem;
+}
+
+/* ── Read-only DL (admin view) ────────────────────────────── */
+/* Override the admin.css 2-column grid so rows stack properly */
+.profile-dl {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/* When .profile-dl is a direct child of .profile-card (no .pdv-body wrapper),
+   add inline padding so rows don't flush against the card edge */
+.profile-card > .profile-dl {
+    padding-inline: 1.4rem;
+}
+
+.profile-dl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f0f7f4;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.profile-dl-row:last-child { border-bottom: none; }
+
+.profile-dl dt {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #777;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.profile-dl dd {
+    font-size: 0.88rem;
+    color: #333;
+    text-align: end;
+    margin: 0;
+    min-width: 0;
+    word-break: break-word;
+}
+
+/* ── Status badge — suspended variant ─────────────────────── */
+.status-badge--suspended { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c2; }
+
+/* ── Patient link in doctor table ─────────────────────────── */
+.patient-link {
+    color: #3D735C;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.patient-link:hover {
+    color: #4a8a6e;
+    text-decoration: underline;
+}
+
+/* ── Disabled tab ─────────────────────────────────────────── */
+.admin-tab--disabled {
+    color: #bbb;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ── RTL overrides ────────────────────────────────────────── */
+/*
+ * flex-direction:row-reverse already places items as:
+ *   [updated-chip (far-left)]  [info (flex:1, center)]  [avatar (far-right)]
+ * So we only need to clear the inline-start auto-margin that would fight it.
+ */
+html[dir="rtl"] .prof-hero__updated   { margin-inline-start: 0 !important; margin-inline-end: auto !important; }
+html[dir="rtl"] .profile-dl-row       { flex-direction: row-reverse; }
+html[dir="rtl"] .profile-dl dd        { text-align: start; }
+html[dir="rtl"] .profile-submit-row   { flex-direction: row-reverse; }
+html[dir="rtl"] .profile-select {
+    background-position: left 0.9rem center;
+    padding-right: 0.9rem;
+    padding-left: 2.2rem;
+}
+html[dir="rtl"] .input-addon--prefix {
+    border-inline-end: none;
+    border-inline-start: 1.5px solid #c8e0d4;
+}
+html[dir="rtl"] .input-addon:not(.input-addon--prefix) {
+    border-inline-start: none;
+    border-inline-end: 1.5px solid #c8e0d4;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 680px) {
+    .prof-hero__body        { padding: 1.4rem 1.2rem; gap: 1.2rem; }
+    .prof-hero__avatar,
+    .prof-hero__avatar--placeholder { width: 72px; height: 72px; }
+    .prof-hero__name        { font-size: 1.2rem; }
+    .profile-grid           { grid-template-columns: 1fr; }
+    .profile-field-row      { grid-template-columns: 1fr; }
+    .slot-select            { max-width: 100%; flex: 1 1 80px; }
+    .prof-hero__updated     { display: none; }
+}

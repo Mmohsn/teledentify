@@ -1,0 +1,50 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Confirm Identity') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div style="text-align:center; font-size:2.5rem; margin-bottom:0.5rem;">🔐</div>
+        <h2>{{ _('Confirm Your Identity') }}</h2>
+        <p class="auth-subtitle">{{ _('You are about to perform a sensitive action. Please re-enter your password to continue.') }}</p>
+
+        <div class="change-pwd-notice">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                 width="15" height="15" aria-hidden="true" style="flex-shrink:0;margin-top:1px">
+                <path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 7v3M8 5.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>{{ _('Once confirmed, your elevated access will be valid for 15 minutes before you need to re-confirm again.') }}</span>
+        </div>
+
+        <form class="auth-form" method="POST" action="{{ url_for('auth.elevate') }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(
+                    placeholder=_('Enter your current password'),
+                    class='input-error' if form.password.errors else '',
+                    autofocus=true
+                ) }}
+                {% if form.password.errors %}
+                <ul class="field-errors">
+                    {% for error in form.password.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+            {{ form.submit(class='auth-btn') }}
+        </form>
+
+        <p style="text-align:center; margin-top:1rem; font-size:0.87rem; color:#777;">
+            <a href="{{ url_for('auth.logout') }}" style="color:#b71c1c;">{{ _('Not you? Log out') }}</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

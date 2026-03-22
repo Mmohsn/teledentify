@@ -1,0 +1,361 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Complete Your Profile') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- ── Hero banner ──────────────────────────────────────── -->
+    <div class="prof-hero">
+        <div class="prof-hero__bg"></div>
+        <div class="prof-hero__body">
+
+            <div class="prof-hero__avatar-wrap" id="avatarWrap">
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder" id="avatarPlaceholder">🩺</div>
+                <label for="profile_picture_input" class="prof-hero__avatar-edit" title="{{ _('Add photo') }}">➕</label>
+            </div>
+
+            <div class="prof-hero__info">
+                <h1 class="prof-hero__name">{{ _('Complete Your Profile') }}</h1>
+                <p class="prof-hero__sub">
+                    {{ _('Help the admin review your registration by providing your professional details.') }}
+                </p>
+            </div>
+
+            <div class="prof-hero__updated" style="border-style:dashed">
+                ⏳ {{ _('Awaiting approval') }}
+            </div>
+
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.complete_profile') }}"
+          enctype="multipart/form-data" novalidate id="profileForm">
+        {{ form.hidden_tag() }}
+
+        <!-- Hidden file input -->
+        {{ form.profile_picture(id='profile_picture_input', class='prof-file-hidden', accept='image/jpeg,image/png') }}
+
+        <div class="profile-grid">
+
+            <!-- ── 1. Basic Information ───────────────────────── -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <span class="pct-icon">👤</span>{{ _('Basic Information') }}
+                </h2>
+
+                <div class="profile-field">
+                    {{ form.full_name.label }}
+                    {{ form.full_name(class='profile-input' + (' input-error' if form.full_name.errors else ''),
+                        placeholder=_('e.g. Dr. Jane Smith')) }}
+                    {% if form.full_name.errors %}
+                    <ul class="field-errors">{% for e in form.full_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field-row">
+                    <div class="profile-field">
+                        {{ form.medical_title.label }}
+                        {{ form.medical_title(class='profile-input', placeholder=_('e.g. Consultant')) }}
+                        {% if form.medical_title.description %}
+                        <small class="field-hint">{{ form.medical_title.description }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="profile-field">
+                        {{ form.gender.label }}
+                        {{ form.gender(class='profile-select') }}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.specialty.label }}
+                    {{ form.specialty(class='profile-input', placeholder=_('e.g. Pediatric Dentistry')) }}
+                    {% if form.specialty.description %}
+                    <small class="field-hint">{{ form.specialty.description }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.languages.label }}
+                    {{ form.languages(class='profile-input', placeholder=_('e.g. English, Arabic, French')) }}
+                    {% if form.languages.description %}
+                    <small class="field-hint">{{ form.languages.description }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- ── 2. Professional Details ────────────────────── -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <span class="pct-icon">🏥</span>{{ _('Professional Details') }}
+                </h2>
+
+                <div class="profile-field">
+                    {{ form.years_of_experience.label }}
+                    <div class="stepper-wrap">
+                        <button type="button" class="stepper-btn" data-target="years_exp_input" data-dir="-1">−</button>
+                        {{ form.years_of_experience(id='years_exp_input', class='profile-input stepper-input', placeholder='0') }}
+                        <button type="button" class="stepper-btn" data-target="years_exp_input" data-dir="1">+</button>
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.hospital_name.label }}
+                    {{ form.hospital_name(class='profile-input', placeholder=_('Hospital or Clinic name')) }}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.license_number.label }}
+                    {{ form.license_number(class='profile-input', placeholder=_('e.g. SA-2024-XXXXX')) }}
+                </div>
+            </div>
+
+            <!-- ── 3. Education & Qualifications ──────────────── -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <span class="pct-icon">🎓</span>{{ _('Education & Qualifications') }}
+                </h2>
+
+                <div class="profile-field-row">
+                    <div class="profile-field">
+                        {{ form.degree.label }}
+                        {{ form.degree(class='profile-input', placeholder='BDS, MDS…') }}
+                        {% if form.degree.description %}
+                        <small class="field-hint">{{ form.degree.description }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="profile-field">
+                        {{ form.graduation_year.label }}
+                        {{ form.graduation_year(class='profile-input', placeholder='YYYY') }}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.university.label }}
+                    {{ form.university(class='profile-input', placeholder=_('University or institution name')) }}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.additional_training.label }}
+                    {{ form.additional_training(class='profile-input', rows=3,
+                        placeholder=_('Fellowships, certificates, workshops…')) }}
+                </div>
+            </div>
+
+            <!-- ── 4. Availability & Booking ──────────────────── -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <span class="pct-icon">🗓️</span>{{ _('Availability & Booking') }}
+                </h2>
+
+                <!-- Day picker pills -->
+                <div class="profile-field">
+                    <label>{{ _('Available Days') }}</label>
+                    <div class="day-picker" id="dayPicker">
+                        {% for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
+                        <button type="button" class="day-pill" data-day="{{ day }}">{{ _(day) }}</button>
+                        {% endfor %}
+                    </div>
+                    {{ form.available_days(id='available_days_hidden', class='prof-hidden-val') }}
+                </div>
+
+                <!-- Time slot builder -->
+                <div class="profile-field">
+                    <label>{{ _('Time Slots') }}</label>
+                </div>
+                <div class="slot-builder">
+                    <select class="profile-select slot-select" id="slotStart"></select>
+                    <span class="slot-sep">→</span>
+                    <select class="profile-select slot-select" id="slotEnd"></select>
+                    <button type="button" class="admin-btn admin-btn--sm" id="addSlot">+ {{ _('Add') }}</button>
+                </div>
+                <div class="slot-tags" id="slotTags"></div>
+                {{ form.time_slots(id='time_slots_hidden', class='prof-hidden-val') }}
+
+                <div class="profile-field-row">
+                    <div class="profile-field">
+                        {{ form.appointment_duration.label }}
+                        <div class="input-group">
+                            {{ form.appointment_duration(class='profile-input', placeholder='30') }}
+                            <span class="input-addon">{{ _('min') }}</span>
+                        </div>
+                    </div>
+                    <div class="profile-field">
+                        {{ form.consultation_fees.label }}
+                        <div class="input-group">
+                            <span class="input-addon input-addon--prefix">{{ _('SAR') }}</span>
+                            {{ form.consultation_fees(class='profile-input', placeholder='0.00') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 5. Contact Information ──────────────────────── -->
+            <div class="profile-card profile-card--contact">
+                <h2 class="profile-card-title">
+                    <span class="pct-icon">📞</span>{{ _('Contact Information') }}
+                </h2>
+                <p class="profile-card-note">
+                    🔒 {{ _('Visible only to your assigned patients and admin.') }}
+                </p>
+
+                <div class="profile-field">
+                    {{ form.phone.label }}
+                    <div class="input-group">
+                        <span class="input-addon input-addon--prefix">📱</span>
+                        {{ form.phone(class='profile-input', placeholder='+966 5x xxx xxxx') }}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.contact_email.label }}
+                    <div class="input-group">
+                        <span class="input-addon input-addon--prefix">✉️</span>
+                        {{ form.contact_email(class='profile-input', placeholder='doctor@example.com') }}
+                    </div>
+                    {% if form.contact_email.errors %}
+                    <ul class="field-errors">{% for e in form.contact_email.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>{# /profile-grid #}
+
+        <div class="profile-submit-row">
+            <a href="{{ url_for('auth.pending_approval') }}" class="admin-btn admin-btn--outline">
+                {{ _('Skip for now') }}
+            </a>
+            {{ form.submit(class='admin-btn admin-btn--primary prof-save-btn') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    "use strict";
+
+    /* ── Photo preview ──────────────────────────────────────── */
+    document.getElementById('profile_picture_input').addEventListener('change', function () {
+        var file = this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            var img = document.getElementById('avatarPreview');
+            var ph  = document.getElementById('avatarPlaceholder');
+            if (!img) {
+                img = document.createElement('img');
+                img.id        = 'avatarPreview';
+                img.className = 'prof-hero__avatar';
+                img.alt       = '{{ _("Profile photo") }}';
+                if (ph) ph.replaceWith(img);
+                else document.getElementById('avatarWrap').prepend(img);
+            }
+            img.src = e.target.result;
+            if (ph) ph.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    /* ── Stepper buttons ────────────────────────────────────── */
+    document.querySelectorAll('.stepper-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            var dir   = parseInt(btn.dataset.dir);
+            var val   = parseInt(input.value) || 0;
+            input.value = Math.max(0, val + dir);
+        });
+    });
+
+    /* ── Day picker ─────────────────────────────────────────── */
+    (function () {
+        var hidden  = document.getElementById('available_days_hidden');
+        var pills   = document.querySelectorAll('.day-pill');
+        var initial = (hidden.value || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        pills.forEach(function (p) {
+            if (initial.indexOf(p.dataset.day) !== -1) p.classList.add('day-pill--active');
+            p.addEventListener('click', function () {
+                p.classList.toggle('day-pill--active');
+                var selected = Array.from(document.querySelectorAll('.day-pill--active'))
+                                    .map(function (x) { return x.dataset.day; });
+                hidden.value = selected.join(', ');
+            });
+        });
+    })();
+
+    /* ── Time slot builder ──────────────────────────────────── */
+    (function () {
+        var startSel = document.getElementById('slotStart');
+        var endSel   = document.getElementById('slotEnd');
+        var tagsDiv  = document.getElementById('slotTags');
+        var hidden   = document.getElementById('time_slots_hidden');
+        var slots    = [];
+
+        function buildOptions(sel, def) {
+            sel.innerHTML = '';
+            for (var h = 6; h <= 22; h++) {
+                ['00', '30'].forEach(function (m) {
+                    var label = (h < 10 ? '0' : '') + h + ':' + m;
+                    var opt   = document.createElement('option');
+                    opt.value = opt.textContent = label;
+                    if (label === def) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+            }
+        }
+
+        buildOptions(startSel, '09:00');
+        buildOptions(endSel,   '13:00');
+
+        function syncHidden() {
+            hidden.value = slots.map(function (s) { return s.start + '-' + s.end; }).join(', ');
+        }
+
+        function renderTags() {
+            tagsDiv.innerHTML = '';
+            slots.forEach(function (s, i) {
+                var tag = document.createElement('span');
+                tag.className = 'slot-tag';
+                tag.innerHTML =
+                    s.start + ' → ' + s.end +
+                    ' <button type="button" class="slot-tag__remove" data-i="' + i + '">×</button>';
+                tagsDiv.appendChild(tag);
+            });
+            syncHidden();
+            tagsDiv.querySelectorAll('.slot-tag__remove').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    slots.splice(+btn.dataset.i, 1);
+                    renderTags();
+                });
+            });
+        }
+
+        /* Parse existing value */
+        (hidden.value || '').split(',').forEach(function (seg) {
+            var parts = seg.trim().split('-');
+            if (parts.length === 2 && parts[0].trim() && parts[1].trim()) {
+                slots.push({ start: parts[0].trim(), end: parts[1].trim() });
+            }
+        });
+        renderTags();
+
+        document.getElementById('addSlot').addEventListener('click', function () {
+            var s = startSel.value, e = endSel.value;
+            if (s >= e) { alert('{{ _("End time must be after start time.") }}'); return; }
+            if (slots.some(function (x) { return x.start === s && x.end === e; })) return;
+            slots.push({ start: s, end: e });
+            renderTags();
+        });
+    })();
+
+})();
+</script>
+{% endblock %}

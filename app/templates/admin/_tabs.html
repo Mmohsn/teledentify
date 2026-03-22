@@ -1,0 +1,32 @@
+<nav class="admin-tabs">
+    <a href="{{ url_for('admin.dashboard') }}"
+       class="admin-tab{% if active_tab == 'overview' %} admin-tab--active{% endif %}">
+        📊 {{ _('Overview') }}
+    </a>
+    <a href="{{ url_for('admin.pending_doctors') }}"
+       class="admin-tab{% if active_tab == 'pending' %} admin-tab--active{% endif %}">
+        ⏳ {{ _('Pending Doctors') }}
+        {% if pending_count > 0 %}<span class="admin-tab-badge">{{ pending_count }}</span>{% endif %}
+    </a>
+    <a href="{{ url_for('admin.doctors_list') }}"
+       class="admin-tab{% if active_tab == 'doctors' %} admin-tab--active{% endif %}">
+        🩺 {{ _('Doctors') }}
+    </a>
+    <a href="{{ url_for('admin.patients_list') }}"
+       class="admin-tab{% if active_tab == 'patients' %} admin-tab--active{% endif %}">
+        👥 {{ _('Patients') }}
+    </a>
+    <a href="{{ url_for('admin.statistics') }}"
+       class="admin-tab{% if active_tab == 'statistics' %} admin-tab--active{% endif %}">
+        📈 {{ _('Statistics') }}
+    </a>
+    <a href="{{ url_for('doctor.profile') }}"
+       class="admin-tab{% if request.endpoint == 'doctor.profile' %} admin-tab--active{% endif %}">
+        👤 {{ _('Profile') }}
+    </a>
+    {% if current_user.role == 'admin_doctor' %}
+    <a href="{{ url_for('doctor.dashboard') }}" class="admin-tab admin-tab--switch">
+        🩺 {{ _('Doctor View') }}
+    </a>
+    {% endif %}
+</nav>

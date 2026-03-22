@@ -1,0 +1,213 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Patient Requests') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">
+                🔔 {{ _('Patient Requests') }}
+                {% if pending_count %}
+                <span class="req-header-badge">{{ pending_count }} {{ _('new') }}</span>
+                {% endif %}
+            </h1>
+            <p class="admin-page-sub">{{ _('Review patients who have requested to join your practice.') }}</p>
+        </div>
+        <a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Dashboard') }}
+        </a>
+    </div>
+
+    {% include 'doctor/_tabs.html' %}
+
+    <!-- Capacity meter -->
+    <div class="cap-meter">
+        <div class="cap-meter-header">
+            <span class="cap-meter-label">
+                👥 {{ _('Patient Capacity') }}
+                {% if at_capacity %}
+                <span class="cap-badge cap-badge--full">{{ _('Full') }}</span>
+                {% endif %}
+            </span>
+            <span class="cap-meter-count">
+                <strong>{{ current_count }}</strong> / {{ max_patients }}
+            </span>
+        </div>
+        <div class="cap-bar">
+            {% set pct = ((current_count / max_patients) * 100) | round | int %}
+            <div class="cap-bar-fill {% if pct >= 100 %}cap-bar-fill--full{% elif pct >= 80 %}cap-bar-fill--warn{% endif %}"
+                 style="width: {{ [pct, 100] | min }}%"></div>
+        </div>
+        {% if at_capacity %}
+        <p class="cap-hint cap-hint--warn">
+            ⚠ {{ _('You are at full capacity. Increase your limit in') }}
+            <a href="{{ url_for('doctor.profile') }}">{{ _('Profile Settings') }}</a>.
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- Summary chips -->
+    <div class="req-summary">
+        <div class="req-chip req-chip--pending">
+            <span class="req-chip-icon">⏳</span>
+            <span class="req-chip-num">{{ pending_count }}</span>
+            <span class="req-chip-label">{{ _('Pending') }}</span>
+        </div>
+        <div class="req-chip req-chip--approved">
+            <span class="req-chip-icon">✔</span>
+            <span class="req-chip-num">{{ approved_count }}</span>
+            <span class="req-chip-label">{{ _('Approved') }}</span>
+        </div>
+        <div class="req-chip req-chip--rejected">
+            <span class="req-chip-icon">✖</span>
+            <span class="req-chip-num">{{ rejected_count }}</span>
+            <span class="req-chip-label">{{ _('Rejected') }}</span>
+        </div>
+    </div>
+
+    <!-- ── Pending Requests ────────────────────────────────── -->
+    {% if pending_list %}
+    <section class="req-section">
+        <h2 class="req-section-title">
+            <span class="req-section-dot req-section-dot--pending"></span>
+            {{ _('Pending Requests') }}
+        </h2>
+        <div class="req-grid">
+            {% for req in pending_list %}
+            <div class="req-card req-card--pending">
+                <div class="req-card-avatar">👤</div>
+                <div class="req-card-body">
+                    <div class="req-card-name">{{ req.patient.username }}</div>
+                    <div class="req-card-email">{{ req.patient.email }}</div>
+                    <div class="req-card-date">🕐 {{ req.requested_at.strftime('%d %b %Y, %H:%M') }}</div>
+                </div>
+                <div class="req-card-actions">
+                    {% if at_capacity %}
+                    <button class="req-btn req-btn--approve" disabled title="{{ _('At full capacity') }}">
+                        ✔ {{ _('Approve') }}
+                    </button>
+                    <span class="cap-hint" style="font-size:.72rem;color:#b07000;text-align:end;max-width:110px">
+                        {{ _('Capacity full') }}
+                    </span>
+                    {% else %}
+                    <form method="POST"
+                          action="{{ url_for('doctor.approve_request', req_id=req.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="req-btn req-btn--approve">
+                            ✔ {{ _('Approve') }}
+                        </button>
+                    </form>
+                    {% endif %}
+                    <form method="POST"
+                          action="{{ url_for('doctor.reject_request', req_id=req.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="req-btn req-btn--reject"
+                                onclick="return confirm('{{ _("Reject this patient request?") }}')">
+                            ✖ {{ _('Reject') }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ── Approved History ────────────────────────────────── -->
+    {% if approved_pg.items %}
+    <section class="req-section">
+        <h2 class="req-section-title">
+            <span class="req-section-dot req-section-dot--approved"></span>
+            {{ _('Approved') }}
+            <span class="req-section-total">({{ approved_count }})</span>
+        </h2>
+        <div class="req-grid">
+            {% for req in approved_pg.items %}
+            <div class="req-card req-card--approved">
+                <div class="req-card-avatar">👤</div>
+                <div class="req-card-body">
+                    <div class="req-card-name">{{ req.patient.username }}</div>
+                    <div class="req-card-email">{{ req.patient.email }}</div>
+                    <div class="req-card-date">
+                        ✔ {{ _('Approved') }}
+                        {% if req.resolved_at %} · {{ req.resolved_at.strftime('%d %b %Y') }}{% endif %}
+                    </div>
+                </div>
+                <div class="req-card-actions">
+                    <span class="status-badge status-badge--active">✔ {{ _('Approved') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if approved_pg.pages > 1 %}
+        <div class="req-pagination">
+            {% if approved_pg.has_prev %}
+            <a href="?ap={{ approved_pg.prev_num }}&rp={{ rejected_pg.page }}" class="req-page-btn">‹ {{ _('Prev') }}</a>
+            {% endif %}
+            <span class="req-page-info">{{ approved_pg.page }} / {{ approved_pg.pages }}</span>
+            {% if approved_pg.has_next %}
+            <a href="?ap={{ approved_pg.next_num }}&rp={{ rejected_pg.page }}" class="req-page-btn">{{ _('Next') }} ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- ── Rejected History ────────────────────────────────── -->
+    {% if rejected_pg.items %}
+    <section class="req-section">
+        <h2 class="req-section-title">
+            <span class="req-section-dot req-section-dot--rejected"></span>
+            {{ _('Rejected') }}
+            <span class="req-section-total">({{ rejected_count }})</span>
+        </h2>
+        <div class="req-grid">
+            {% for req in rejected_pg.items %}
+            <div class="req-card req-card--rejected">
+                <div class="req-card-avatar req-card-avatar--dim">👤</div>
+                <div class="req-card-body">
+                    <div class="req-card-name">{{ req.patient.username }}</div>
+                    <div class="req-card-email">{{ req.patient.email }}</div>
+                    <div class="req-card-date">
+                        ✖ {{ _('Rejected') }}
+                        {% if req.resolved_at %} · {{ req.resolved_at.strftime('%d %b %Y') }}{% endif %}
+                    </div>
+                </div>
+                <div class="req-card-actions">
+                    <span class="status-badge status-badge--suspended">✖ {{ _('Rejected') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if rejected_pg.pages > 1 %}
+        <div class="req-pagination">
+            {% if rejected_pg.has_prev %}
+            <a href="?ap={{ approved_pg.page }}&rp={{ rejected_pg.prev_num }}" class="req-page-btn">‹ {{ _('Prev') }}</a>
+            {% endif %}
+            <span class="req-page-info">{{ rejected_pg.page }} / {{ rejected_pg.pages }}</span>
+            {% if rejected_pg.has_next %}
+            <a href="?ap={{ approved_pg.page }}&rp={{ rejected_pg.next_num }}" class="req-page-btn">{{ _('Next') }} ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- Empty state -->
+    {% if not pending_list and not approved_pg.items and not rejected_pg.items %}
+    <div class="admin-empty" style="margin-top:2rem">
+        <div class="admin-empty-icon">🔔</div>
+        <h3>{{ _('No Requests Yet') }}</h3>
+        <p>{{ _('When patients request to join your practice, they will appear here.') }}</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

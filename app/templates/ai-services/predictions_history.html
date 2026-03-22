@@ -1,0 +1,107 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('AI Predictions') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🤖 {{ _('AI Predictions') }}</h1>
+            <p class="admin-page-sub">{{ _('Your past dental AI assessment results') }}</p>
+        </div>
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'patient/_tabs.html' %}
+
+    {% if predictions %}
+    <div style="overflow-x:auto;margin-top:1.5rem">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>{{ _('Date') }}</th>
+                <th>{{ _('Assessment') }}</th>
+                <th>{{ _('Result') }}</th>
+                <th>{{ _('Confidence') }}</th>
+                <th>{{ _('Actions') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in predictions %}
+            <tr>
+                <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if p.service_type == 'anxiety' %}
+                        😰 {{ _('Dental Anxiety') }}
+                    {% elif p.service_type == 'behavior' %}
+                        🧒 {{ _('Behavior') }}
+                    {% else %}
+                        🦷 {{ _('Caries Detection') }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' %}
+                        {# Parse "Caries: 3, Missing: 1, Fillings: 2" into chips #}
+                        {% set ns = namespace(any_found=false) %}
+                        {% for part in p.result_label.split(', ') %}
+                            {% set kv = part.split(': ') %}
+                            {% if kv|length == 2 and kv[1]|int > 0 %}
+                                {% set ns.any_found = true %}
+                                <span class="pred-chip pred-chip--caries">{{ kv[0] }}: {{ kv[1] }}</span>
+                            {% endif %}
+                        {% endfor %}
+                        {% if not ns.any_found %}
+                            <span class="pred-chip pred-chip--clean">{{ _('No Issues') }}</span>
+                        {% endif %}
+                    {% else %}
+                        {{ _(p.result_label) }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' or p.confidence is none %}
+                        —
+                    {% else %}
+                        {{ p.confidence }}%
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' and p.original_image %}
+                        <div class="pred-dl-group">
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original.jpg') }}" class="pred-dl-btn">⬇ {{ _('Original') }}</a>
+                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model1.jpg') }}" class="pred-dl-btn">⬇ M1</a>{% endif %}
+                            {% if p.result_image_2 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model2.jpg') }}" class="pred-dl-btn">⬇ M2</a>{% endif %}
+                            {% if p.result_image_3 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model3.jpg') }}" class="pred-dl-btn">⬇ M3</a>{% endif %}
+                        </div>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="admin-empty" style="margin-top:2rem">
+        <p>{{ _('No AI assessments have been run yet.') }}</p>
+        <a href="{{ url_for('ai.anxiety_form') }}" class="admin-btn admin-btn--primary" style="margin-right:.5rem">
+            {{ _('Run Anxiety Assessment') }}
+        </a>
+        <a href="{{ url_for('ai.behavior_form') }}" class="admin-btn admin-btn--outline" style="margin-right:.5rem">
+            {{ _('Run Behavior Assessment') }}
+        </a>
+        <a href="{{ url_for('ai.caries_form') }}" class="admin-btn admin-btn--outline">
+            🦷 {{ _('Run Caries Detection') }}
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

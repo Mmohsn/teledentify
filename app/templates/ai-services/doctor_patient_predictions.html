@@ -1,0 +1,103 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ patient.username }} — {{ _('AI Predictions') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <p class="admin-page-sub">{{ _('AI Prediction Results') }}</p>
+        </div>
+        <a href="{{ url_for('admin.patients_list') if request.blueprint == 'admin' else url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Patients') }}
+        </a>
+    </div>
+
+    <!-- Admin tabs (only when accessed from admin blueprint) -->
+    {% if request.blueprint == 'admin' %}{% include 'admin/_tabs.html' %}{% endif %}
+
+    <!-- Patient tab navigation -->
+    {% include 'doctor/_patient_tabs.html' %}
+
+    {% if predictions %}
+    <div style="overflow-x:auto;margin-top:1.5rem">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>{{ _('Date') }}</th>
+                <th>{{ _('Assessment') }}</th>
+                <th>{{ _('Result') }}</th>
+                <th>{{ _('Confidence') }}</th>
+                <th>{{ _('Actions') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in predictions %}
+            <tr>
+                <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if p.service_type == 'anxiety' %}
+                        😰 {{ _('Dental Anxiety') }}
+                    {% elif p.service_type == 'behavior' %}
+                        🧒 {{ _('Behavior') }}
+                    {% else %}
+                        🦷 {{ _('Caries Detection') }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' %}
+                        {% set ns = namespace(any_found=false) %}
+                        {% for part in p.result_label.split(', ') %}
+                            {% set kv = part.split(': ') %}
+                            {% if kv|length == 2 and kv[1]|int > 0 %}
+                                {% set ns.any_found = true %}
+                                <span class="pred-chip pred-chip--caries">{{ kv[0] }}: {{ kv[1] }}</span>
+                            {% endif %}
+                        {% endfor %}
+                        {% if not ns.any_found %}
+                            <span class="pred-chip pred-chip--clean">{{ _('No Issues') }}</span>
+                        {% endif %}
+                    {% else %}
+                        {{ _(p.result_label) }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' or p.confidence is none %}
+                        —
+                    {% else %}
+                        {{ p.confidence }}%
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.service_type == 'caries' and p.original_image %}
+                        <div class="pred-dl-group">
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original.jpg') }}" class="pred-dl-btn">⬇ {{ _('Original') }}</a>
+                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model1.jpg') }}" class="pred-dl-btn">⬇ M1</a>{% endif %}
+                            {% if p.result_image_2 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model2.jpg') }}" class="pred-dl-btn">⬇ M2</a>{% endif %}
+                            {% if p.result_image_3 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model3.jpg') }}" class="pred-dl-btn">⬇ M3</a>{% endif %}
+                        </div>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="admin-empty" style="margin-top:2rem">
+        <p>{{ _('No AI assessments have been run for this patient yet.') }}</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

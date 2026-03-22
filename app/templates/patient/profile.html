@@ -1,0 +1,131 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('My Profile') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">{{ _('My Profile') }}</h1>
+            <p class="admin-page-sub">{{ _('Your demographic information') }}</p>
+        </div>
+        {% if profile.updated_at %}
+        <span class="profile-updated">
+            {{ _('Last updated:') }} {{ profile.updated_at.strftime('%Y-%m-%d %H:%M') }}
+        </span>
+        {% endif %}
+    </div>
+
+    <!-- Tab navigation -->
+    {% include 'patient/_tabs.html' %}
+
+    <!-- Profile form -->
+    <form method="POST" action="{{ url_for('patient.profile') }}" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Personal Information -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">{{ _('Personal Information') }}</h2>
+
+                <div class="profile-field-row">
+                    <div class="profile-field">
+                        {{ form.age.label }}
+                        {{ form.age(placeholder=_('e.g. 25'),
+                                    class='profile-input' + (' input-error' if form.age.errors else '')) }}
+                        {% if form.age.errors %}
+                        <ul class="field-errors">{% for e in form.age.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="profile-field">
+                        {{ form.sex.label }}
+                        {{ form.sex(class='profile-select' + (' input-error' if form.sex.errors else '')) }}
+                        {% if form.sex.errors %}
+                        <ul class="field-errors">{% for e in form.sex.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.nationality.label }}
+                    {{ form.nationality(placeholder=_('e.g. Saudi Arabian'),
+                                        class='profile-input' + (' input-error' if form.nationality.errors else '')) }}
+                    {% if form.nationality.errors %}
+                    <ul class="field-errors">{% for e in form.nationality.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Family Background -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">{{ _('Family Background') }}</h2>
+
+                <div class="profile-field-row">
+                    <div class="profile-field">
+                        {{ form.birth_order.label }}
+                        {{ form.birth_order(placeholder=_('e.g. 1'),
+                                            class='profile-input' + (' input-error' if form.birth_order.errors else '')) }}
+                        {% if form.birth_order.errors %}
+                        <ul class="field-errors">{% for e in form.birth_order.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="profile-field">
+                        {{ form.number_of_siblings.label }}
+                        {{ form.number_of_siblings(placeholder=_('e.g. 3'),
+                                                    class='profile-input' + (' input-error' if form.number_of_siblings.errors else '')) }}
+                        {% if form.number_of_siblings.errors %}
+                        <ul class="field-errors">{% for e in form.number_of_siblings.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ form.parent_education.label }}
+                    {{ form.parent_education(class='profile-select' + (' input-error' if form.parent_education.errors else '')) }}
+                    {% if form.parent_education.errors %}
+                    <ul class="field-errors">{% for e in form.parent_education.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Socioeconomic Information -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">{{ _('Socioeconomic Information') }}</h2>
+
+                <div class="profile-field">
+                    {{ form.household_income.label }}
+                    {{ form.household_income(class='profile-select' + (' input-error' if form.household_income.errors else '')) }}
+                    {% if form.household_income.errors %}
+                    <ul class="field-errors">{% for e in form.household_income.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="profile-field">
+                    {{ form.residence_type.label }}
+                    {{ form.residence_type(class='profile-select' + (' input-error' if form.residence_type.errors else '')) }}
+                    {% if form.residence_type.errors %}
+                    <ul class="field-errors">{% for e in form.residence_type.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

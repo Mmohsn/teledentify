@@ -1,0 +1,382 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ _('Export Data') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+<style>
+/* ── Export page ───────────────────────────────────────────── */
+.export-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.8rem;
+}
+
+.export-card {
+    background: #fff;
+    border: 1.5px solid #ddeee7;
+    border-radius: 18px;
+    box-shadow: 0 2px 16px rgba(61,115,92,0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.export-card:hover {
+    box-shadow: 0 8px 32px rgba(61,115,92,0.13);
+    transform: translateY(-2px);
+}
+
+/* Coloured top strip with icon */
+.export-card-header {
+    padding: 1.4rem 1.5rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #f0f9f4 0%, #e6f4ec 100%);
+    border-bottom: 1.5px solid #ddeee7;
+}
+.export-card-header--blue {
+    background: linear-gradient(135deg, #eef6fc 0%, #e0eef8 100%);
+    border-bottom-color: #c5dff0;
+}
+.export-card-header--amber {
+    background: linear-gradient(135deg, #fff8ee 0%, #fdf0da 100%);
+    border-bottom-color: #f5dba8;
+}
+.export-card-header--teal {
+    background: linear-gradient(135deg, #e8f7f5 0%, #d6f0ec 100%);
+    border-bottom-color: #b2e0d9;
+}
+.export-card-header--violet {
+    background: linear-gradient(135deg, #f3eeff 0%, #e9e0fd 100%);
+    border-bottom-color: #cfc0f5;
+}
+
+.export-card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(61,115,92,0.10);
+}
+
+.export-card-header-text h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c5f47;
+    margin: 0 0 0.15rem;
+}
+.export-card-header--blue  h3 { color: #1e4a6e; }
+.export-card-header--amber h3 { color: #7a4200; }
+.export-card-header--teal  h3 { color: #1a6b60; }
+.export-card-header--violet h3 { color: #4b2ea8; }
+
+.export-card-header-text p {
+    font-size: 0.78rem;
+    color: #6a9e84;
+    margin: 0;
+    font-weight: 500;
+}
+.export-card-header--blue  p { color: #5585a8; }
+.export-card-header--amber p { color: #a06b30; }
+.export-card-header--teal  p { color: #3a8e80; }
+.export-card-header--violet p { color: #7a5ecf; }
+
+/* Card body */
+.export-card-body {
+    padding: 1.2rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.export-card-desc {
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Column tags */
+.export-col-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+.export-col-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #f0f9f4;
+    color: #3D735C;
+    border: 1px solid #d0e8dc;
+    border-radius: 6px;
+    padding: 0.18rem 0.5rem;
+    font-family: 'Courier New', monospace;
+}
+.export-card-header--blue  ~ .export-card-body .export-col-tag { background: #eef6fc; color: #2c5a80; border-color: #c5dff0; }
+.export-card-header--amber ~ .export-card-body .export-col-tag { background: #fff8ee; color: #8a5200; border-color: #f5dba8; }
+.export-card-header--teal  ~ .export-card-body .export-col-tag { background: #e8f7f5; color: #1a6b60; border-color: #b2e0d9; }
+.export-card-header--violet ~ .export-card-body .export-col-tag { background: #f3eeff; color: #4b2ea8; border-color: #cfc0f5; }
+
+/* Footer with button(s) */
+.export-card-footer {
+    padding: 0 1.5rem 1.4rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.export-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+.export-dl-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.export-dl-btn--primary {
+    background: #3D735C;
+    color: #fff;
+}
+.export-dl-btn--primary:hover { background: #2e5c48; }
+
+.export-dl-btn--outline {
+    background: #f0f9f4;
+    color: #3D735C;
+    border: 1.5px solid #c8e2d4;
+}
+.export-dl-btn--outline:hover { background: #e0f0e8; }
+
+.export-dl-btn--outline-amber {
+    background: #fff8ee;
+    color: #7a4200;
+    border: 1.5px solid #f5dba8;
+}
+.export-dl-btn--outline-amber:hover { background: #fdf0da; }
+
+/* Notice strip */
+.export-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, #f0f9f4, #e6f4ec);
+    border: 1px solid #c8e2d4;
+    border-radius: 12px;
+    padding: 1rem 1.3rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: #3D735C;
+}
+.export-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+@media (max-width: 600px) {
+    .export-grid { grid-template-columns: 1fr; }
+    .export-card-footer { flex-direction: column; }
+    .export-dl-btn { justify-content: center; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">📤 {{ _('Export Patient Data') }}</h1>
+            <p class="admin-page-sub">{{ _('Download structured data files for your assigned patients only') }}</p>
+        </div>
+        <a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Dashboard') }}
+        </a>
+    </div>
+
+    <div class="export-grid">
+
+        {# ── Patients ──────────────────────────────────────────── #}
+        <div class="export-card">
+            <div class="export-card-header">
+                <div class="export-card-icon">👤</div>
+                <div class="export-card-header-text">
+                    <h3>{{ _('Patients') }}</h3>
+                    <p>CSV · demographics</p>
+                </div>
+            </div>
+            <div class="export-card-body">
+                <p class="export-card-desc">
+                    {{ _('Demographics and profile data for all your assigned patients.') }}
+                </p>
+                <div class="export-col-tags">
+                    <span class="export-col-tag">patient_id</span>
+                    <span class="export-col-tag">age</span>
+                    <span class="export-col-tag">sex</span>
+                    <span class="export-col-tag">nationality</span>
+                    <span class="export-col-tag">birth_order</span>
+                    <span class="export-col-tag">num_siblings</span>
+                    <span class="export-col-tag">parent_education</span>
+                    <span class="export-col-tag">household_income</span>
+                    <span class="export-col-tag">residence_type</span>
+                </div>
+            </div>
+            <div class="export-card-footer">
+                <a href="{{ url_for('doctor.export_patients') }}" class="export-dl-btn export-dl-btn--primary">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    patients.csv
+                </a>
+            </div>
+        </div>
+
+        {# ── AI Predictions (anxiety & behavior) ───────────────── #}
+        <div class="export-card">
+            <div class="export-card-header export-card-header--blue">
+                <div class="export-card-icon">🤖</div>
+                <div class="export-card-header-text">
+                    <h3>{{ _('AI Predictions') }}</h3>
+                    <p>CSV · anxiety &amp; behavior</p>
+                </div>
+            </div>
+            <div class="export-card-body">
+                <p class="export-card-desc">
+                    {{ _('Dental anxiety and uncooperative behavior assessment results for your patients.') }}
+                </p>
+                <div class="export-col-tags">
+                    <span class="export-col-tag">prediction_id</span>
+                    <span class="export-col-tag">patient_id</span>
+                    <span class="export-col-tag">service_type</span>
+                    <span class="export-col-tag">result_label</span>
+                    <span class="export-col-tag">confidence</span>
+                    <span class="export-col-tag">created_at</span>
+                </div>
+            </div>
+            <div class="export-card-footer">
+                <a href="{{ url_for('doctor.export_predictions') }}" class="export-dl-btn export-dl-btn--primary">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    predictions.csv
+                </a>
+            </div>
+        </div>
+
+        {# ── Caries Detection ──────────────────────────────────── #}
+        <div class="export-card">
+            <div class="export-card-header export-card-header--amber">
+                <div class="export-card-icon">🦷</div>
+                <div class="export-card-header-text">
+                    <h3>{{ _('Caries Detection') }}</h3>
+                    <p>CSV + ZIP · results &amp; images</p>
+                </div>
+            </div>
+            <div class="export-card-body">
+                <p class="export-card-desc">
+                    {{ _('Caries detection results and annotated images for your patients. The ZIP contains the original upload and 3 annotated model outputs per prediction.') }}
+                </p>
+                <div class="export-col-tags">
+                    <span class="export-col-tag">prediction_id</span>
+                    <span class="export-col-tag">patient_id</span>
+                    <span class="export-col-tag">result_label</span>
+                    <span class="export-col-tag">created_at</span>
+                    <span class="export-col-tag">has_image</span>
+                </div>
+            </div>
+            <div class="export-card-footer">
+                <a href="{{ url_for('doctor.export_caries_csv') }}" class="export-dl-btn export-dl-btn--primary">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    caries_results.csv
+                </a>
+                <a href="{{ url_for('doctor.export_caries_images') }}" class="export-dl-btn export-dl-btn--outline-amber">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    caries_images.zip
+                </a>
+            </div>
+        </div>
+
+        {# ── Medical Records ───────────────────────────────────── #}
+        <div class="export-card">
+            <div class="export-card-header export-card-header--teal">
+                <div class="export-card-icon">📁</div>
+                <div class="export-card-header-text">
+                    <h3>{{ _('Medical Records') }}</h3>
+                    <p>CSV · visit records</p>
+                </div>
+            </div>
+            <div class="export-card-body">
+                <p class="export-card-desc">
+                    {{ _('All visit records you have entered for your patients, including diagnoses, treatments, and notes.') }}
+                </p>
+                <div class="export-col-tags">
+                    <span class="export-col-tag">record_id</span>
+                    <span class="export-col-tag">patient_id</span>
+                    <span class="export-col-tag">visit_date</span>
+                    <span class="export-col-tag">diagnosis</span>
+                    <span class="export-col-tag">treatment</span>
+                    <span class="export-col-tag">notes</span>
+                    <span class="export-col-tag">attachment</span>
+                    <span class="export-col-tag">created_at</span>
+                </div>
+            </div>
+            <div class="export-card-footer">
+                <a href="{{ url_for('doctor.export_records') }}" class="export-dl-btn export-dl-btn--primary">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    medical_records.csv
+                </a>
+            </div>
+        </div>
+
+        {# ── Research Dataset ──────────────────────────────────── #}
+        <div class="export-card">
+            <div class="export-card-header export-card-header--violet">
+                <div class="export-card-icon">🔬</div>
+                <div class="export-card-header-text">
+                    <h3>{{ _('Research Dataset') }}</h3>
+                    <p>CSV · merged flat table</p>
+                </div>
+            </div>
+            <div class="export-card-body">
+                <p class="export-card-desc">
+                    {{ _('One row per patient combining profile, medical history, oral habits, dental history, and AI prediction outcomes. Ideal for data analysis and ML research.') }}
+                </p>
+                <div class="export-col-tags">
+                    <span class="export-col-tag">patient_id</span>
+                    <span class="export-col-tag">age</span>
+                    <span class="export-col-tag">sex</span>
+                    <span class="export-col-tag">premature_birth</span>
+                    <span class="export-col-tag">systemic_disease</span>
+                    <span class="export-col-tag">brushing_frequency</span>
+                    <span class="export-col-tag">anxiety_result</span>
+                    <span class="export-col-tag">behavior_result</span>
+                    <span class="export-col-tag">…</span>
+                </div>
+            </div>
+            <div class="export-card-footer">
+                <a href="{{ url_for('doctor.export_research') }}" class="export-dl-btn export-dl-btn--primary">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    research_dataset.csv
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="export-notice">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>{{ _('All exports are scoped to your assigned patients only. Data is provided for clinical and research use in accordance with applicable regulations.') }}</span>
+    </div>
+
+</div>
+{% endblock %}

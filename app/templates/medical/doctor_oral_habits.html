@@ -1,0 +1,100 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ patient.username }} — {{ _('Diet & Oral Habits') }} — Teledentify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Page header -->
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <p class="admin-page-sub">{{ _('Diet & Oral Habits — doctor can update') }}</p>
+        </div>
+        <a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
+            ← {{ _('Back to Patients') }}
+        </a>
+    </div>
+
+    <!-- Patient tab navigation -->
+    {% include 'doctor/_patient_tabs.html' %}
+
+    <form method="POST"
+          action="{{ url_for('medical.doctor_oral_habits', patient_id=patient.id) }}"
+          novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="profile-grid">
+
+            <!-- Card 1: Feeding -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🍼 {{ _('Feeding History') }}</h2>
+
+                {% for field in [form.breastfeeding_duration, form.bottle_feeding,
+                                 form.sleeping_with_bottle, form.sweetened_milk,
+                                 form.night_feeding] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Card 2: Diet & Sugar -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🍬 {{ _('Diet & Sugar Intake') }}</h2>
+
+                {% for field in [form.daily_sugar_frequency, form.snacking_between_meals,
+                                 form.sugary_drinks] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Card 3: Oral Hygiene -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">🪥 {{ _('Oral Hygiene') }}</h2>
+
+                {% for field in [form.brushing_start_age, form.brushing_frequency,
+                                 form.who_brushes, form.fluoride_toothpaste,
+                                 form.toothpaste_amount, form.floss_use,
+                                 form.fluoride_varnish_history] %}
+                <div class="profile-field">
+                    {{ field.label }}
+                    {{ field(class='profile-select' + (' input-error' if field.errors else '')) }}
+                    {% if field.errors %}
+                    <ul class="field-errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        {% if oh.updated_at %}
+        <p class="profile-updated" style="margin-bottom:1rem">
+            {{ _('Last updated:') }} {{ oh.updated_at.strftime('%Y-%m-%d %H:%M') }}
+        </p>
+        {% endif %}
+
+        <div class="profile-submit-row">
+            {{ form.submit(class='admin-btn admin-btn--primary') }}
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

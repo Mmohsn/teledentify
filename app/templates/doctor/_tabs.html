@@ -1,0 +1,29 @@
+<nav class="admin-tabs">
+    <a href="{{ url_for('doctor.dashboard') }}"
+       class="admin-tab{% if active_tab == 'dashboard' %} admin-tab--active{% endif %}">
+        🏠 {{ _('Dashboard') }}
+    </a>
+    <a href="{{ url_for('doctor.appointments') }}"
+       class="admin-tab{% if active_tab == 'appointments' %} admin-tab--active{% endif %}">
+        📅 {{ _('Appointments') }}
+        {% if pending_appt_count %}
+        <span class="admin-tab-badge">{{ pending_appt_count }}</span>
+        {% endif %}
+    </a>
+    <a href="{{ url_for('doctor.patient_requests') }}"
+       class="admin-tab{% if active_tab == 'requests' %} admin-tab--active{% endif %}">
+        🔔 {{ _('Requests') }}
+        {% if pending_requests_count %}
+        <span class="admin-tab-badge">{{ pending_requests_count }}</span>
+        {% endif %}
+    </a>
+    <a href="{{ url_for('doctor.profile') }}"
+       class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
+        👤 {{ _('Profile') }}
+    </a>
+    {% if current_user.role == 'admin_doctor' %}
+    <a href="{{ url_for('admin.dashboard') }}" class="admin-tab admin-tab--switch">
+        🔧 {{ _('Admin Panel') }}
+    </a>
+    {% endif %}
+</nav>
