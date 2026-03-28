@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+# Compile translations
+RUN pybabel compile -d app/translations
+
 # Uploads written here — mount a persistent volume over this path
 RUN mkdir -p /app/uploads/caries /app/uploads/records /app/uploads/doctor_profiles
 
