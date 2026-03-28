@@ -17,12 +17,8 @@ depends_on = None
 
 
 def upgrade():
-    with op.batch_alter_table('doctor_profiles', schema=None) as batch_op:
-        batch_op.add_column(
-            sa.Column('max_patients', sa.Integer(), nullable=False, server_default='50')
-        )
+    op.execute("ALTER TABLE doctor_profiles ADD COLUMN IF NOT EXISTS max_patients INTEGER NOT NULL DEFAULT 50")
 
 
 def downgrade():
-    with op.batch_alter_table('doctor_profiles', schema=None) as batch_op:
-        batch_op.drop_column('max_patients')
+    op.execute("ALTER TABLE doctor_profiles DROP COLUMN IF EXISTS max_patients")
