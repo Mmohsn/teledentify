@@ -20,4 +20,3 @@ Flask-Caching==2.3.0
 redis==5.2.1
 ultralytics==8.2.2
 opencv-python-headless==4.9.0.80
-roboflow

@@ -188,9 +188,9 @@ _ROBOFLOW_OVERLAP = 0.60   # matches former model3 iou=0.6
 
 
 def _run_roboflow_caries(img_bgr):
-    """Call Roboflow API and return (annotated_bgr_image, detection_count)."""
-    import tempfile
-    from roboflow import Roboflow
+    """Call Roboflow HTTP API directly (no SDK) and return (annotated_bgr_image, detection_count)."""
+    import base64
+    import requests as _requests
     from ..config import Config
 
     api_key = Config.ROBOFLOW_API_KEY
@@ -199,16 +199,18 @@ def _run_roboflow_caries(img_bgr):
         return img_bgr.copy(), 0
 
     try:
-        rf = Roboflow(api_key=api_key)
-        model = rf.workspace().project("tooth-caries-test-21").version(1).model
+        _, buf = cv2.imencode(".jpg", img_bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        img_b64 = base64.b64encode(buf).decode("utf-8")
 
-        # Save to temp file — roboflow SDK requires a file path
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
-            tmp_path = tmp.name
-        cv2.imwrite(tmp_path, img_bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
-
-        result = model.predict(tmp_path, confidence=20, overlap=60).json()
-        os.unlink(tmp_path)
+        resp = _requests.post(
+            "https://detect.roboflow.com/tooth-caries-test-21/1",
+            params={"api_key": api_key, "confidence": 50, "overlap": 60},
+            data=img_b64,
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        result = resp.json()
     except Exception as exc:
         _log.error("Roboflow inference failed: %s", exc)
         return img_bgr.copy(), 0
