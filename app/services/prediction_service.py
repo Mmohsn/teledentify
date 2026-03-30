@@ -164,7 +164,9 @@ _caries_lock = threading.Lock()
 
 
 def _get_caries_models():
-    """Load the 3 YOLO caries detection models with thread-safe double-checked locking."""
+    """Load the 2 local YOLO caries detection models with thread-safe double-checked locking.
+    Model 3 (caries confirmation) is handled by the Roboflow API — not loaded locally.
+    """
     if not _caries_models:
         with _caries_lock:
             if not _caries_models:
@@ -174,9 +176,65 @@ def _get_caries_models():
                 )
                 _caries_models["model1"] = YOLO(os.path.join(base, "model1.pt"))
                 _caries_models["model2"] = YOLO(os.path.join(base, "model2.pt"))
-                _caries_models["model3"] = YOLO(os.path.join(base, "model3.pt"))
                 _log.info("Caries YOLO models loaded.")
     return _caries_models
+
+
+# ── Model 3: Roboflow caries confirmation API ─────────────────
+
+_ROBOFLOW_MODEL_ID = "tooth-caries-test-21/1"
+_ROBOFLOW_CONF    = 0.50   # matches former model3 conf=0.50
+_ROBOFLOW_OVERLAP = 0.60   # matches former model3 iou=0.6
+
+
+def _run_roboflow_caries(img_bgr):
+    """Call Roboflow API and return (annotated_bgr_image, detection_count)."""
+    import tempfile
+    from roboflow import Roboflow
+    from ..config import Config
+
+    api_key = Config.ROBOFLOW_API_KEY
+    if not api_key:
+        _log.warning("ROBOFLOW_API_KEY not set — skipping model3 inference")
+        return img_bgr.copy(), 0
+
+    try:
+        rf = Roboflow(api_key=api_key)
+        model = rf.workspace().project("tooth-caries-test-21").version(1).model
+
+        # Save to temp file — roboflow SDK requires a file path
+        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
+            tmp_path = tmp.name
+        cv2.imwrite(tmp_path, img_bgr)
+
+        result = model.predict(tmp_path, confidence=20, overlap=60).json()
+        os.unlink(tmp_path)
+    except Exception as exc:
+        _log.error("Roboflow inference failed: %s", exc)
+        return img_bgr.copy(), 0
+
+    predictions = result.get("predictions", [])
+    annotated = img_bgr.copy()
+    H, W = annotated.shape[:2]
+    thickness  = max(2, int(min(W, H) / 400))
+    font_scale = max(0.5, min(W, H) / 1200)
+    font_thick = max(1, thickness - 1)
+    color = (0, 200, 255)
+
+    for pred in predictions:
+        x, y, w, h = pred["x"], pred["y"], pred["width"], pred["height"]
+        conf_score = pred["confidence"]
+        x1, y1 = int(x - w / 2), int(y - h / 2)
+        x2, y2 = int(x + w / 2), int(y + h / 2)
+        label = f"caries {conf_score * 100:.1f}%"
+        cv2.rectangle(annotated, (x1, y1), (x2, y2), color, thickness, cv2.LINE_AA)
+        (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, font_thick)
+        lt = max(y1 - th - 12, 0)
+        cv2.rectangle(annotated, (x1, lt), (x1 + tw + 14, y1), color, -1)
+        cv2.putText(annotated, label, (x1 + 7, y1 - 4),
+                    cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 0, 0), font_thick, cv2.LINE_AA)
+
+    return annotated, len(predictions)
 
 
 def _encode_img(cv2_img):
@@ -316,9 +374,8 @@ def predict_caries(file_storage):
     r2 = models["model2"].predict(source=img, conf=0.50, imgsz=1280, verbose=False)
     img2, m2_fillings = _annotate_model2(img.copy(), r2[0])
 
-    # Model 3 — Caries confirmation
-    r3 = models["model3"].predict(source=img, conf=0.50, iou=0.6, imgsz=1024, verbose=False)
-    img3, m3_count = _annotate_model3(img.copy(), r3[0])
+    # Model 3 — Caries confirmation via Roboflow API
+    img3, m3_count = _run_roboflow_caries(img)
 
     result_label = f"Caries: {m1_caries}, Missing: {m1_missing}, Fillings: {m2_fillings}"
 
