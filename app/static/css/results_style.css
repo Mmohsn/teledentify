@@ -361,3 +361,47 @@ html[dir="rtl"] .caries-result-card h4 {
     background: #3D735C;
     color: #fff;
 }
+
+/* ── Composite image layout ─────────────────────────────── */
+.caries-composite-wrap {
+    margin: 1rem 0;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+.caries-composite-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+.caries-dl-row {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+/* ── Color legend ─────────────────────────────────────────── */
+.caries-legend {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0.4rem 0 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary, #555);
+}
+.caries-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.caries-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}

@@ -180,11 +180,122 @@ def _get_caries_models():
     return _caries_models
 
 
+# ── Composite image helpers ───────────────────────────────────
+
+# BGR color palette for composite image
+_COLOR_CARIES  = (30,  30, 220)   # Red
+_COLOR_MISSING = (0,  140, 255)   # Orange
+_COLOR_FILLING = (220, 100,  0)   # Blue
+
+
+def _iou(a, b):
+    """IoU between two (x1,y1,x2,y2,conf) tuples."""
+    ix1 = max(a[0], b[0]); iy1 = max(a[1], b[1])
+    ix2 = min(a[2], b[2]); iy2 = min(a[3], b[3])
+    inter = max(0, ix2 - ix1) * max(0, iy2 - iy1)
+    area_a = (a[2] - a[0]) * (a[3] - a[1])
+    area_b = (b[2] - b[0]) * (b[3] - b[1])
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
+
+
+def _nms_caries(boxes_confs, iou_threshold=0.5):
+    """NMS on list of (x1,y1,x2,y2,conf). Keeps highest-confidence box per region."""
+    if not boxes_confs:
+        return []
+    boxes_confs = sorted(boxes_confs, key=lambda b: b[4], reverse=True)
+    kept = []
+    while boxes_confs:
+        best = boxes_confs.pop(0)
+        kept.append(best)
+        boxes_confs = [b for b in boxes_confs if _iou(best, b) < iou_threshold]
+    return kept
+
+
+def _build_composite_image(img, r1_result, roboflow_preds, r2_result):
+    """Build one composite annotated image from all model outputs.
+
+    Caries (Model 1 + Roboflow): pooled then NMS → highest confidence per region → Red
+    Missing (Model 1 only)                                                        → Orange
+    Fillings (Model 2 only)                                                       → Blue
+
+    Returns (annotated_img, caries_count, missing_count, fillings_count).
+    """
+    H, W = img.shape[:2]
+    thickness  = max(2, int(min(W, H) / 350))
+    font_scale = max(0.5, min(W, H) / 1000)
+    font_thick = max(1, thickness - 1)
+
+    # Collect caries + missing from Model 1
+    caries_boxes  = []   # (x1,y1,x2,y2,conf)
+    missing_boxes = []
+    if r1_result.boxes is not None and len(r1_result.boxes) > 0:
+        xyxy    = r1_result.boxes.xyxy.cpu().numpy()
+        classes = r1_result.boxes.cls.cpu().numpy().astype(int)
+        confs   = r1_result.boxes.conf.cpu().numpy()
+        for box, cls_id, conf in zip(xyxy, classes, confs):
+            x1, y1, x2, y2 = map(int, box)
+            if cls_id == 0:
+                caries_boxes.append((x1, y1, x2, y2, float(conf)))
+            elif cls_id == 1:
+                missing_boxes.append((x1, y1, x2, y2, float(conf)))
+
+    # Collect caries from Roboflow (Model 3)
+    for pred in roboflow_preds:
+        x, y, w, h = pred["x"], pred["y"], pred["width"], pred["height"]
+        x1, y1 = int(x - w / 2), int(y - h / 2)
+        x2, y2 = int(x + w / 2), int(y + h / 2)
+        caries_boxes.append((x1, y1, x2, y2, float(pred["confidence"])))
+
+    # NMS — if models overlap on same region, keep highest confidence only
+    caries_boxes = _nms_caries(caries_boxes, iou_threshold=0.5)
+
+    # Collect fillings from Model 2 (class 0 only)
+    filling_boxes = []
+    if r2_result.boxes is not None and len(r2_result.boxes) > 0:
+        xyxy    = r2_result.boxes.xyxy.cpu().numpy()
+        classes = r2_result.boxes.cls.cpu().numpy().astype(int)
+        confs   = r2_result.boxes.conf.cpu().numpy()
+        for box, cls_id, conf in zip(xyxy, classes, confs):
+            if cls_id == 0:
+                x1, y1, x2, y2 = map(int, box)
+                filling_boxes.append((x1, y1, x2, y2, float(conf)))
+
+    # Draw all boxes
+    def _draw_boxes(boxes, color, label_prefix):
+        for (x1, y1, x2, y2, conf) in boxes:
+            label = f"{label_prefix} {conf:.0%}"
+            cv2.rectangle(img, (x1, y1), (x2, y2), color, thickness, cv2.LINE_AA)
+            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, font_thick)
+            lt = max(y1 - th - 10, 0)
+            cv2.rectangle(img, (x1, lt), (x1 + tw + 10, y1), color, -1)
+            cv2.putText(img, label, (x1 + 5, y1 - 4),
+                        cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), font_thick, cv2.LINE_AA)
+
+    _draw_boxes(caries_boxes,  _COLOR_CARIES,  "Caries")
+    _draw_boxes(missing_boxes, _COLOR_MISSING, "Missing")
+    _draw_boxes(filling_boxes, _COLOR_FILLING, "Filling")
+
+    # Legend (top-left)
+    legend = []
+    if caries_boxes:  legend.append(("Caries",  _COLOR_CARIES))
+    if missing_boxes: legend.append(("Missing", _COLOR_MISSING))
+    if filling_boxes: legend.append(("Filling", _COLOR_FILLING))
+    lx, ly = 10, 10
+    for name, color in legend:
+        cv2.rectangle(img, (lx, ly), (lx + 16, ly + 16), color, -1)
+        cv2.putText(img, name, (lx + 22, ly + 13),
+                    cv2.FONT_HERSHEY_SIMPLEX, font_scale, color, font_thick, cv2.LINE_AA)
+        ly += 26
+
+    return img, len(caries_boxes), len(missing_boxes), len(filling_boxes)
+
+
 # ── Model 3: Roboflow caries confirmation API ─────────────────
 
 _ROBOFLOW_MODEL_ID = "tooth-caries-test-21/1"
-_ROBOFLOW_CONF    = 0.50   # matches former model3 conf=0.50
-_ROBOFLOW_OVERLAP = 0.60   # matches former model3 iou=0.6
+_ROBOFLOW_CONF    = 0.10
+_ROBOFLOW_OVERLAP = 0.60
 
 
 def _run_roboflow_caries(img_bgr):
@@ -196,7 +307,7 @@ def _run_roboflow_caries(img_bgr):
     api_key = Config.ROBOFLOW_API_KEY
     if not api_key:
         _log.warning("ROBOFLOW_API_KEY not set — skipping model3 inference")
-        return img_bgr.copy(), 0
+        return img_bgr.copy(), 0, []
 
     try:
         _, buf = cv2.imencode(".jpg", img_bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
@@ -204,7 +315,7 @@ def _run_roboflow_caries(img_bgr):
 
         resp = _requests.post(
             "https://detect.roboflow.com/tooth-caries-test-21/1",
-            params={"api_key": api_key, "confidence": 50, "overlap": 60},
+            params={"api_key": api_key, "confidence": 10, "overlap": 60},
             data=img_b64,
             headers={"Content-Type": "application/x-www-form-urlencoded"},
             timeout=15,
@@ -213,7 +324,7 @@ def _run_roboflow_caries(img_bgr):
         result = resp.json()
     except Exception as exc:
         _log.error("Roboflow inference failed: %s", exc)
-        return img_bgr.copy(), 0
+        return img_bgr.copy(), 0, []
 
     predictions = result.get("predictions", [])
     annotated = img_bgr.copy()
@@ -236,7 +347,7 @@ def _run_roboflow_caries(img_bgr):
         cv2.putText(annotated, label, (x1 + 7, y1 - 4),
                     cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 0, 0), font_thick, cv2.LINE_AA)
 
-    return annotated, len(predictions)
+    return annotated, len(predictions), predictions
 
 
 def _encode_img(cv2_img):
@@ -377,34 +488,34 @@ def predict_caries(file_storage):
     img2, m2_fillings = _annotate_model2(img.copy(), r2[0])
 
     # Model 3 — Caries confirmation via Roboflow API
-    img3, m3_count = _run_roboflow_caries(img)
+    img3, m3_count, m3_preds = _run_roboflow_caries(img)
 
-    result_label = f"Caries: {m1_caries}, Missing: {m1_missing}, Fillings: {m2_fillings}"
+    # Build composite image — NMS merges overlapping caries from Model 1 + Roboflow
+    img_composite, c_caries, c_missing, c_fillings = _build_composite_image(
+        img.copy(), r1[0], m3_preds, r2[0]
+    )
+
+    result_label = f"Caries: {c_caries}, Missing: {c_missing}, Fillings: {c_fillings}"
 
     return {
         "service_type": "caries",
         "result_label": result_label,
         "confidence": None,
-        "img1_b64": _encode_img(img1),
-        "img2_b64": _encode_img(img2),
-        "img3_b64": _encode_img(img3),
-        "m1_caries": m1_caries,
-        "m1_missing": m1_missing,
-        "m2_fillings": m2_fillings,
-        "m3_count": m3_count,
+        "img_composite_b64": _encode_img(img_composite),
+        "c_caries": c_caries,
+        "c_missing": c_missing,
+        "c_fillings": c_fillings,
         # For disk storage (used by route when user is a patient)
         "original_bytes": raw_bytes,
-        "img1_cv2": img1,
-        "img2_cv2": img2,
-        "img3_cv2": img3,
+        "img_composite_cv2": img_composite,
     }
 
 
-def save_caries_images(prediction_id, original_bytes, img1, img2, img3):
-    """Save original + 3 annotated images to disk and update the Prediction record.
+def save_caries_images(prediction_id, original_bytes, img_composite):
+    """Save original + composite annotated image to disk and update the Prediction record.
 
     Path: uploads/caries/{prediction_id}/
-    Files: original.jpg, result_model1.jpg, result_model2.jpg, result_model3.jpg
+    Files: original.jpg, result_composite.jpg
 
     Errors are logged but never propagate — the textual prediction is already saved.
     """
@@ -418,21 +529,14 @@ def save_caries_images(prediction_id, original_bytes, img1, img2, img3):
         with open(orig_path, "wb") as f:
             f.write(original_bytes)
 
-        # Save annotated results
-        for filename, cv2_img in [
-            ("result_model1.jpg", img1),
-            ("result_model2.jpg", img2),
-            ("result_model3.jpg", img3),
-        ]:
-            cv2.imwrite(os.path.join(upload_dir, filename), cv2_img)
+        # Save composite annotated result
+        cv2.imwrite(os.path.join(upload_dir, "result_composite.jpg"), img_composite)
 
         # Update DB record with relative filenames
         record = Prediction.query.get(prediction_id)
         if record:
             record.original_image = "original.jpg"
-            record.result_image_1 = "result_model1.jpg"
-            record.result_image_2 = "result_model2.jpg"
-            record.result_image_3 = "result_model3.jpg"
+            record.result_image_1 = "result_composite.jpg"
             db.session.commit()
             _log.info("Caries images saved for prediction %d", prediction_id)
 

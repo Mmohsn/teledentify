@@ -175,9 +175,7 @@ def caries_form():
             save_caries_images(
                 record.id,
                 result["original_bytes"],
-                result["img1_cv2"],
-                result["img2_cv2"],
-                result["img3_cv2"],
+                result["img_composite_cv2"],
             )
             prediction_id = record.id
             if doctor_id:
@@ -193,7 +191,7 @@ def caries_form():
     )
 
 
-_CARIES_ALLOWED_FILES = {"original.jpg", "result_model1.jpg", "result_model2.jpg", "result_model3.jpg"}
+_CARIES_ALLOWED_FILES = {"original.jpg", "result_composite.jpg"}
 
 
 @ai_bp.route("/caries/image/<int:prediction_id>/<filename>")
@@ -220,9 +218,7 @@ def download_caries_image(prediction_id, filename):
     # Confirm the requested file is actually stored
     stored = {
         "original.jpg": pred.original_image,
-        "result_model1.jpg": pred.result_image_1,
-        "result_model2.jpg": pred.result_image_2,
-        "result_model3.jpg": pred.result_image_3,
+        "result_composite.jpg": pred.result_image_1,
     }
     if not stored.get(filename):
         abort(404)

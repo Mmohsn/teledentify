@@ -2220,3 +2220,28 @@ NameError: name '_' is not defined
 2026-03-30 17:02:44 INFO     [app.services.prediction_service] Caries images saved for prediction 13
 2026-03-30 17:17:58 INFO     [app.utils.model_loader] All model file checksums verified OK.
 2026-03-30 17:18:06 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 21:53:15 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 21:53:25 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 21:58:57 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 21:59:03 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 22:01:58 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-03-30 22:02:03 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-03-30 22:02:44 INFO     [app.services.prediction_service] Caries images saved for prediction 14
+2026-03-30 22:03:22 INFO     [app.services.prediction_service] Caries images saved for prediction 15
+2026-03-30 22:15:23 INFO     [app.services.prediction_service] Caries images saved for prediction 16
+2026-03-30 22:16:04 INFO     [app.services.prediction_service] Caries images saved for prediction 17
+2026-03-30 22:17:26 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 22:17:31 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 22:18:06 INFO     [app.services.prediction_service] Caries images saved for prediction 18
+2026-03-30 22:18:28 INFO     [app.services.prediction_service] Caries images saved for prediction 19
+2026-03-30 22:18:54 INFO     [app.services.prediction_service] Caries images saved for prediction 20
+2026-03-30 22:19:28 INFO     [app.services.prediction_service] Caries images saved for prediction 21
+2026-03-30 22:20:26 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 22:20:31 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 22:21:03 INFO     [app.services.prediction_service] Caries images saved for prediction 22
+2026-03-30 22:22:13 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 22:22:19 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 22:22:55 INFO     [app.services.prediction_service] Caries images saved for prediction 23
+2026-03-30 22:23:34 INFO     [app.services.prediction_service] Caries images saved for prediction 24
+2026-03-30 22:24:18 INFO     [app.services.prediction_service] Caries images saved for prediction 25
+2026-03-30 22:25:06 INFO     [app.services.prediction_service] Caries images saved for prediction 26

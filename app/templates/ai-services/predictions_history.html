@@ -75,9 +75,7 @@
                     {% if p.service_type == 'caries' and p.original_image %}
                         <div class="pred-dl-group">
                             <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original.jpg') }}" class="pred-dl-btn">⬇ {{ _('Original') }}</a>
-                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model1.jpg') }}" class="pred-dl-btn">⬇ M1</a>{% endif %}
-                            {% if p.result_image_2 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model2.jpg') }}" class="pred-dl-btn">⬇ M2</a>{% endif %}
-                            {% if p.result_image_3 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_model3.jpg') }}" class="pred-dl-btn">⬇ M3</a>{% endif %}
+                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_composite.jpg') }}" class="pred-dl-btn">⬇ {{ _('Result') }}</a>{% endif %}
                         </div>
                     {% else %}
                         —
