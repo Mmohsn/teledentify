@@ -2182,3 +2182,38 @@ NameError: name '_' is not defined
 2026-03-22 11:39:34 WARNING  [audit] DOCTOR_VIEW_PROFILE doctor_id=2008 patient_id=2009 ip=127.0.0.1
 2026-03-22 11:39:36 WARNING  [audit] DOCTOR_VIEW_RECORDS doctor_id=2008 patient_id=2009 ip=127.0.0.1
 2026-03-22 11:41:31 WARNING  [audit] PATIENT_RATE_DOCTOR patient_id=2009 doctor_id=2008 rating=5 ip=127.0.0.1
+2026-03-28 20:36:58 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-28 20:37:08 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 09:47:36 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 09:47:46 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 09:49:08 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for admin@teledentify.com
+2026-03-30 09:49:13 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for admin@teledentify.com
+2026-03-30 09:57:38 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 09:57:43 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 09:58:54 ERROR    [app.routes.ai_routes] reCAPTCHA verification request failed: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-03-30 09:59:24 ERROR    [app.routes.ai_routes] Caries prediction failed: No module named 'inference_sdk'
+2026-03-30 10:01:46 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:01:51 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:02:06 WARNING  [app.services.prediction_service] ROBOFLOW_API_KEY not set — skipping model3 inference
+2026-03-30 10:02:58 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:03:04 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:03:24 ERROR    [app.services.prediction_service] Roboflow inference failed: InferenceHTTPClient.infer() got an unexpected keyword argument 'confidence'
+2026-03-30 10:04:29 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:04:35 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:04:53 ERROR    [app.services.prediction_service] Roboflow inference failed: HTTPCallErrorError(description='400 Client Error: Bad Request for url: https://serverless.roboflow.com/model/registry', api_message='Content-Type header not provided with request.',status_code=400)
+2026-03-30 10:06:10 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:06:16 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:06:35 ERROR    [app.services.prediction_service] Roboflow inference failed: HTTPCallErrorError(description='403 Client Error: Forbidden for url: https://serverless.roboflow.com/model/add', api_message='Unauthorized access to roboflow API - check API key and make sure the key is valid and have required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.',status_code=403)
+2026-03-30 10:51:12 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:51:18 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:51:31 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for admin@teledentify.com
+2026-03-30 10:51:36 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for admin@teledentify.com
+2026-03-30 10:52:26 ERROR    [app.routes.ai_routes] Caries prediction failed: No module named 'roboflow'
+2026-03-30 10:56:58 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:57:03 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 10:59:41 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 10:59:46 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 16:59:52 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-03-30 17:00:06 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-03-30 17:00:25 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-03-30 17:00:31 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
