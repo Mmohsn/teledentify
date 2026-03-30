@@ -205,7 +205,7 @@ def _run_roboflow_caries(img_bgr):
         # Save to temp file — roboflow SDK requires a file path
         with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
             tmp_path = tmp.name
-        cv2.imwrite(tmp_path, img_bgr)
+        cv2.imwrite(tmp_path, img_bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
 
         result = model.predict(tmp_path, confidence=20, overlap=60).json()
         os.unlink(tmp_path)
