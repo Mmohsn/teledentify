@@ -55,6 +55,8 @@ class Config:
     RECAPTCHA_SITE_KEY = os.environ.get("RECAPTCHA_SITE_KEY", "")
     RECAPTCHA_SECRET_KEY = os.environ.get("RECAPTCHA_SECRET_KEY", "")
 
+    ROBOFLOW_API_KEY = os.environ.get("ROBOFLOW_API_KEY", "")
+
     SENTRY_DSN = os.environ.get("SENTRY_DSN", "")
 
     # ── Cache & Rate-limiter (set below via _redis_available probe) ──────────
