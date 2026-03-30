@@ -2217,3 +2217,4 @@ NameError: name '_' is not defined
 2026-03-30 17:00:06 INFO     [app.services.prediction_service] Caries YOLO models loaded.
 2026-03-30 17:00:25 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
 2026-03-30 17:00:31 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-03-30 17:02:44 INFO     [app.services.prediction_service] Caries images saved for prediction 13
