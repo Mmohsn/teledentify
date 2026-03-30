@@ -18,5 +18,5 @@ requests==2.31.0
 python-dotenv==1.2.1
 Flask-Caching==2.3.0
 redis==5.2.1
-ultralytics==8.2.2
+ultralytics==8.3.0
 opencv-python-headless==4.9.0.80
