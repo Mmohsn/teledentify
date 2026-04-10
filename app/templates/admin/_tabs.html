@@ -1,32 +1,32 @@
 <nav class="admin-tabs">
     <a href="{{ url_for('admin.dashboard') }}"
        class="admin-tab{% if active_tab == 'overview' %} admin-tab--active{% endif %}">
-        📊 {{ _('Overview') }}
+        <i class="fa-solid fa-chart-bar" aria-hidden="true"></i> {{ _('Overview') }}
     </a>
     <a href="{{ url_for('admin.pending_doctors') }}"
        class="admin-tab{% if active_tab == 'pending' %} admin-tab--active{% endif %}">
-        ⏳ {{ _('Pending Doctors') }}
+        <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending Doctors') }}
         {% if pending_count > 0 %}<span class="admin-tab-badge">{{ pending_count }}</span>{% endif %}
     </a>
     <a href="{{ url_for('admin.doctors_list') }}"
        class="admin-tab{% if active_tab == 'doctors' %} admin-tab--active{% endif %}">
-        🩺 {{ _('Doctors') }}
+        <i class="fa-solid fa-stethoscope" aria-hidden="true"></i> {{ _('Doctors') }}
     </a>
     <a href="{{ url_for('admin.patients_list') }}"
        class="admin-tab{% if active_tab == 'patients' %} admin-tab--active{% endif %}">
-        👥 {{ _('Patients') }}
+        <i class="fa-solid fa-users" aria-hidden="true"></i> {{ _('Patients') }}
     </a>
     <a href="{{ url_for('admin.statistics') }}"
        class="admin-tab{% if active_tab == 'statistics' %} admin-tab--active{% endif %}">
-        📈 {{ _('Statistics') }}
+        <i class="fa-solid fa-chart-line" aria-hidden="true"></i> {{ _('Statistics') }}
     </a>
     <a href="{{ url_for('doctor.profile') }}"
        class="admin-tab{% if request.endpoint == 'doctor.profile' %} admin-tab--active{% endif %}">
-        👤 {{ _('Profile') }}
+        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('Profile') }}
     </a>
     {% if current_user.role == 'admin_doctor' %}
     <a href="{{ url_for('doctor.dashboard') }}" class="admin-tab admin-tab--switch">
-        🩺 {{ _('Doctor View') }}
+        <i class="fa-solid fa-stethoscope" aria-hidden="true"></i> {{ _('Doctor View') }}
     </a>
     {% endif %}
 </nav>

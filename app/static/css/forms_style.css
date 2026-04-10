@@ -11,7 +11,7 @@
 
 .dental-anxiety-form-container h2 {
     color: #3D735C;
-    font-family: 'CodecPro', sans-serif;
+    font-family: var(--font-sans);
     margin-bottom: 2rem;
     text-align: center;
 }
@@ -35,7 +35,7 @@
 }
 
 .dental-anxiety-form legend {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 1.13rem;
     color: #3D735C;

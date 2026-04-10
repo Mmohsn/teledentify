@@ -13,7 +13,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-user" aria-hidden="true"></i> {{ patient.username }}</h1>
             <p class="admin-page-sub">{{ _('Diet & Oral Habits — doctor can update') }}</p>
         </div>
         <a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
@@ -33,7 +33,7 @@
 
             <!-- Card 1: Feeding -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🍼 {{ _('Feeding History') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-baby" aria-hidden="true"></i> {{ _('Feeding History') }}</h2>
 
                 {% for field in [form.breastfeeding_duration, form.bottle_feeding,
                                  form.sleeping_with_bottle, form.sweetened_milk,
@@ -50,7 +50,7 @@
 
             <!-- Card 2: Diet & Sugar -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🍬 {{ _('Diet & Sugar Intake') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-cookie" aria-hidden="true"></i> {{ _('Diet & Sugar Intake') }}</h2>
 
                 {% for field in [form.daily_sugar_frequency, form.snacking_between_meals,
                                  form.sugary_drinks] %}
@@ -66,7 +66,7 @@
 
             <!-- Card 3: Oral Hygiene -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🪥 {{ _('Oral Hygiene') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Oral Hygiene') }}</h2>
 
                 {% for field in [form.brushing_start_age, form.brushing_frequency,
                                  form.who_brushes, form.fluoride_toothpaste,

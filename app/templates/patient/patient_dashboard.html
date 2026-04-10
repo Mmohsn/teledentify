@@ -177,7 +177,7 @@
     {% for appt in appt_notifications %}
     {% if appt.status == 'confirmed' %}
     <div class="patient-notif patient-notif--approved">
-        <span class="patient-notif-icon">✅</span>
+        <span class="patient-notif-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Appointment Confirmed!') }}</strong>
             {{ _('Your appointment on %(date)s at %(time)s has been confirmed by your doctor.',
@@ -189,7 +189,7 @@
     </div>
     {% elif appt.status == 'cancelled' %}
     <div class="patient-notif patient-notif--rejected">
-        <span class="patient-notif-icon">❌</span>
+        <span class="patient-notif-icon"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Appointment Declined') }}</strong>
             {{ _('Your appointment request for %(date)s at %(time)s was declined.',
@@ -198,7 +198,7 @@
     </div>
     {% elif appt.status == 'visited' %}
     <div class="patient-notif patient-notif--approved">
-        <span class="patient-notif-icon">⭐</span>
+        <span class="patient-notif-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Appointment Visited!') }}</strong>
             {{ _('Your appointment on %(date)s has been marked as visited.',
@@ -206,14 +206,14 @@
             {% if current_user.doctor_id %}
             <a href="{{ url_for('patient.doctor_public_profile', doctor_id=appt.doctor_id) }}"
                style="margin-inline-start:.4rem">
-                ⭐ {{ _('Rate your doctor') }} →
+                <i class="fa-solid fa-star" aria-hidden="true"></i> {{ _('Rate your doctor') }} →
             </a>
             {% endif %}
         </div>
     </div>
     {% elif appt.status == 'not_visited' %}
     <div class="patient-notif" style="background:#fafafa;border:1.5px solid #e0e0e0;border-radius:12px;display:flex;align-items:flex-start;gap:.75rem;padding:.9rem 1.1rem;margin-bottom:.75rem">
-        <span class="patient-notif-icon">⚪</span>
+        <span class="patient-notif-icon"><i class="fa-regular fa-circle" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Appointment Not Attended') }}</strong>
             {{ _('Your appointment on %(date)s was marked as not attended.',
@@ -227,7 +227,7 @@
     {% for notif in notifications %}
     {% if notif.status == 'approved' %}
     <div class="patient-notif patient-notif--approved">
-        <span class="patient-notif-icon">🎉</span>
+        <span class="patient-notif-icon"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Request Approved!') }}</strong>
             {{ _('Dr. %(name)s has accepted your join request. You are now connected!', name=notif.doctor.username) }}
@@ -235,7 +235,7 @@
     </div>
     {% elif notif.status == 'rejected' %}
     <div class="patient-notif patient-notif--rejected">
-        <span class="patient-notif-icon">ℹ️</span>
+        <span class="patient-notif-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
         <div class="patient-notif-body">
             <strong>{{ _('Request Update') }}</strong>
             {{ _('Dr. %(name)s was unable to accept your request at this time. You can browse other doctors.', name=notif.doctor.username) }}
@@ -250,7 +250,7 @@
     <!-- Stats row -->
     <section class="admin-stats-grid">
         <div class="stat-card stat-card--predictions">
-            <div class="stat-icon">🦷</div>
+            <div class="stat-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ predictions | length }}</span>
                 <span class="stat-label">{{ _('My Predictions') }}</span>
@@ -271,7 +271,7 @@
                     {% if doctor_profile and doctor_profile.profile_picture %}
                     <img src="{{ url_for('doctor.serve_profile_picture', filename=doctor_profile.profile_picture) }}"
                          alt="{{ (doctor_profile.full_name or doctor.username) }}">
-                    {% else %}🩺{% endif %}
+                    {% else %}<i class="fa-solid fa-stethoscope" aria-hidden="true"></i>{% endif %}
                 </div>
                 <div class="mdc-hero-info">
                     <div class="mdc-hero-name">
@@ -281,7 +281,7 @@
                     <span class="mdc-hero-spec">{{ _(doctor_profile.specialty) }}</span>
                     {% endif %}
                     {% if doctor_profile and doctor_profile.years_of_experience %}
-                    <div class="mdc-hero-exp">🏅 {{ doctor_profile.years_of_experience }}+ {{ _('yrs experience') }}</div>
+                    <div class="mdc-hero-exp"><i class="fa-solid fa-award" aria-hidden="true"></i> {{ doctor_profile.years_of_experience }}+ {{ _('yrs experience') }}</div>
                     {% endif %}
                 </div>
             </div>
@@ -299,7 +299,7 @@
                 gap: .5rem;
                 margin: .5rem 0;
             ">
-                🔴 {{ _('Your doctor is currently unavailable. Appointment booking is disabled until they return.') }}
+                <i class="fa-solid fa-circle" style="color:#ef4444" aria-hidden="true"></i> {{ _('Your doctor is currently unavailable. Appointment booking is disabled until they return.') }}
             </div>
             {% endif %}
 
@@ -307,13 +307,13 @@
             <div class="mdc-body">
                 <div class="mdc-meta">
                     {% if doctor_profile and doctor_profile.hospital_name %}
-                    <div class="mdc-hospital">🏥 {{ doctor_profile.hospital_name }}</div>
+                    <div class="mdc-hospital"><i class="fa-solid fa-hospital" aria-hidden="true"></i> {{ doctor_profile.hospital_name }}</div>
                     {% endif %}
                     {% if doctor_profile and doctor_profile.review_count %}
                     <div class="mdc-rating">
                         <span class="mdc-stars">
                             {% for i in range(1,6) %}
-                            {% if i <= doctor_profile.average_rating|int %}★{% elif (i - doctor_profile.average_rating) < 1 %}<span style="opacity:.55">★</span>{% else %}☆{% endif %}
+                            {% if i <= doctor_profile.average_rating|int %}<i class="fa-solid fa-star" aria-hidden="true"></i>{% elif (i - doctor_profile.average_rating) < 1 %}<i class="fa-solid fa-star-half-stroke" aria-hidden="true" style="opacity:.7"></i>{% else %}<i class="fa-regular fa-star" aria-hidden="true"></i>{% endif %}
                             {% endfor %}
                         </span>
                         <span class="mdc-rating-val">{{ "%.1f"|format(doctor_profile.average_rating) }}</span>
@@ -327,26 +327,26 @@
                 <div class="mdc-actions">
                     <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
                        class="admin-btn admin-btn--outline">
-                        👤 {{ _('View Profile') }}
+                        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('View Profile') }}
                     </a>
                     {% if doctor.is_active %}
                     <a href="{{ url_for('patient.book_appointment_page') }}"
                        class="admin-btn admin-btn--primary">
-                        📅 {{ _('Book Appointment') }}
+                        <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}
                     </a>
                     {% else %}
                     <button type="button" disabled
                             class="admin-btn admin-btn--primary"
                             style="opacity:.45;cursor:not-allowed"
                             title="{{ _('Your doctor is currently unavailable') }}">
-                        📅 {{ _('Book Appointment') }}
+                        <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}
                     </button>
                     {% endif %}
                     <form method="POST" action="{{ url_for('patient.leave_doctor') }}" style="margin:0"
                           onsubmit="return confirm('{{ _('Leave this doctor\'s practice? Your upcoming appointments will be cancelled and you will need to re-apply to see a doctor.') }}')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="mdc-leave-btn">
-                            🚪 {{ _('Leave Doctor') }}
+                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> {{ _('Leave Doctor') }}
                         </button>
                     </form>
                 </div>
@@ -356,15 +356,15 @@
             {% if upcoming_appointments %}
             {% set next_appt = upcoming_appointments[0] %}
             <div class="mdc-next-appt">
-                <div class="mdc-next-icon">📅</div>
+                <div class="mdc-next-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></div>
                 <div class="mdc-next-body">
                     <div class="mdc-next-label">{{ _('Next Appointment') }}</div>
                     <div class="mdc-next-date">
                         {{ next_appt.slot_date.strftime('%A, %d %b %Y') }} {{ _('at') }} {{ next_appt.slot_time }}
                         {% if next_appt.status == 'pending' %}
-                        <span style="font-size:.78rem;font-weight:700;color:#e65100"> — ⏳ {{ _('Pending Approval') }}</span>
+                        <span style="font-size:.78rem;font-weight:700;color:#e65100"> — <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending Approval') }}</span>
                         {% elif next_appt.status == 'confirmed' %}
-                        <span style="font-size:.78rem;font-weight:700;color:#1565c0"> — ✅ {{ _('Confirmed') }}</span>
+                        <span style="font-size:.78rem;font-weight:700;color:#1565c0"> — <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ _('Confirmed') }}</span>
                         {% endif %}
                     </div>
                 </div>
@@ -381,11 +381,11 @@
         {% else %}
         <div class="mdc-card">
             <div class="mdc-empty">
-                <div class="mdc-empty-icon">🩺</div>
+                <div class="mdc-empty-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
                 <h3>{{ _('No Doctor Assigned Yet') }}</h3>
                 <p>{{ _('Browse our specialists and send a join request to get started.') }}</p>
                 <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--primary" style="margin-top:.6rem">
-                    🔍 {{ _('Find a Doctor') }}
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{ _('Find a Doctor') }}
                 </a>
             </div>
         </div>
@@ -414,23 +414,20 @@
                         <td class="td-num">{{ loop.index }}</td>
                         <td>
                             <span class="service-badge service-badge--{{ pred.service_type }}">
-                                {% if pred.service_type == 'anxiety' %}😰 {{ _('Dental Anxiety') }}
-                                {% elif pred.service_type == 'behavior' %}🧒 {{ _('Behavior') }}
-                                {% elif pred.service_type == 'caries' %}🦷 {{ _('Caries Detection') }}
+                                {% if pred.service_type == 'anxiety' %}<i class="fa-regular fa-face-frown" aria-hidden="true"></i> {{ _('Dental Anxiety') }}
+                                {% elif pred.service_type == 'behavior' %}<i class="fa-solid fa-child" aria-hidden="true"></i> {{ _('Behavior') }}
+                                {% elif pred.service_type == 'caries' %}<i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Caries Detection') }}
+                                {% elif pred.service_type == 'crown_missing' %}<i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Crown & Missing') }}
                                 {% else %}{{ pred.service_type }}{% endif %}
                             </span>
                         </td>
                         <td class="td-result">
-                            {% if pred.service_type == 'caries' %}
-                                {% set ns = namespace(any_found=false) %}
-                                {% for part in pred.result_label.split(', ') %}
-                                    {% set kv = part.split(': ') %}
-                                    {% if kv|length == 2 and kv[1]|int > 0 %}
-                                        {% set ns.any_found = true %}
-                                        <span class="pred-chip pred-chip--caries">{{ kv[0] }}: {{ kv[1] }}</span>
-                                    {% endif %}
-                                {% endfor %}
-                                {% if not ns.any_found %}<span class="pred-chip pred-chip--clean">{{ _('No Issues') }}</span>{% endif %}
+                            {% if pred.service_type in ('caries', 'crown_missing') %}
+                                {% if 'Detected' in pred.result_label or 'Found' in pred.result_label %}
+                                    <span class="pred-chip pred-chip--caries">{{ pred.result_label }}</span>
+                                {% else %}
+                                    <span class="pred-chip pred-chip--clean">{{ pred.result_label }}</span>
+                                {% endif %}
                             {% else %}
                                 {{ _(pred.result_label) }}
                             {% endif %}
@@ -444,7 +441,7 @@
 
         {% else %}
         <div class="admin-empty">
-            <div class="admin-empty-icon">🦷</div>
+            <div class="admin-empty-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
             <h3>{{ _('No Predictions Yet') }}</h3>
             <p>{{ _('Use the AI services above to get your first dental assessment.') }}</p>
         </div>

@@ -500,7 +500,7 @@ def export_caries_images():
             Prediction.query
             .filter(
                 Prediction.user_id.in_(patient_ids),
-                Prediction.service_type == "caries",
+                Prediction.service_type.in_(("caries", "crown_missing")),
                 Prediction.original_image.isnot(None),
             )
             .order_by(Prediction.user_id, Prediction.id)
@@ -510,22 +510,30 @@ def export_caries_images():
         predictions = []
 
     buf = io.BytesIO()
+    _angle_cols = [
+        ("original_image",   "original_1.jpg"),
+        ("original_image_2", "original_2.jpg"),
+        ("original_image_3", "original_3.jpg"),
+        ("original_image_4", "original_4.jpg"),
+        ("original_image_5", "original_5.jpg"),
+        ("result_image_1",   "result_1.jpg"),
+        ("result_image_2",   "result_2.jpg"),
+        ("result_image_3",   "result_3.jpg"),
+        ("result_image_4",   "result_4.jpg"),
+        ("result_image_5",   "result_5.jpg"),
+    ]
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         for pred in predictions:
             base_dir = os.path.join(
                 current_app.root_path, "..", "uploads", "caries", str(pred.id)
             )
-            for col, filename in [
-                (pred.original_image,  "original.jpg"),
-                (pred.result_image_1, "result_model1.jpg"),
-                (pred.result_image_2, "result_model2.jpg"),
-                (pred.result_image_3, "result_model3.jpg"),
-            ]:
-                if not col:
+            svc = pred.service_type  # "caries" or "crown_missing"
+            for col_name, filename in _angle_cols:
+                if not getattr(pred, col_name, None):
                     continue
                 file_path = os.path.join(base_dir, filename)
                 if os.path.isfile(file_path):
-                    arc_name = f"patient_{pred.user_id}/prediction_{pred.id}/{filename}"
+                    arc_name = f"patient_{pred.user_id}/{svc}_{pred.id}/{filename}"
                     zf.write(file_path, arc_name)
 
     buf.seek(0)

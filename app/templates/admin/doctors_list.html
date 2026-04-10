@@ -147,7 +147,7 @@
                 <tr>
                     <td class="td-num">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
                     <td class="td-name">
-                        <span class="doctor-avatar">🩺</span>
+                        <span class="doctor-avatar"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
                         {{ doc.username }}
                     </td>
                     <td class="td-email">{{ doc.email }}</td>
@@ -267,7 +267,7 @@
 
     {% else %}
     <div class="admin-empty">
-        <div class="admin-empty-icon">🩺</div>
+        <div class="admin-empty-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
         {% if search or role_filter %}
         <h3>{{ _('No doctors match your search') }}</h3>
         <p><a href="{{ url_for('admin.doctors_list') }}" class="admin-btn admin-btn--outline">{{ _('Clear filters') }}</a></p>

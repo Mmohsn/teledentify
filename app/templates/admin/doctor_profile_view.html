@@ -24,7 +24,7 @@
                      alt="{{ _('Profile photo') }}"
                      class="prof-hero__avatar">
                 {% else %}
-                <div class="prof-hero__avatar prof-hero__avatar--placeholder">🩺</div>
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
                 {% endif %}
             </div>
 
@@ -42,11 +42,11 @@
                 <div class="prof-hero__rating">
                     {% for i in range(1, 6) %}
                         {% if i <= dp.average_rating | int %}
-                            <span class="star star--full">★</span>
+                            <span class="star star--full"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                         {% elif (i - dp.average_rating) < 1 %}
-                            <span class="star star--half">★</span>
+                            <span class="star star--half"><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i></span>
                         {% else %}
-                            <span class="star star--empty">☆</span>
+                            <span class="star star--empty"><i class="fa-regular fa-star" aria-hidden="true"></i></span>
                         {% endif %}
                     {% endfor %}
                     <span class="prof-hero__rating-text">
@@ -59,14 +59,14 @@
             <!-- Status + actions -->
             <div style="display:flex;flex-direction:column;gap:.6rem;align-items:flex-end;margin-inline-start:auto">
                 {% if doctor.role == 'doctor_pending' %}
-                    <span class="status-badge status-badge--pending" style="align-self:flex-end">⏳ {{ _('Pending') }}</span>
+                    <span class="status-badge status-badge--pending" style="align-self:flex-end"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending') }}</span>
                     <div style="display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end">
                         <form method="POST" action="{{ url_for('admin.approve', user_id=doctor.id) }}" style="display:inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="action-btn action-btn--approve"
                                     data-confirm="{{ (_('Approve Dr.') ~ ' ' ~ doctor.username ~ '?') | e }}"
                                     onclick="return confirm(this.dataset.confirm)">
-                                ✔ {{ _('Approve') }}
+                                <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approve') }}
                             </button>
                         </form>
                         <form method="POST" action="{{ url_for('admin.reject', user_id=doctor.id) }}" style="display:inline">
@@ -74,14 +74,14 @@
                             <button type="submit" class="action-btn action-btn--reject"
                                     data-confirm="{{ (_('Reject and remove Dr.') ~ ' ' ~ doctor.username ~ '?') | e }}"
                                     onclick="return confirm(this.dataset.confirm)">
-                                ✖ {{ _('Reject') }}
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Reject') }}
                             </button>
                         </form>
                     </div>
                 {% elif doctor.role == 'doctor_active' %}
-                    <span class="status-badge status-badge--active">✔ {{ _('Active') }}</span>
+                    <span class="status-badge status-badge--active"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Active') }}</span>
                 {% elif doctor.role == 'admin_doctor' %}
-                    <span class="status-badge status-badge--admin">🛡 {{ _('Admin Doctor') }}</span>
+                    <span class="status-badge status-badge--admin"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ _('Admin Doctor') }}</span>
                 {% endif %}
                 <a href="{{ url_for('admin.pending_doctors') if doctor.role == 'doctor_pending' else url_for('admin.doctors_list') }}"
                    class="admin-btn admin-btn--outline" style="font-size:.85rem;padding:.35rem .9rem">
@@ -94,7 +94,7 @@
 
     {% if not dp %}
     <div class="admin-empty" style="margin-top:2rem">
-        <div class="admin-empty-icon">📋</div>
+        <div class="admin-empty-icon"><i class="fa-regular fa-clipboard" aria-hidden="true"></i></div>
         <h3>{{ _('No Profile Submitted') }}</h3>
         <p>{{ _('This doctor skipped the profile step during registration.') }}</p>
     </div>
@@ -105,7 +105,7 @@
         <!-- Basic Information -->
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">👤</span>{{ _('Basic Information') }}
+                <span class="pct-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span>{{ _('Basic Information') }}
             </h2>
             <div style="padding:1.2rem 1.4rem">
                 <dl class="profile-dl">
@@ -129,7 +129,7 @@
         <!-- Professional Details -->
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">🏥</span>{{ _('Professional Details') }}
+                <span class="pct-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>{{ _('Professional Details') }}
             </h2>
             <div style="padding:1.2rem 1.4rem">
                 <dl class="profile-dl">
@@ -152,7 +152,7 @@
         <!-- Education -->
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">🎓</span>{{ _('Education & Qualifications') }}
+                <span class="pct-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>{{ _('Education & Qualifications') }}
             </h2>
             <div style="padding:1.2rem 1.4rem">
                 <dl class="profile-dl">
@@ -181,7 +181,7 @@
         <!-- Availability -->
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">🗓️</span>{{ _('Availability & Booking') }}
+                <span class="pct-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>{{ _('Availability & Booking') }}
             </h2>
             <div style="padding:1.2rem 1.4rem">
                 <dl class="profile-dl">
@@ -225,7 +225,7 @@
         <!-- Contact (always visible to admin) -->
         <div class="profile-card profile-card--contact">
             <h2 class="profile-card-title">
-                <span class="pct-icon">📞</span>{{ _('Contact Information') }}
+                <span class="pct-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>{{ _('Contact Information') }}
             </h2>
             <div style="padding:1.2rem 1.4rem">
                 <dl class="profile-dl">
@@ -234,11 +234,11 @@
                         <dd><a href="mailto:{{ doctor.email }}" style="color:#3D735C">{{ doctor.email }}</a></dd>
                     </div>
                     <div class="profile-dl-row">
-                        <dt>📱 {{ _('Phone') }}</dt>
+                        <dt><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> {{ _('Phone') }}</dt>
                         <dd>{{ dp.phone or '—' }}</dd>
                     </div>
                     <div class="profile-dl-row">
-                        <dt>✉️ {{ _('Contact Email') }}</dt>
+                        <dt><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ _('Contact Email') }}</dt>
                         <dd>{% if dp.contact_email %}<a href="mailto:{{ dp.contact_email }}" style="color:#3D735C">{{ dp.contact_email }}</a>{% else %}—{% endif %}</dd>
                     </div>
                 </dl>
@@ -249,7 +249,7 @@
 
     {% if dp.updated_at %}
     <p class="profile-updated" style="margin-top:0.5rem">
-        🕐 {{ _('Last updated:') }} {{ dp.updated_at.strftime('%d %b %Y, %H:%M') }}
+        <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Last updated:') }} {{ dp.updated_at.strftime('%d %b %Y, %H:%M') }}
     </p>
     {% endif %}
 

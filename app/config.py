@@ -37,8 +37,8 @@ class Config:
 
     PREFERRED_URL_SCHEME = "https"
 
-    # Reject request bodies larger than 10 MB (protects against DoS via large uploads)
-    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB
+    # 5 angle images × 10 MB each + form field overhead
+    MAX_CONTENT_LENGTH = 52 * 1024 * 1024  # 52 MB
 
     # Session & remember-me cookie security
     SESSION_COOKIE_SECURE = True

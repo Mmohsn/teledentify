@@ -191,7 +191,7 @@
                 <tr>
                     <td class="td-num">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
                     <td class="td-name">
-                        <span class="doctor-avatar">🧑</span>
+                        <span class="doctor-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
                         {{ patient.username }}
                         {% if not patient.is_active %}
                         <span class="status-pill status-pill--suspended">{{ _('Suspended') }}</span>
@@ -200,7 +200,7 @@
                     <td class="td-email">{{ patient.email }}</td>
                     <td>
                         {% if patient.doctor %}
-                        <span class="td-doctor">🩺 {{ _('Dr.') }} {{ patient.doctor.username }}</span>
+                        <span class="td-doctor"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> {{ _('Dr.') }} {{ patient.doctor.username }}</span>
                         {% else %}
                         <span class="td-unassigned">—</span>
                         {% endif %}
@@ -291,7 +291,7 @@
 
     {% else %}
     <div class="admin-empty">
-        <div class="admin-empty-icon">👥</div>
+        <div class="admin-empty-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
         {% if search or date_filter or doctor_id or unassigned %}
         <h3>{{ _('No patients match your search') }}</h3>
         <p><a href="{{ url_for('admin.patients_list') }}" class="admin-btn admin-btn--outline">{{ _('Clear filters') }}</a></p>

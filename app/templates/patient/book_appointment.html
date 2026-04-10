@@ -13,7 +13,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">📅 {{ _('Book Appointment') }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}</h1>
             <p class="admin-page-sub">{{ _('Select a date and available time slot with your doctor.') }}</p>
         </div>
         <a href="{{ url_for('patient.dashboard') }}" class="admin-btn admin-btn--outline">
@@ -29,27 +29,27 @@
             {% if dp and dp.profile_picture %}
             <img src="{{ url_for('doctor.serve_profile_picture', filename=dp.profile_picture) }}"
                  alt="{{ (dp.full_name or doctor.username) }}">
-            {% else %}🩺{% endif %}
+            {% else %}<i class="fa-solid fa-stethoscope" aria-hidden="true"></i>{% endif %}
         </div>
         <div class="bk-doctor-info">
             <div class="bk-doctor-name">{{ _('Dr.') }} {{ (dp.full_name if dp and dp.full_name) or doctor.username }}</div>
             {% if dp and dp.specialty %}<div class="bk-doctor-spec">{{ _(dp.specialty) }}</div>{% endif %}
             {% if dp and dp.appointment_duration %}
-            <div class="bk-doctor-meta">⏱ {{ dp.appointment_duration }} {{ _('min / slot') }}</div>
+            <div class="bk-doctor-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ dp.appointment_duration }} {{ _('min / slot') }}</div>
             {% endif %}
             {% if dp and dp.consultation_fees %}
-            <div class="bk-doctor-meta">💳 {{ _('SAR') }} {{ "%.0f"|format(dp.consultation_fees) }} / {{ _('session') }}</div>
+            <div class="bk-doctor-meta"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> {{ _('SAR') }} {{ "%.0f"|format(dp.consultation_fees) }} / {{ _('session') }}</div>
             {% endif %}
         </div>
         <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
            class="admin-btn admin-btn--outline" style="align-self:center">
-            👤 {{ _('View Profile') }}
+            <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('View Profile') }}
         </a>
     </div>
 
     {% if not available_dates %}
     <div class="admin-empty" style="margin-top:1.5rem">
-        <div class="admin-empty-icon">📅</div>
+        <div class="admin-empty-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></div>
         {% if booking_unavailable_reason == 'no_slots' %}
         <h3>{{ _('Schedule Not Fully Set Up') }}</h3>
         <p>{{ _('Your doctor has set their available days but has not added time slots or appointment duration yet. Please check back later or contact them directly.') }}</p>
@@ -59,13 +59,13 @@
         {% endif %}
         <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
            class="admin-btn admin-btn--outline" style="margin-top:.9rem">
-            👤 {{ _('View Doctor Profile') }}
+            <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('View Doctor Profile') }}
         </a>
     </div>
     {% else %}
 
     <!-- Date Picker -->
-    <div class="bk-section-label">📆 {{ _('Select a Date') }}</div>
+    <div class="bk-section-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Select a Date') }}</div>
     <div class="bk-date-strip">
         {% for d in available_dates %}
         <a href="{{ url_for('patient.book_appointment_page', date=d.isoformat()) }}"
@@ -79,7 +79,7 @@
 
     <!-- Time Slots -->
     {% if slots %}
-    <div class="bk-section-label">🕐 {{ _('Choose a Time Slot') }} — {{ selected_date.strftime('%A, %d %B %Y') }}</div>
+    <div class="bk-section-label"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Choose a Time Slot') }} — {{ selected_date.strftime('%A, %d %B %Y') }}</div>
     <form method="POST" action="{{ url_for('patient.do_book_appointment') }}" id="bkForm">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="slot_date" value="{{ selected_date.isoformat() }}">
@@ -99,7 +99,7 @@
         </div>
 
         <div class="bk-notes-row">
-            <label class="bk-notes-label" for="bkNotes">💬 {{ _('Notes for the doctor') }} <span class="bk-optional">({{ _('optional') }})</span></label>
+            <label class="bk-notes-label" for="bkNotes"><i class="fa-regular fa-comment" aria-hidden="true"></i> {{ _('Notes for the doctor') }} <span class="bk-optional">({{ _('optional') }})</span></label>
             <textarea id="bkNotes" name="notes" class="bk-notes" rows="2"
                       placeholder="{{ _('Any symptoms, concerns, or preparation notes…') }}"></textarea>
         </div>
@@ -109,13 +109,13 @@
                 {{ _('No time selected yet') }}
             </div>
             <button type="submit" class="admin-btn admin-btn--primary bk-confirm-btn" id="bkSubmit" disabled>
-                ✔ {{ _('Confirm Booking') }}
+                <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Confirm Booking') }}
             </button>
         </div>
     </form>
     {% else %}
     <div class="admin-empty" style="margin-top:1rem">
-        <div class="admin-empty-icon">🕐</div>
+        <div class="admin-empty-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
         <h3>{{ _('No Slots on This Day') }}</h3>
         <p>{{ _('All slots are taken or none were configured. Try another date.') }}</p>
     </div>
@@ -124,8 +124,8 @@
 
     <!-- Upcoming Appointments -->
     {% if upcoming_appointments %}
-    <div class="bk-section-label" style="margin-top:2rem">📋 {{ _('Your Upcoming Appointments') }}</div>
-    <p class="bk-cancel-note">ℹ️ {{ _('Appointments can only be cancelled at least 24 hours in advance.') }}</p>
+    <div class="bk-section-label" style="margin-top:2rem"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Your Upcoming Appointments') }}</div>
+    <p class="bk-cancel-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ _('Appointments can only be cancelled at least 24 hours in advance.') }}</p>
     <div class="bk-appts-list">
         {% for appt in upcoming_appointments %}
         <div class="bk-appt-row">
@@ -133,12 +133,12 @@
                 <span class="bk-appt-day">{{ appt.slot_date.strftime('%d') }}</span>
                 <span class="bk-appt-mon">{{ appt.slot_date.strftime('%b %Y') }}</span>
             </div>
-            <div class="bk-appt-time">🕐 {{ appt.slot_time }}</div>
-            <div class="bk-appt-doc">🩺 {{ _('Dr.') }} {{ doctor.username }}</div>
+            <div class="bk-appt-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ appt.slot_time }}</div>
+            <div class="bk-appt-doc"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> {{ _('Dr.') }} {{ doctor.username }}</div>
             {% if appt.status == 'pending' %}
-            <div style="font-size:.8rem;font-weight:700;color:#e65100;white-space:nowrap">⏳ {{ _('Pending Approval') }}</div>
+            <div style="font-size:.8rem;font-weight:700;color:#e65100;white-space:nowrap"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending Approval') }}</div>
             {% elif appt.status == 'confirmed' %}
-            <div style="font-size:.8rem;font-weight:700;color:#1565c0;white-space:nowrap">✅ {{ _('Confirmed') }}</div>
+            <div style="font-size:.8rem;font-weight:700;color:#1565c0;white-space:nowrap"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ _('Confirmed') }}</div>
             {% endif %}
             {% if appt.notes %}
             <div class="bk-appt-notes">{{ appt.notes }}</div>
@@ -149,12 +149,12 @@
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="bk-cancel-btn"
                             onclick="return confirm('{{ _("Cancel this appointment?") }}')">
-                        ✖ {{ _('Cancel') }}
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Cancel') }}
                     </button>
                 </form>
                 {% else %}
                 <span class="bk-cancel-locked" title="{{ _('Cannot cancel within 24 hours of appointment') }}">
-                    🔒 {{ _('Locked') }}
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> {{ _('Locked') }}
                 </span>
                 {% endif %}
             </div>
@@ -176,7 +176,7 @@ function selectSlot(btn) {
     document.getElementById('bkSubmit').disabled = false;
     const date = document.querySelector('input[name="slot_date"]').value;
     document.getElementById('bkSelectedDisplay').textContent =
-        '📅 ' + date + '  🕐 ' + time;
+        date + '  ' + time;
 }
 </script>
 {% endblock %}

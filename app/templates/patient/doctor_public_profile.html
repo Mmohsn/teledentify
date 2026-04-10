@@ -139,7 +139,7 @@
                      alt="{{ (dp.full_name or doctor.username) }}"
                      class="prof-hero__avatar">
                 {% else %}
-                <div class="prof-hero__avatar prof-hero__avatar--placeholder">🩺</div>
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
                 {% endif %}
             </div>
             <div class="prof-hero__info">
@@ -152,10 +152,10 @@
                 <!-- Title + Specialty pills -->
                 <div class="ph-tags">
                     {% if dp and dp.medical_title %}
-                    <span class="ph-tag ph-tag--title">🏅 {{ dp.medical_title }}</span>
+                    <span class="ph-tag ph-tag--title"><i class="fa-solid fa-award" aria-hidden="true"></i> {{ dp.medical_title }}</span>
                     {% endif %}
                     {% if dp and dp.specialty %}
-                    <span class="ph-tag ph-tag--spec">🦷 {{ _(dp.specialty) }}</span>
+                    <span class="ph-tag ph-tag--spec"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _(dp.specialty) }}</span>
                     {% endif %}
                     {% if not doctor.is_active %}
                     <span class="ph-tag ph-tag--unavail">
@@ -172,26 +172,26 @@
                 <div class="ph-stats">
                     {% if dp and dp.years_of_experience %}
                     <div class="ph-stat">
-                        <span class="ph-stat-icon">⏱</span>
+                        <span class="ph-stat-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
                         <span class="ph-stat-val">{{ dp.years_of_experience }}</span>
                         <span class="ph-stat-lbl">{{ _('yrs exp.') }}</span>
                     </div>
                     {% endif %}
                     {% if dp and dp.hospital_name %}
                     <div class="ph-stat">
-                        <span class="ph-stat-icon">🏥</span>
+                        <span class="ph-stat-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>
                         <span class="ph-stat-lbl">{{ dp.hospital_name }}</span>
                     </div>
                     {% endif %}
                     {% if dp and dp.languages %}
                     <div class="ph-stat">
-                        <span class="ph-stat-icon">🌐</span>
+                        <span class="ph-stat-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
                         <span class="ph-stat-lbl">{{ dp.languages }}</span>
                     </div>
                     {% endif %}
                     {% if dp and dp.consultation_fees %}
                     <div class="ph-stat">
-                        <span class="ph-stat-icon">💰</span>
+                        <span class="ph-stat-icon"><i class="fa-solid fa-money-bill" aria-hidden="true"></i></span>
                         <span class="ph-stat-val">{{ _('SAR') }} {{ "%.0f"|format(dp.consultation_fees) }}</span>
                     </div>
                     {% endif %}
@@ -202,9 +202,9 @@
                 <div class="ph-rating">
                     <div class="ph-stars">
                         {% for i in range(1, 6) %}
-                            {% if i <= dp.average_rating | int %}<span class="star star--full">★</span>
-                            {% elif (i - dp.average_rating) < 1 %}<span class="star star--half">★</span>
-                            {% else %}<span class="star star--empty">☆</span>{% endif %}
+                            {% if i <= dp.average_rating | int %}<span class="star star--full"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                            {% elif (i - dp.average_rating) < 1 %}<span class="star star--half"><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i></span>
+                            {% else %}<span class="star star--empty"><i class="fa-regular fa-star" aria-hidden="true"></i></span>{% endif %}
                         {% endfor %}
                     </div>
                     <span class="ph-rating-val">{{ "%.1f"|format(dp.average_rating) }}</span>
@@ -218,14 +218,14 @@
             {% if doctor.is_active %}
             <a href="{{ url_for('patient.book_appointment_page') }}"
                class="admin-btn admin-btn--primary" style="align-self:center;white-space:nowrap">
-                📅 {{ _('Book Appointment') }}
+                <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}
             </a>
             {% else %}
             <button type="button" disabled
                     class="admin-btn admin-btn--primary"
                     style="align-self:center;white-space:nowrap;opacity:.45;cursor:not-allowed"
                     title="{{ _('This doctor is currently unavailable') }}">
-                📅 {{ _('Book Appointment') }}
+                <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}
             </button>
             {% endif %}
             {% endif %}
@@ -238,7 +238,7 @@
         {% if dp and (dp.hospital_name or dp.years_of_experience or dp.license_number or dp.languages) %}
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">💼</span> {{ _('Professional') }}
+                <span class="pct-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span> {{ _('Professional') }}
             </h2>
             <dl class="profile-dl">
                 {% if dp.hospital_name %}
@@ -267,7 +267,7 @@
         {% if dp and (dp.degree or dp.university or dp.graduation_year or dp.additional_training) %}
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">🎓</span> {{ _('Education') }}
+                <span class="pct-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span> {{ _('Education') }}
             </h2>
             <dl class="profile-dl">
                 {% if dp.degree %}
@@ -302,7 +302,7 @@
         {% if dp and (dp.available_days or dp.time_slots or dp.appointment_duration or dp.consultation_fees) %}
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">📅</span> {{ _('Availability') }}
+                <span class="pct-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span> {{ _('Availability') }}
             </h2>
             <dl class="profile-dl">
                 {% if dp.available_days %}
@@ -349,7 +349,7 @@
         {% if show_contact %}
         <div class="profile-card profile-card--contact">
             <h2 class="profile-card-title">
-                <span class="pct-icon">📞</span> {{ _('Contact') }}
+                <span class="pct-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span> {{ _('Contact') }}
             </h2>
             <dl class="profile-dl">
                 {% if dp and dp.phone %}
@@ -376,10 +376,10 @@
         <!-- Contact locked -->
         <div class="profile-card">
             <h2 class="profile-card-title">
-                <span class="pct-icon">🔒</span> {{ _('Contact') }}
+                <span class="pct-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span> {{ _('Contact') }}
             </h2>
             <div style="padding:1.2rem 1.4rem;text-align:center;color:#aaa;font-size:.88rem">
-                <div style="font-size:2rem;margin-bottom:.5rem">🔒</div>
+                <div style="font-size:1.8rem;margin-bottom:.5rem;color:var(--color-primary)"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
                 {{ _('Contact details are visible to approved patients only.') }}
             </div>
         </div>
@@ -391,11 +391,11 @@
     {% if show_contact %}
     <div class="rating-section">
         <h2 class="rating-section-title">
-            <span>⭐</span> {{ _('Rate Your Doctor') }}
+            <i class="fa-solid fa-star" aria-hidden="true"></i> {{ _('Rate Your Doctor') }}
         </h2>
         {% if not can_rate %}
         <p class="rating-section-sub rating-section-locked">
-            🔒 {{ _('You can rate this doctor after at least one appointment is marked as visited.') }}
+            <i class="fa-solid fa-lock" aria-hidden="true"></i> {{ _('You can rate this doctor after at least one appointment is marked as visited.') }}
         </p>
         {% else %}
         <p class="rating-section-sub">
@@ -418,7 +418,7 @@
             <div class="star-selector" id="starSelector">
                 {% for i in range(1, 6) %}
                 <button type="button" class="star-btn{% if existing_rating and i <= existing_rating.rating %} star-btn--active{% endif %}"
-                        data-value="{{ i }}" aria-label="{{ i }} {{ _('stars') }}">★</button>
+                        data-value="{{ i }}" aria-label="{{ i }} {{ _('stars') }}"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
                 {% endfor %}
             </div>
             <p class="star-label" id="starLabel">

@@ -33,7 +33,7 @@
 
             <!-- Card 1: Visit History -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🗓️ {{ _('Visit History') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Visit History') }}</h2>
 
                 {% for field in [form.previous_dental_visit, form.visit_reason] %}
                 <div class="profile-field">
@@ -48,7 +48,7 @@
 
             <!-- Card 2: Treatment History -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🦷 {{ _('Treatment History') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Treatment History') }}</h2>
 
                 {% for field in [form.fillings_history, form.extractions_history,
                                  form.pulp_therapy, form.steel_crowns,

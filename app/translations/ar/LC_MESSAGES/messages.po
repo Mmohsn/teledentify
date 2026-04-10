@@ -2571,6 +2571,238 @@ msgstr "لا مشكلات"
 msgid "Run Caries Detection"
 msgstr "إجراء كشف التسوس"
 
+# ── Multi-angle form (new) ──────────────────────────────────────
+
+msgid "Multi-Angle Caries Detection"
+msgstr "كشف التسوس متعدد الزوايا"
+
+msgid "Upload photos from 5 dental angles. Our AI analyzes each image independently and uses majority voting to deliver a confident, accurate diagnosis."
+msgstr "ارفع صوراً من 5 زوايا سنية. يحلل الذكاء الاصطناعي كل صورة بشكل مستقل ويستخدم التصويت بالأغلبية للوصول إلى تشخيص دقيق وموثوق."
+
+msgid "Majority Voting"
+msgstr "التصويت بالأغلبية"
+
+msgid "Upload 3–5 angle photos"
+msgstr "ارفع 3–5 صور زاوية"
+
+msgid "AI analyzes each photo"
+msgstr "الذكاء الاصطناعي يحلل كل صورة"
+
+msgid "Majority vote verdict"
+msgstr "حكم التصويت بالأغلبية"
+
+msgid "5 Angles · 3 Models · 1 Verdict"
+msgstr "5 زوايا · 3 نماذج · حكم واحد"
+
+msgid "Minimum 3 of 5 angles required"
+msgstr "الحد الأدنى 3 من 5 زوايا"
+
+msgid "Upload Dental Photos"
+msgstr "ارفع صور الأسنان"
+
+msgid "Upload photos from each angle below. At least 3 are required for analysis."
+msgstr "ارفع صوراً من كل زاوية أدناه. مطلوب 3 على الأقل للتحليل."
+
+msgid "angles uploaded"
+msgstr "زوايا مرفوعة"
+
+msgid "Instant Results"
+msgstr "نتائج لحظية"
+
+msgid "Upload at least 3 to analyze"
+msgstr "ارفع 3 على الأقل للتحليل"
+
+msgid "Upload 3 angles to analyze"
+msgstr "ارفع 3 زوايا للتحليل"
+
+msgid "What are you scanning for?"
+msgstr "ماذا تبحث عن؟"
+
+msgid "Analysis mode"
+msgstr "وضع التحليل"
+
+msgid "Caries & Fillings"
+msgstr "التسوس والحشوات"
+
+msgid "Crown & Missing"
+msgstr "التيجان والاسنان المفقودة"
+
+msgid "Detects active decay and fillings across all angles"
+msgstr "يكتشف التسوس النشط والحشوات عبر جميع الزوايا"
+
+msgid "Detects crowns (implants/restorations) and missing teeth"
+msgstr "يكتشف التيجان (زرعات/ترميمات) والأسنان المفقودة"
+
+msgid "Front View"
+msgstr "المنظر الأمامي"
+
+msgid "Drop photo or click"
+msgstr "أسقط الصورة أو انقر"
+
+msgid "Change"
+msgstr "تغيير"
+
+msgid "Right Side"
+msgstr "الجانب الأيمن"
+
+msgid "Left Side"
+msgstr "الجانب الأيسر"
+
+msgid "Upper Occlusal"
+msgstr "الإطباق العلوي"
+
+msgid "Lower Occlusal"
+msgstr "الإطباق السفلي"
+
+msgid "Analysis may take 15–30 seconds depending on image quality"
+msgstr "قد يستغرق التحليل 15–30 ثانية بحسب جودة الصورة"
+
+msgid "Follow these guidelines to capture clear dental photos for accurate assessment."
+msgstr "اتبع هذه الإرشادات لالتقاط صور أسنان واضحة للحصول على تقييم دقيق."
+
+msgid "Ask the child to pull the cheeks outward with their fingers from both sides if they can, or a parent or sibling may assist."
+msgstr "اطلب من الطفل سحب الخدين للخارج بأصابعه من الجانبين إذا استطاع، أو يمكن للوالدين أو الإخوة المساعدة."
+
+msgid "The phone camera lens should be aligned with the child's mouth at a distance of 10 to 15 cm."
+msgstr "يجب محاذاة عدسة كاميرا الهاتف مع فم الطفل على مسافة 10 إلى 15 سم."
+
+msgid "Ask the child to tilt their head toward the side that needs to be photographed, then pull the cheek on that side."
+msgstr "اطلب من الطفل إمالة رأسه نحو الجانب المراد تصويره، ثم سحب الخد في ذلك الجانب."
+
+msgid "A parent or sibling may help so the side teeth appear clearly."
+msgstr "يمكن للوالدين أو الإخوة المساعدة بحيث تظهر الأسنان الجانبية بوضوح."
+
+msgid "Take one photo for the right side and one for the left side."
+msgstr "التقط صورة للجانب الأيمن وصورة للجانب الأيسر."
+
+msgid "Position the camera above the child's head level, angled downward to capture the upper teeth clearly."
+msgstr "ضع الكاميرا فوق مستوى رأس الطفل مائلةً للأسفل لالتقاط الأسنان العلوية بوضوح."
+
+msgid "Position the camera below the child's head level, angled upward to capture the lower teeth clearly."
+msgstr "ضع الكاميرا أسفل مستوى رأس الطفل مائلةً للأعلى لالتقاط الأسنان السفلية بوضوح."
+
+msgid "Analyzing your photos"
+msgstr "جارٍ تحليل صورك"
+
+msgid "Our AI models are processing your dental photos..."
+msgstr "تقوم نماذج الذكاء الاصطناعي بمعالجة صورك السنية..."
+
+msgid "Computing Verdict"
+msgstr "حساب الحكم"
+
+msgid "Image is too large. Maximum allowed size is 10 MB."
+msgstr "الصورة كبيرة جداً. الحجم الأقصى المسموح هو 10 ميجابايت."
+
+msgid "Only JPG and PNG images are supported."
+msgstr "يُدعم فقط صيغتا JPG وPNG."
+
+msgid "Please upload at least 3 dental angle images."
+msgstr "يرجى رفع 3 صور زوايا سنية على الأقل."
+
+msgid "Need"
+msgstr "مطلوب"
+
+msgid "more to analyze"
+msgstr "أكثر للتحليل"
+
+msgid "Ready!"
+msgstr "جاهز!"
+
+msgid "Add"
+msgstr "أضف"
+
+msgid "more for higher confidence"
+msgstr "أكثر لثقة أعلى"
+
+msgid "All 5 angles uploaded — maximum confidence!"
+msgstr "جميع الزوايا الخمس مرفوعة — ثقة قصوى!"
+
+msgid "Analyze"
+msgstr "تحليل"
+
+msgid "Angles"
+msgstr "زوايا"
+
+msgid "Upload"
+msgstr "رفع"
+
+# ── Multi-angle results (new) ───────────────────────────────────
+
+msgid "Caries Detected"
+msgstr "تسوس مكتشف"
+
+msgid "Crown / Missing Found"
+msgstr "تيجان / أسنان مفقودة مكتشفة"
+
+msgid "All Clear"
+msgstr "لا مشكلات"
+
+msgid "of"
+msgstr "من"
+
+msgid "angles showed crowns or missing teeth"
+msgstr "زوايا أظهرت تيجاناً أو أسناناً مفقودة"
+
+msgid "angles showed signs of active caries"
+msgstr "زوايا أظهرت علامات تسوس نشط"
+
+msgid "No crowns or missing teeth detected across"
+msgstr "لم تُكتشف تيجان أو أسنان مفقودة عبر"
+
+msgid "analyzed angles"
+msgstr "زوايا محللة"
+
+msgid "No active caries detected across"
+msgstr "لم يُكتشف تسوس نشط عبر"
+
+msgid "Majority Vote"
+msgstr "التصويت بالأغلبية"
+
+msgid "Not uploaded"
+msgstr "لم يُرفع"
+
+msgid "positive"
+msgstr "إيجابي"
+
+msgid "Total Across All Angles"
+msgstr "الإجمالي عبر جميع الزوايا"
+
+msgid "Crowns"
+msgstr "تيجان"
+
+msgid "Crown"
+msgstr "تاج"
+
+msgid "Filling"
+msgstr "حشوة"
+
+msgid "Per-Angle Analysis"
+msgstr "تحليل لكل زاوية"
+
+msgid "Found"
+msgstr "مكتشف"
+
+msgid "Detected"
+msgstr "مكتشف"
+
+msgid "Clear"
+msgstr "سليم"
+
+msgid "Issues Found"
+msgstr "مشكلات مكتشفة"
+
+msgid "Download original"
+msgstr "تنزيل الأصلية"
+
+msgid "Download annotated result"
+msgstr "تنزيل النتيجة المُعلَّقة"
+
+msgid "Original"
+msgstr "أصلية"
+
+msgid "Result"
+msgstr "نتيجة"
+
 # ──────────────────────────────────────────────
 # Doctors list page (patient-facing)
 # ──────────────────────────────────────────────
@@ -3400,4 +3632,147 @@ msgstr "عرض كل الإشعارات"
 
 msgid "View patient requests"
 msgstr "عرض طلبات المرضى"
+
+# ── Home page — Hero ───────────────────────────────────────────
+msgid "AI-Powered Pediatric Dentistry Platform"
+msgstr "منصة طب أسنان الأطفال بالذكاء الاصطناعي"
+
+msgid "Your Child's Smile Deserves Expert AI Care"
+msgstr "ابتسامة طفلك تستحق رعاية ذكاء اصطناعي متخصصة"
+
+msgid "Advanced AI models for dental anxiety detection, behavior prediction, and caries identification — giving clinicians and parents the insights they need."
+msgstr "نماذج ذكاء اصطناعي متقدمة للكشف عن قلق الأسنان، والتنبؤ بالسلوك، وتحديد التسوس — تمنح الأطباء وأولياء الأمور المعلومات التي يحتاجونها."
+
+msgid "Start Free Assessment"
+msgstr "ابدأ التقييم المجاني"
+
+msgid "Assessments"
+msgstr "تقييم"
+
+msgid "AI Models"
+msgstr "نماذج الذكاء الاصطناعي"
+
+msgid "Accuracy"
+msgstr "دقة النتائج"
+
+msgid "AI dental analysis illustration"
+msgstr "رسم توضيحي لتحليل الأسنان بالذكاء الاصطناعي"
+
+# ── Home page — Stats strip ────────────────────────────────────
+msgid "Patients Assessed"
+msgstr "مريض تم تقييمه"
+
+msgid "Detection Accuracy"
+msgstr "دقة الكشف"
+
+msgid "Result Time"
+msgstr "وقت النتيجة"
+
+# ── Home page — How It Works ───────────────────────────────────
+msgid "Four simple steps from registration to actionable clinical insights."
+msgstr "أربع خطوات بسيطة من التسجيل إلى رؤى سريرية قابلة للتطبيق."
+
+msgid "Select one of our AI assessment tools:"
+msgstr "اختر أحد أدوات التقييم بالذكاء الاصطناعي:"
+
+msgid "Behavior Predictor"
+msgstr "التنبؤ بالسلوك"
+
+msgid "Enter Required Data"
+msgstr "أدخل البيانات المطلوبة"
+
+msgid "Fill in the secure assessment form:"
+msgstr "أكمل نموذج التقييم الآمن:"
+
+msgid "Age, Gender, Weight & Height"
+msgstr "العمر، الجنس، الوزن والطول"
+
+msgid "Dental visit behavior"
+msgstr "سلوك زيارة طبيب الأسنان"
+
+msgid "Parental input"
+msgstr "مدخلات ولي الأمر"
+
+msgid "Psychological survey answers"
+msgstr "إجابات الاستبيان النفسي"
+
+msgid "AI processes your data and delivers:"
+msgstr "يعالج الذكاء الاصطناعي بياناتك ويقدم:"
+
+msgid "Classification results"
+msgstr "نتائج التصنيف"
+
+msgid "Confidence scores"
+msgstr "درجات الثقة"
+
+msgid "Risk categories"
+msgstr "فئات المخاطر"
+
+msgid "Take Clinical Action"
+msgstr "اتخذ الإجراء السريري"
+
+msgid "Use insights to make a difference:"
+msgstr "استخدم الرؤى لإحداث فرق:"
+
+msgid "Prepare for dental visits"
+msgstr "الاستعداد لزيارات طبيب الأسنان"
+
+msgid "Support clinical decisions"
+msgstr "دعم القرارات السريرية"
+
+# ── Home page — Why Teledentify ────────────────────────────────
+msgid "Why Choose Us"
+msgstr "لماذا تختارنا"
+
+msgid "Built for Modern Dental Practice"
+msgstr "مصمم لممارسة طب الأسنان الحديثة"
+
+msgid "Teledentify combines clinical research with AI to give dental teams a real edge in pediatric care."
+msgstr "تجمع تيليدنتيفاي بين البحث السريري والذكاء الاصطناعي لمنح فرق طب الأسنان ميزة حقيقية في رعاية الأطفال."
+
+msgid "Research-Backed AI"
+msgstr "ذكاء اصطناعي مدعوم بالأبحاث"
+
+msgid "Models trained on validated pediatric dental datasets, developed with clinical experts for reliable, evidence-based predictions."
+msgstr "نماذج مدربة على مجموعات بيانات طب أسنان الأطفال المُتحقق منها، طُوِّرت مع خبراء سريريين لتقديم تنبؤات موثوقة قائمة على الأدلة."
+
+msgid "Secure & Private"
+msgstr "آمن وخاص"
+
+msgid "Patient data is protected with encryption, role-based access control, and full compliance with healthcare data handling standards."
+msgstr "بيانات المرضى محمية بالتشفير، والتحكم في الوصول بناءً على الأدوار، والامتثال الكامل لمعايير التعامل مع البيانات الصحية."
+
+msgid "Doctor-Led Platform"
+msgstr "منصة يقودها الأطباء"
+
+msgid "Verified dental professionals manage patient cases. Every assessment is linked to a licensed doctor for proper clinical oversight."
+msgstr "يتولى أطباء أسنان معتمدون إدارة حالات المرضى. كل تقييم مرتبط بطبيب مرخص لضمان الإشراف السريري الصحيح."
+
+msgid "AI inference completes in under 30 seconds. Caries detection, anxiety scoring, and behavior prediction all in one seamless workflow."
+msgstr "يكتمل استنتاج الذكاء الاصطناعي في أقل من 30 ثانية. كشف التسوس، تقييم القلق، والتنبؤ بالسلوك — كل ذلك في سير عمل متكامل."
+
+# ── Home page — Services ───────────────────────────────────────
+msgid "AI Services"
+msgstr "خدمات الذكاء الاصطناعي"
+
+msgid "Comprehensive dental AI tools covering assessment, behavior, and imaging."
+msgstr "أدوات ذكاء اصطناعي شاملة تغطي التقييم والسلوك والتصوير."
+
+msgid "5 Models"
+msgstr "5 نماذج"
+
+msgid "Dental anxiety prediction, behavioral cooperation analysis, BMI risk classification, and cognitive behavioral insights — all from a simple form."
+msgstr "التنبؤ بقلق الأسنان، تحليل التعاون السلوكي، تصنيف مخاطر مؤشر كتلة الجسم، والرؤى السلوكية المعرفية — كل ذلك من نموذج بسيط."
+
+msgid "Run Assessment"
+msgstr "تشغيل التقييم"
+
+msgid "Image AI"
+msgstr "ذكاء اصطناعي للصور"
+
+msgid "Upload a dental photo and our computer vision model instantly locates and highlights tooth decay regions with confidence scores."
+msgstr "ارفع صورة سنية وسيحدد نموذج رؤية الحاسوب لدينا على الفور مناطق تسوس الأسنان ويبرزها مع درجات الثقة."
+
+msgid "Detect Caries"
+msgstr "اكتشف التسوس"
 

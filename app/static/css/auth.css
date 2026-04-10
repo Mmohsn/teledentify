@@ -20,7 +20,7 @@
 }
 
 .auth-card h2 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.8rem;
     color: #3D735C;
     text-align: center;
@@ -88,7 +88,7 @@
     border: 1.5px solid #B2D7C7;
     border-radius: 10px;
     font-size: 1rem;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     color: #333;
     background: #f9fcfb;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -147,7 +147,7 @@
     border-radius: 50px;
     font-size: 1.05rem;
     font-weight: 600;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     cursor: pointer;
     transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
     box-shadow: 0 3px 12px rgba(61, 115, 92, 0.15);
@@ -255,14 +255,24 @@ html[dir="rtl"] .doctor-select {
 
 html[dir="rtl"] .role-options { flex-direction: row-reverse; }
 
+/* Auth page icon header (replaces inline emoji) */
+.auth-icon-header {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    opacity: 0.85;
+}
+
 /* Pending approval page */
 .pending-card {
     text-align: center;
 }
 
 .pending-icon {
-    font-size: 3rem;
+    font-size: 2.5rem;
     margin-bottom: 0.75rem;
+    color: var(--color-primary);
     animation: pending-pulse 2s ease-in-out infinite;
 }
 

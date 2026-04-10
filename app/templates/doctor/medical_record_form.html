@@ -16,7 +16,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-user" aria-hidden="true"></i> {{ patient.username }}</h1>
             <p class="admin-page-sub">
                 {% if record %}{{ _('Edit Medical Record') }}{% else %}{{ _('New Medical Record') }}{% endif %}
             </p>
@@ -43,7 +43,7 @@
 
             <!-- Card 1: Visit Info -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🗓️ {{ _('Visit Information') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Visit Information') }}</h2>
 
                 <div class="profile-field">
                     {{ form.visit_date.label }}
@@ -70,7 +70,7 @@
 
             <!-- Card 2: Clinical Notes -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🦷 {{ _('Clinical Notes') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Clinical Notes') }}</h2>
 
                 {% for field in [form.diagnosis, form.treatment, form.notes] %}
                 <div class="profile-field">

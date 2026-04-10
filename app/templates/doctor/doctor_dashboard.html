@@ -16,7 +16,7 @@
             <p class="admin-page-sub">{{ _('Welcome,') }} <strong>{{ _('Dr.') }} {{ current_user.username }}</strong></p>
         </div>
         <a href="{{ url_for('doctor.export_page') }}" class="admin-btn admin-btn--outline">
-            📤 {{ _('Export Data') }}
+            <i class="fa-solid fa-file-export" aria-hidden="true"></i> {{ _('Export Data') }}
         </a>
     </div>
 
@@ -25,7 +25,7 @@
     <!-- Pending requests banner -->
     {% if pending_requests_count %}
     <a href="{{ url_for('doctor.patient_requests') }}" class="req-banner">
-        <span class="req-banner-icon">🔔</span>
+        <span class="req-banner-icon"><i class="fa-regular fa-bell" aria-hidden="true"></i></span>
         <span class="req-banner-text">
             {% if pending_requests_count == 1 %}
                 {{ _('You have 1 new patient request waiting for your review.') }}
@@ -41,7 +41,7 @@
     <section class="admin-stats-grid">
 
         <div class="stat-card stat-card--patients">
-            <div class="stat-icon">👥</div>
+            <div class="stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_patients }}</span>
                 <span class="stat-label">{{ _('My Patients') }}</span>
@@ -49,7 +49,7 @@
         </div>
 
         <div class="stat-card stat-card--predictions">
-            <div class="stat-icon">🦷</div>
+            <div class="stat-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_predictions }}</span>
                 <span class="stat-label">{{ _('Total Predictions') }}</span>
@@ -57,7 +57,7 @@
         </div>
 
         <div class="stat-card stat-card--doctors">
-            <div class="stat-icon">😰</div>
+            <div class="stat-icon"><i class="fa-regular fa-face-frown" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.anxiety_predictions }}</span>
                 <span class="stat-label">{{ _('Anxiety Predictions') }}</span>
@@ -65,7 +65,7 @@
         </div>
 
         <div class="stat-card stat-card--pending">
-            <div class="stat-icon">🦷</div>
+            <div class="stat-icon"><i class="fa-solid fa-child" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.behavior_predictions }}</span>
                 <span class="stat-label">{{ _('Behavior Predictions') }}</span>
@@ -232,7 +232,7 @@
                     <tr>
                         <td class="td-num">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
                         <td class="td-name">
-                            <span class="doctor-avatar">🧑</span>
+                            <span class="doctor-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
                             <a href="{{ url_for('doctor.patient_profile', patient_id=patient.id) }}"
                                class="patient-link">{{ patient.username }}</a>
                         </td>
@@ -247,7 +247,7 @@
                                   onsubmit="return confirm('{{ _('Remove %(name)s from your patient list? Their upcoming appointments will be cancelled.', name=patient.username) }}')">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="pts-remove-btn" title="{{ _('Remove patient') }}">
-                                    ✕ {{ _('Remove') }}
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Remove') }}
                                 </button>
                             </form>
                         </td>
@@ -273,7 +273,7 @@
 
         {% else %}
         <div class="admin-empty">
-            <div class="admin-empty-icon">👥</div>
+            <div class="admin-empty-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
             {% if search or date_filter %}
             <h3>{{ _('No patients match your search') }}</h3>
             <p><a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">{{ _('Clear filters') }}</a></p>

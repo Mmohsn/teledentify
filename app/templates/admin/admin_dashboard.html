@@ -24,7 +24,7 @@
     <section class="admin-stats-grid">
 
         <div class="stat-card stat-card--patients">
-            <div class="stat-icon">👥</div>
+            <div class="stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_patients }}</span>
                 <span class="stat-label">{{ _('Total Patients') }}</span>
@@ -32,7 +32,7 @@
         </div>
 
         <div class="stat-card stat-card--doctors">
-            <div class="stat-icon">🩺</div>
+            <div class="stat-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_doctors_active }}</span>
                 <span class="stat-label">{{ _('Active Doctors') }}</span>
@@ -40,7 +40,7 @@
         </div>
 
         <div class="stat-card stat-card--pending">
-            <div class="stat-icon">⏳</div>
+            <div class="stat-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_doctors_pending }}</span>
                 <span class="stat-label">{{ _('Pending Approval') }}</span>
@@ -48,7 +48,7 @@
         </div>
 
         <div class="stat-card stat-card--predictions">
-            <div class="stat-icon">🦷</div>
+            <div class="stat-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_predictions }}</span>
                 <span class="stat-label">{{ _('Total Predictions') }}</span>
@@ -62,37 +62,37 @@
         <h2 class="admin-section-title">{{ _('Export Data') }}</h2>
         <div class="admin-export-grid">
             <a href="{{ url_for('admin.export_users') }}" class="export-card">
-                <span class="export-icon">📋</span>
+                <span class="export-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Users') }}</span>
                 <span class="export-hint">CSV</span>
             </a>
             <a href="{{ url_for('admin.export_predictions') }}" class="export-card">
-                <span class="export-icon">📊</span>
+                <span class="export-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export AI Predictions') }}</span>
                 <span class="export-hint">CSV</span>
             </a>
             <a href="{{ url_for('admin.export_caries') }}" class="export-card">
-                <span class="export-icon">🦷</span>
+                <span class="export-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Caries Results') }}</span>
                 <span class="export-hint">CSV</span>
             </a>
             <a href="{{ url_for('admin.export_caries_images') }}" class="export-card">
-                <span class="export-icon">🖼️</span>
+                <span class="export-icon"><i class="fa-regular fa-image" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Caries Images') }}</span>
                 <span class="export-hint">ZIP</span>
             </a>
             <a href="{{ url_for('admin.export_appointments') }}" class="export-card">
-                <span class="export-icon">📅</span>
+                <span class="export-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Appointments') }}</span>
                 <span class="export-hint">CSV</span>
             </a>
             <a href="{{ url_for('admin.export_medical_records') }}" class="export-card">
-                <span class="export-icon">🏥</span>
+                <span class="export-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Medical Records') }}</span>
                 <span class="export-hint">CSV</span>
             </a>
             <a href="{{ url_for('admin.export_doctor_profiles') }}" class="export-card">
-                <span class="export-icon">👨‍⚕️</span>
+                <span class="export-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
                 <span class="export-label">{{ _('Export Doctor Profiles') }}</span>
                 <span class="export-hint">CSV</span>
             </a>

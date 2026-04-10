@@ -13,7 +13,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🤖 {{ _('AI Predictions') }}</h1>
+            <h1 class="admin-page-title"><i class="fa-solid fa-brain" aria-hidden="true"></i> {{ _('AI Predictions') }}</h1>
             <p class="admin-page-sub">{{ _('Your past dental AI assessment results') }}</p>
         </div>
     </div>
@@ -39,43 +39,58 @@
                 <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
                 <td>
                     {% if p.service_type == 'anxiety' %}
-                        😰 {{ _('Dental Anxiety') }}
+                        <i class="fa-regular fa-face-frown" aria-hidden="true"></i> {{ _('Dental Anxiety') }}
                     {% elif p.service_type == 'behavior' %}
-                        🧒 {{ _('Behavior') }}
+                        <i class="fa-solid fa-child" aria-hidden="true"></i> {{ _('Behavior') }}
+                    {% elif p.service_type == 'crown_missing' %}
+                        <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Crown & Missing') }}
                     {% else %}
-                        🦷 {{ _('Caries Detection') }}
+                        <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Caries Detection') }}
                     {% endif %}
                 </td>
                 <td>
-                    {% if p.service_type == 'caries' %}
-                        {# Parse "Caries: 3, Missing: 1, Fillings: 2" into chips #}
-                        {% set ns = namespace(any_found=false) %}
-                        {% for part in p.result_label.split(', ') %}
-                            {% set kv = part.split(': ') %}
-                            {% if kv|length == 2 and kv[1]|int > 0 %}
-                                {% set ns.any_found = true %}
-                                <span class="pred-chip pred-chip--caries">{{ kv[0] }}: {{ kv[1] }}</span>
-                            {% endif %}
-                        {% endfor %}
-                        {% if not ns.any_found %}
-                            <span class="pred-chip pred-chip--clean">{{ _('No Issues') }}</span>
+                    {% if p.service_type in ('caries', 'crown_missing') %}
+                        {# result_label format: "Majority: Caries Detected (2/3)" or "Majority: All Clear (0/3)" #}
+                        {% if 'Detected' in p.result_label or 'Found' in p.result_label %}
+                            <span class="pred-chip pred-chip--caries">{{ p.result_label }}</span>
+                        {% else %}
+                            <span class="pred-chip pred-chip--clean">{{ p.result_label }}</span>
                         {% endif %}
                     {% else %}
                         {{ _(p.result_label) }}
                     {% endif %}
                 </td>
                 <td>
-                    {% if p.service_type == 'caries' or p.confidence is none %}
+                    {% if p.service_type in ('caries', 'crown_missing') or p.confidence is none %}
                         —
                     {% else %}
                         {{ p.confidence }}%
                     {% endif %}
                 </td>
                 <td>
-                    {% if p.service_type == 'caries' and p.original_image %}
+                    {% if p.service_type in ('caries', 'crown_missing') and p.original_image %}
+                        {# Show per-angle download links for each stored angle #}
                         <div class="pred-dl-group">
-                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original.jpg') }}" class="pred-dl-btn">⬇ {{ _('Original') }}</a>
-                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_composite.jpg') }}" class="pred-dl-btn">⬇ {{ _('Result') }}</a>{% endif %}
+                            {% if p.original_image %}
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original_1.jpg') }}" class="pred-dl-btn" title="{{ _('Angle 1 original') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> 1</a>
+                            {% if p.result_image_1 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_1.jpg') }}" class="pred-dl-btn pred-dl-btn--result" title="{{ _('Angle 1 result') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 1</a>{% endif %}
+                            {% endif %}
+                            {% if p.original_image_2 %}
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original_2.jpg') }}" class="pred-dl-btn" title="{{ _('Angle 2 original') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> 2</a>
+                            {% if p.result_image_2 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_2.jpg') }}" class="pred-dl-btn pred-dl-btn--result" title="{{ _('Angle 2 result') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 2</a>{% endif %}
+                            {% endif %}
+                            {% if p.original_image_3 %}
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original_3.jpg') }}" class="pred-dl-btn" title="{{ _('Angle 3 original') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> 3</a>
+                            {% if p.result_image_3 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_3.jpg') }}" class="pred-dl-btn pred-dl-btn--result" title="{{ _('Angle 3 result') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 3</a>{% endif %}
+                            {% endif %}
+                            {% if p.original_image_4 %}
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original_4.jpg') }}" class="pred-dl-btn" title="{{ _('Angle 4 original') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> 4</a>
+                            {% if p.result_image_4 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_4.jpg') }}" class="pred-dl-btn pred-dl-btn--result" title="{{ _('Angle 4 result') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 4</a>{% endif %}
+                            {% endif %}
+                            {% if p.original_image_5 %}
+                            <a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='original_5.jpg') }}" class="pred-dl-btn" title="{{ _('Angle 5 original') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> 5</a>
+                            {% if p.result_image_5 %}<a href="{{ url_for('ai.download_caries_image', prediction_id=p.id, filename='result_5.jpg') }}" class="pred-dl-btn pred-dl-btn--result" title="{{ _('Angle 5 result') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 5</a>{% endif %}
+                            {% endif %}
                         </div>
                     {% else %}
                         —
@@ -96,7 +111,7 @@
             {{ _('Run Behavior Assessment') }}
         </a>
         <a href="{{ url_for('ai.caries_form') }}" class="admin-btn admin-btn--outline">
-            🦷 {{ _('Run Caries Detection') }}
+            <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Run Caries Detection') }}
         </a>
     </div>
     {% endif %}

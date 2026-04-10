@@ -122,10 +122,10 @@
         </div>
         <div class="admin-header-actions">
             <a href="{{ url_for('admin.export_users') }}" class="admin-btn admin-btn--outline">
-                📋 {{ _('Export Users') }}
+                <i class="fa-solid fa-users" aria-hidden="true"></i> {{ _('Export Users') }}
             </a>
             <a href="{{ url_for('admin.export_predictions') }}" class="admin-btn admin-btn--outline">
-                📊 {{ _('Export Predictions') }}
+                <i class="fa-solid fa-brain" aria-hidden="true"></i> {{ _('Export Predictions') }}
             </a>
         </div>
     </div>
@@ -137,7 +137,7 @@
     <section class="admin-stats-grid">
 
         <div class="stat-card stat-card--patients">
-            <div class="stat-icon">👥</div>
+            <div class="stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_patients }}</span>
                 <span class="stat-label">{{ _('Total Patients') }}</span>
@@ -145,7 +145,7 @@
         </div>
 
         <div class="stat-card stat-card--doctors">
-            <div class="stat-icon">🩺</div>
+            <div class="stat-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_doctors_active }}</span>
                 <span class="stat-label">{{ _('Active Doctors') }}</span>
@@ -153,7 +153,7 @@
         </div>
 
         <div class="stat-card stat-card--pending">
-            <div class="stat-icon">⏳</div>
+            <div class="stat-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_doctors_pending }}</span>
                 <span class="stat-label">{{ _('Pending Approval') }}</span>
@@ -161,7 +161,7 @@
         </div>
 
         <div class="stat-card stat-card--predictions">
-            <div class="stat-icon">🦷</div>
+            <div class="stat-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.total_predictions }}</span>
                 <span class="stat-label">{{ _('Total Predictions') }}</span>
@@ -176,7 +176,7 @@
         <div class="admin-breakdown-grid">
 
             <div class="breakdown-card">
-                <div class="breakdown-label">😰 {{ _('Dental Anxiety') }}</div>
+                <div class="breakdown-label"><i class="fa-regular fa-face-frown" aria-hidden="true"></i> {{ _('Dental Anxiety') }}</div>
                 <div class="breakdown-value">{{ stats.anxiety_predictions }}</div>
                 {% if stats.total_predictions > 0 %}
                 {% set pct = (stats.anxiety_predictions / stats.total_predictions * 100) | round(1) %}
@@ -188,7 +188,7 @@
             </div>
 
             <div class="breakdown-card">
-                <div class="breakdown-label">🧒 {{ _('Uncooperative Behavior') }}</div>
+                <div class="breakdown-label"><i class="fa-solid fa-child" aria-hidden="true"></i> {{ _('Uncooperative Behavior') }}</div>
                 <div class="breakdown-value">{{ stats.behavior_predictions }}</div>
                 {% if stats.total_predictions > 0 %}
                 {% set pct = (stats.behavior_predictions / stats.total_predictions * 100) | round(1) %}
@@ -200,7 +200,7 @@
             </div>
 
             <div class="breakdown-card">
-                <div class="breakdown-label">🦷 {{ _('Caries Detection') }}</div>
+                <div class="breakdown-label"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Caries Detection') }}</div>
                 <div class="breakdown-value">{{ stats.caries_predictions }}</div>
                 {% if stats.total_predictions > 0 %}
                 {% set pct = (stats.caries_predictions / stats.total_predictions * 100) | round(1) %}
@@ -326,9 +326,9 @@
                     <span class="star-val">{{ stats.avg_rating }}</span>
                     <span class="stars">
                         {% for i in range(1, 6) %}
-                            {% if stats.avg_rating >= i %}⭐
-                            {% elif stats.avg_rating >= i - 0.5 %}🌟
-                            {% else %}☆{% endif %}
+                            {% if stats.avg_rating >= i %}<i class="fa-solid fa-star" style="color:#f59e0b"></i>
+                            {% elif stats.avg_rating >= i - 0.5 %}<i class="fa-solid fa-star-half-stroke" style="color:#f59e0b"></i>
+                            {% else %}<i class="fa-regular fa-star" style="color:#d1d5db"></i>{% endif %}
                         {% endfor %}
                     </span>
                 </div>

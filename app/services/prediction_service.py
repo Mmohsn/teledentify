@@ -1,5 +1,6 @@
 import base64
 import logging
+import math
 import os
 import threading
 
@@ -180,12 +181,64 @@ def _get_caries_models():
     return _caries_models
 
 
+# ── Crown / Missing ONNX model (TeethDetector) ───────────────
+
+_teeth_detector = None
+_teeth_lock = threading.Lock()
+
+
+def _get_teeth_detector():
+    """Lazy-load the TeethDetector (crown_missing.onnx) with double-checked locking.
+
+    Uses importlib so the standalone teeth_detector module can be imported
+    without making the ai_models directory a package.
+
+    The module is registered in sys.modules before exec_module() is called so
+    that Python's dataclass / type-hint machinery can resolve
+    sys.modules['teeth_detector'].__dict__ correctly at runtime.
+    """
+    global _teeth_detector
+    if _teeth_detector is None:
+        with _teeth_lock:
+            if _teeth_detector is None:
+                import importlib.util
+                import sys
+                _module_path = os.path.join(
+                    os.path.dirname(__file__), "..", "ai_models",
+                    "CairesDetection", "models", "teeth_detector.py",
+                )
+                _onnx_path = os.path.join(
+                    os.path.dirname(__file__), "..", "ai_models",
+                    "CairesDetection", "weights", "crown_missing.onnx",
+                )
+                spec = importlib.util.spec_from_file_location(
+                    "teeth_detector", os.path.abspath(_module_path)
+                )
+                mod = importlib.util.module_from_spec(spec)
+                # Register BEFORE exec_module so that @dataclass and type-hint
+                # resolution can find the module via sys.modules["teeth_detector"].
+                sys.modules["teeth_detector"] = mod
+                try:
+                    spec.loader.exec_module(mod)
+                except Exception:
+                    # Remove the broken entry so the next call retries cleanly.
+                    sys.modules.pop("teeth_detector", None)
+                    raise
+                _teeth_detector = mod.TeethDetector(os.path.abspath(_onnx_path))
+                _log.info("Crown/Missing ONNX model (TeethDetector) loaded.")
+    return _teeth_detector
+
+
 # ── Composite image helpers ───────────────────────────────────
 
 # BGR color palette for composite image
 _COLOR_CARIES  = (30,  30, 220)   # Red
 _COLOR_MISSING = (0,  140, 255)   # Orange
 _COLOR_FILLING = (220, 100,  0)   # Blue
+_COLOR_CROWN   = (160, 160, 160)  # Silver/Gray
+
+# IoU threshold used to decide "this caries box is actually a crown"
+_CROWN_SUPPRESS_IOU = 0.45
 
 
 def _iou(a, b):
@@ -212,21 +265,51 @@ def _nms_caries(boxes_confs, iou_threshold=0.5):
     return kept
 
 
-def _build_composite_image(img, r1_result, roboflow_preds, r2_result):
+def _crown_dets_to_pixel_boxes(crown_dets, W, H):
+    """Convert TeethDetector Detection objects (normalized box_norm) to absolute pixel boxes.
+
+    Returns two lists of (x1, y1, x2, y2, conf):
+        crown_boxes   — detected crowns/implants
+        teeth_missing — missing-tooth detections from TeethDetector
+    """
+    crown_boxes   = []
+    teeth_missing = []
+    for det in (crown_dets or []):
+        x1n, y1n, x2n, y2n = det.box_norm
+        x1 = int(max(x1n * W, 0));  y1 = int(max(y1n * H, 0))
+        x2 = int(min(x2n * W, W));  y2 = int(min(y2n * H, H))
+        entry = (x1, y1, x2, y2, float(det.confidence))
+        if det.cls_name == "crown":
+            crown_boxes.append(entry)
+        elif det.cls_name == "missing":
+            teeth_missing.append(entry)
+    return crown_boxes, teeth_missing
+
+
+def _build_composite_image(img, r1_result, roboflow_preds, r2_result, crown_dets=None):
     """Build one composite annotated image from all model outputs.
 
-    Caries (Model 1 + Roboflow): pooled then NMS → highest confidence per region → Red
-    Missing (Model 1 only)                                                        → Orange
-    Fillings (Model 2 only)                                                       → Blue
+    Pipeline:
+      1. Collect caries from Model 1 + Roboflow → pool → NMS → Red boxes
+      2. Collect missing from Model 1 → Orange boxes
+      3. Collect fillings from Model 2 → Blue boxes
+      4. Collect crowns + missing from TeethDetector (crown_dets) → Silver boxes
 
-    Returns (annotated_img, caries_count, missing_count, fillings_count).
+    Conflict resolution (runs before drawing):
+      • Any caries box whose IoU with a crown box ≥ _CROWN_SUPPRESS_IOU is silently
+        dropped.  A confirmed crown cannot be active caries — crown wins always.
+      • Missing boxes from Model 1 that overlap (IoU ≥ 0.5) with TeethDetector
+        missing are deduplicated: the TeethDetector detection is kept (it is the
+        specialist model for this class).
+
+    Returns (annotated_img, caries_count, missing_count, fillings_count, crowns_count).
     """
     H, W = img.shape[:2]
     thickness  = max(2, int(min(W, H) / 350))
     font_scale = max(0.5, min(W, H) / 1000)
     font_thick = max(1, thickness - 1)
 
-    # Collect caries + missing from Model 1
+    # ── 1. Collect caries + missing from Model 1 ─────────────
     caries_boxes  = []   # (x1,y1,x2,y2,conf)
     missing_boxes = []
     if r1_result.boxes is not None and len(r1_result.boxes) > 0:
@@ -240,17 +323,17 @@ def _build_composite_image(img, r1_result, roboflow_preds, r2_result):
             elif cls_id == 1:
                 missing_boxes.append((x1, y1, x2, y2, float(conf)))
 
-    # Collect caries from Roboflow (Model 3)
+    # ── 2. Collect caries from Roboflow (Model 3) ────────────
     for pred in roboflow_preds:
         x, y, w, h = pred["x"], pred["y"], pred["width"], pred["height"]
         x1, y1 = int(x - w / 2), int(y - h / 2)
         x2, y2 = int(x + w / 2), int(y + h / 2)
         caries_boxes.append((x1, y1, x2, y2, float(pred["confidence"])))
 
-    # NMS — if models overlap on same region, keep highest confidence only
+    # Within-class NMS: keep highest-confidence box when models agree on same region
     caries_boxes = _nms_caries(caries_boxes, iou_threshold=0.5)
 
-    # Collect fillings from Model 2 (class 0 only)
+    # ── 3. Collect fillings from Model 2 (class 0 only) ──────
     filling_boxes = []
     if r2_result.boxes is not None and len(r2_result.boxes) > 0:
         xyxy    = r2_result.boxes.xyxy.cpu().numpy()
@@ -261,7 +344,34 @@ def _build_composite_image(img, r1_result, roboflow_preds, r2_result):
                 x1, y1, x2, y2 = map(int, box)
                 filling_boxes.append((x1, y1, x2, y2, float(conf)))
 
-    # Draw all boxes
+    # ── 4. Crown model detections (normalized → pixel) ───────
+    crown_boxes, teeth_missing_boxes = _crown_dets_to_pixel_boxes(crown_dets, W, H)
+
+    # ── 5. Cross-model conflict resolution ───────────────────
+    # Rule A — Caries suppression:
+    #   Drop any caries box that substantially overlaps a crown box.
+    #   Rationale: a prosthetic crown is not active caries; the gray color of the
+    #   crown is the likely trigger for the false positive.
+    if crown_boxes:
+        caries_boxes = [
+            cb for cb in caries_boxes
+            if not any(_iou(cb, cr) >= _CROWN_SUPPRESS_IOU for cr in crown_boxes)
+        ]
+
+    # Rule B — Missing deduplication:
+    #   Model 1 and TeethDetector may both fire on the same gap.
+    #   Keep only TeethDetector's detection when they overlap (it is the specialist).
+    if teeth_missing_boxes:
+        missing_boxes = [
+            mb for mb in missing_boxes
+            if not any(_iou(mb, tm) >= 0.5 for tm in teeth_missing_boxes)
+        ]
+        missing_boxes = missing_boxes + teeth_missing_boxes
+
+    # Apply NMS on the merged missing list to clean up any remaining duplicates
+    missing_boxes = _nms_caries(missing_boxes, iou_threshold=0.5)
+
+    # ── 6. Draw all boxes ─────────────────────────────────────
     def _draw_boxes(boxes, color, label_prefix):
         for (x1, y1, x2, y2, conf) in boxes:
             label = f"{label_prefix} {conf:.0%}"
@@ -272,23 +382,37 @@ def _build_composite_image(img, r1_result, roboflow_preds, r2_result):
             cv2.putText(img, label, (x1 + 5, y1 - 4),
                         cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), font_thick, cv2.LINE_AA)
 
+    # Draw crown boxes with a dark label so it reads on the silver background
+    def _draw_crown_boxes(boxes):
+        for (x1, y1, x2, y2, conf) in boxes:
+            label = f"Crown {conf:.0%}"
+            cv2.rectangle(img, (x1, y1), (x2, y2), _COLOR_CROWN, thickness, cv2.LINE_AA)
+            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, font_thick)
+            lt = max(y1 - th - 10, 0)
+            cv2.rectangle(img, (x1, lt), (x1 + tw + 10, y1), _COLOR_CROWN, -1)
+            cv2.putText(img, label, (x1 + 5, y1 - 4),
+                        cv2.FONT_HERSHEY_SIMPLEX, font_scale, (30, 30, 30), font_thick, cv2.LINE_AA)
+
     _draw_boxes(caries_boxes,  _COLOR_CARIES,  "Caries")
     _draw_boxes(missing_boxes, _COLOR_MISSING, "Missing")
     _draw_boxes(filling_boxes, _COLOR_FILLING, "Filling")
+    _draw_crown_boxes(crown_boxes)
 
-    # Legend (top-left)
+    # ── 7. Legend (top-left) ──────────────────────────────────
     legend = []
     if caries_boxes:  legend.append(("Caries",  _COLOR_CARIES))
     if missing_boxes: legend.append(("Missing", _COLOR_MISSING))
     if filling_boxes: legend.append(("Filling", _COLOR_FILLING))
+    if crown_boxes:   legend.append(("Crown",   _COLOR_CROWN))
     lx, ly = 10, 10
     for name, color in legend:
         cv2.rectangle(img, (lx, ly), (lx + 16, ly + 16), color, -1)
+        text_color = (30, 30, 30) if color == _COLOR_CROWN else color
         cv2.putText(img, name, (lx + 22, ly + 13),
-                    cv2.FONT_HERSHEY_SIMPLEX, font_scale, color, font_thick, cv2.LINE_AA)
+                    cv2.FONT_HERSHEY_SIMPLEX, font_scale, text_color, font_thick, cv2.LINE_AA)
         ly += 26
 
-    return img, len(caries_boxes), len(missing_boxes), len(filling_boxes)
+    return img, len(caries_boxes), len(missing_boxes), len(filling_boxes), len(crown_boxes)
 
 
 # ── Model 3: Roboflow caries confirmation API ─────────────────
@@ -456,11 +580,86 @@ def _annotate_model3(img, result):
     return img, count
 
 
-def predict_caries(file_storage):
-    """Run all 3 caries detection models on an uploaded image file.
+def _build_teeth_detector_image(img, crown_dets):
+    """Build an annotated image using only TeethDetector results (crown + missing).
 
-    Returns a dict with base64-encoded annotated images, detection counts,
-    original bytes, and annotated cv2 images (for optional disk storage).
+    Called when TeethDetector found something on the image and we skip the
+    caries-model pipeline entirely for that angle.
+
+    Returns (annotated_img, c_caries, c_missing, c_fillings, c_crowns).
+    """
+    H, W = img.shape[:2]
+    thickness  = max(2, int(min(W, H) / 350))
+    font_scale = max(0.5, min(W, H) / 1000)
+    font_thick = max(1, thickness - 1)
+
+    crown_boxes, missing_boxes = _crown_dets_to_pixel_boxes(crown_dets, W, H)
+
+    def _draw(boxes, color, label_prefix):
+        for (x1, y1, x2, y2, conf) in boxes:
+            label = f"{label_prefix} {conf:.0%}"
+            cv2.rectangle(img, (x1, y1), (x2, y2), color, thickness, cv2.LINE_AA)
+            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, font_thick)
+            lt = max(y1 - th - 10, 0)
+            cv2.rectangle(img, (x1, lt), (x1 + tw + 10, y1), color, -1)
+            text_color = (30, 30, 30) if color == _COLOR_CROWN else (255, 255, 255)
+            cv2.putText(img, label, (x1 + 5, y1 - 4),
+                        cv2.FONT_HERSHEY_SIMPLEX, font_scale, text_color, font_thick, cv2.LINE_AA)
+
+    _draw(crown_boxes,   _COLOR_CROWN,   "Crown")
+    _draw(missing_boxes, _COLOR_MISSING, "Missing")
+
+    # Legend
+    legend = []
+    if crown_boxes:   legend.append(("Crown",   _COLOR_CROWN))
+    if missing_boxes: legend.append(("Missing", _COLOR_MISSING))
+    lx, ly = 10, 10
+    for name, color in legend:
+        cv2.rectangle(img, (lx, ly), (lx + 16, ly + 16), color, -1)
+        text_color = (30, 30, 30) if color == _COLOR_CROWN else color
+        cv2.putText(img, name, (lx + 22, ly + 13),
+                    cv2.FONT_HERSHEY_SIMPLEX, font_scale, text_color, font_thick, cv2.LINE_AA)
+        ly += 26
+
+    return img, 0, len(missing_boxes), 0, len(crown_boxes)
+
+
+def run_crown_missing_batch(imgs_bgr: list) -> list:
+    """Run TeethDetector on all angle images at once (consensus mode).
+
+    Accepts a list of decoded cv2 BGR numpy arrays (one per angle) and returns
+    a parallel list of per-image Detection lists, e.g.:
+        [[det, det, ...], [], [det], ...]
+
+    Using a single batch call lets the model apply confidence aggregation across
+    all angles before returning per-image bounding boxes, which produces more
+    reliable crown/missing detections than N independent single-image calls.
+
+    Returns an empty list-of-empty-lists of the same length on any failure so the
+    rest of the pipeline continues gracefully.
+    """
+    try:
+        detector = _get_teeth_detector()
+        report = detector.predict_from_arrays(imgs_bgr, verbose=False)
+        return report.per_image_dets   # list[list[Detection]], same length as imgs_bgr
+    except Exception as exc:
+        _log.warning("Crown/Missing batch inference failed (non-fatal): %s", exc)
+        return [[] for _ in imgs_bgr]
+
+
+def predict_caries(file_storage):
+    """Run the caries/fillings pipeline on one uploaded image.
+
+    Models:
+      1  YOLO model1.pt  — Caries + Missing (from caries perspective)
+      2  YOLO model2.pt  — Fillings
+      3  Roboflow API    — Caries confirmation
+
+    TeethDetector is NOT called here. Crown/missing detection is a separate
+    mode selected by the user via the analysis_mode toggle.
+
+    Returns a dict with base64-encoded annotated composite, per-class counts,
+    original bytes, and the annotated cv2 image (for optional disk storage).
     """
     raw_bytes = file_storage.read()
     file_bytes = np.frombuffer(raw_bytes, np.uint8)
@@ -468,8 +667,7 @@ def predict_caries(file_storage):
     if img is None:
         raise ValueError("Could not decode uploaded image")
 
-    # Cap image dimensions before inference — reduces memory and processing time
-    # for very large photos without affecting detection quality (YOLO rescales anyway).
+    # Cap image dimensions — reduces memory without affecting detection quality
     _MAX_DIM = 1920
     h, w = img.shape[:2]
     if max(h, w) > _MAX_DIM:
@@ -481,18 +679,16 @@ def predict_caries(file_storage):
 
     # Model 1 — Caries + Missing
     r1 = models["model1"].predict(source=img, conf=0.25, imgsz=1024, verbose=False)
-    img1, m1_caries, m1_missing = _annotate_model1(img.copy(), r1[0])
 
     # Model 2 — Filling detection (ignores caries class)
     r2 = models["model2"].predict(source=img, conf=0.50, imgsz=1280, verbose=False)
-    img2, m2_fillings = _annotate_model2(img.copy(), r2[0])
 
     # Model 3 — Caries confirmation via Roboflow API
-    img3, m3_count, m3_preds = _run_roboflow_caries(img)
+    _img3, m3_count, m3_preds = _run_roboflow_caries(img)
 
-    # Build composite image — NMS merges overlapping caries from Model 1 + Roboflow
-    img_composite, c_caries, c_missing, c_fillings = _build_composite_image(
-        img.copy(), r1[0], m3_preds, r2[0]
+    # Build composite — no crown_dets, no conflict resolution needed
+    img_composite, c_caries, c_missing, c_fillings, c_crowns = _build_composite_image(
+        img.copy(), r1[0], m3_preds, r2[0], crown_dets=[]
     )
 
     result_label = f"Caries: {c_caries}, Missing: {c_missing}, Fillings: {c_fillings}"
@@ -502,43 +698,180 @@ def predict_caries(file_storage):
         "result_label": result_label,
         "confidence": None,
         "img_composite_b64": _encode_img(img_composite),
-        "c_caries": c_caries,
-        "c_missing": c_missing,
+        "c_caries":   c_caries,
+        "c_missing":  c_missing,
         "c_fillings": c_fillings,
+        "c_crowns":   0,
         # For disk storage (used by route when user is a patient)
-        "original_bytes": raw_bytes,
+        "original_bytes":    raw_bytes,
         "img_composite_cv2": img_composite,
     }
 
 
-def save_caries_images(prediction_id, original_bytes, img_composite):
-    """Save original + composite annotated image to disk and update the Prediction record.
+def predict_crown_missing_batch(raw_bytes_list: list) -> list:
+    """Run the crown/missing pipeline on a batch of pre-read image byte strings.
+
+    Decodes all images, runs TeethDetector in consensus mode (all angles at once),
+    then builds an annotated composite per image using _build_teeth_detector_image().
+
+    Parameters
+    ----------
+    raw_bytes_list : list of bytes objects, one per angle (in order)
+
+    Returns list of per-angle result dicts, parallel to raw_bytes_list.
+    Angles that fail to decode are returned as None in the list.
+    """
+    imgs_bgr = []
+    for raw in raw_bytes_list:
+        arr = np.frombuffer(raw, np.uint8)
+        img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+        if img is not None:
+            _MAX_DIM = 1920
+            h, w = img.shape[:2]
+            if max(h, w) > _MAX_DIM:
+                scale = _MAX_DIM / max(h, w)
+                img = cv2.resize(img, (int(w * scale), int(h * scale)),
+                                 interpolation=cv2.INTER_AREA)
+        imgs_bgr.append(img)
+
+    valid_imgs = [im for im in imgs_bgr if im is not None]
+    if valid_imgs:
+        per_img_dets = run_crown_missing_batch(valid_imgs)
+    else:
+        return [None] * len(raw_bytes_list)
+
+    # Map valid-image detections back to original slots (including None slots)
+    det_iter = iter(per_img_dets)
+    results = []
+    for raw, img in zip(raw_bytes_list, imgs_bgr):
+        if img is None:
+            results.append(None)
+            continue
+        crown_dets = next(det_iter)
+        img_composite, c_caries, c_missing, c_fillings, c_crowns = _build_teeth_detector_image(
+            img.copy(), crown_dets
+        )
+        result_label = f"Missing: {c_missing}, Crowns: {c_crowns}"
+        results.append({
+            "service_type": "crown_missing",
+            "result_label": result_label,
+            "confidence": None,
+            "img_composite_b64": _encode_img(img_composite),
+            "c_caries":   0,
+            "c_missing":  c_missing,
+            "c_fillings": 0,
+            "c_crowns":   c_crowns,
+            "original_bytes":    raw,
+            "img_composite_cv2": img_composite,
+        })
+    return results
+
+
+def compute_crown_missing_vote(results: list) -> dict:
+    """Majority-vote summary for crown/missing mode.
+
+    An angle is positive when it detected at least one missing tooth or crown.
+    Majority = positive_count >= ceil(total / 2).
+    """
+    total = len(results)
+    positive_count = sum(
+        1 for r in results
+        if r.get("c_missing", 0) > 0 or r.get("c_crowns", 0) > 0
+    )
+    majority = positive_count >= math.ceil(total / 2)
+    verdict = "Crown/Missing Found" if majority else "All Clear"
+    return {
+        "majority_verdict":  verdict,
+        "positive_count":    positive_count,
+        "total_count":       total,
+        "c_caries_total":    0,
+        "c_missing_total":   sum(r.get("c_missing", 0) for r in results),
+        "c_fillings_total":  0,
+        "result_label":      f"Majority: {verdict} ({positive_count}/{total})",
+    }
+
+
+def compute_majority_vote(results: list) -> dict:
+    """Compute majority-vote summary across per-angle predict_caries results.
+
+    Verdict logic:
+      • "Caries Detected"  — majority of angles have c_caries > 0
+      • "All Clear"        — no active caries found
+    Missing teeth and crowns are structural/restorative findings and do NOT
+    trigger a "Caries Detected" verdict on their own.
+
+    Majority = caries_positive_count >= ceil(total / 2).
+    """
+    total = len(results)
+    # Only active caries contribute to the positive verdict.
+    # Missing teeth detected by the crown/missing specialist model are a separate
+    # structural finding — they must not be conflated with active decay.
+    positive_count = sum(1 for r in results if r.get("c_caries", 0) > 0)
+    majority = positive_count >= math.ceil(total / 2)
+    verdict = "Caries Detected" if majority else "All Clear"
+    return {
+        "majority_verdict": verdict,
+        "positive_count": positive_count,
+        "total_count": total,
+        "c_caries_total": sum(r.get("c_caries", 0) for r in results),
+        "c_missing_total": sum(r.get("c_missing", 0) for r in results),
+        "c_fillings_total": sum(r.get("c_fillings", 0) for r in results),
+        "result_label": f"Majority: {verdict} ({positive_count}/{total})",
+    }
+
+
+# Column names for each angle index (1-based) — mirrors the Prediction model
+_ORIG_COLS = {
+    1: "original_image",
+    2: "original_image_2",
+    3: "original_image_3",
+    4: "original_image_4",
+    5: "original_image_5",
+}
+_RESULT_COLS = {
+    1: "result_image_1",
+    2: "result_image_2",
+    3: "result_image_3",
+    4: "result_image_4",
+    5: "result_image_5",
+}
+
+
+def save_caries_images(prediction_id, angle_data: list):
+    """Save original + composite images for each uploaded angle and update the DB record.
 
     Path: uploads/caries/{prediction_id}/
-    Files: original.jpg, result_composite.jpg
+    Files: original_1.jpg … original_N.jpg, result_1.jpg … result_N.jpg
 
+    angle_data: list of (original_bytes, composite_cv2) tuples, one per angle (1-based index).
     Errors are logged but never propagate — the textual prediction is already saved.
     """
     from flask import current_app
     try:
-        upload_dir = os.path.join(current_app.root_path, "..", "uploads", "caries", str(prediction_id))
+        upload_dir = os.path.join(
+            current_app.root_path, "..", "uploads", "caries", str(prediction_id)
+        )
         os.makedirs(upload_dir, exist_ok=True)
 
-        # Save original
-        orig_path = os.path.join(upload_dir, "original.jpg")
-        with open(orig_path, "wb") as f:
-            f.write(original_bytes)
-
-        # Save composite annotated result
-        cv2.imwrite(os.path.join(upload_dir, "result_composite.jpg"), img_composite)
-
-        # Update DB record with relative filenames
         record = Prediction.query.get(prediction_id)
+
+        for idx, (original_bytes, img_composite) in enumerate(angle_data, start=1):
+            orig_filename = f"original_{idx}.jpg"
+            result_filename = f"result_{idx}.jpg"
+
+            # Write files
+            with open(os.path.join(upload_dir, orig_filename), "wb") as f:
+                f.write(original_bytes)
+            cv2.imwrite(os.path.join(upload_dir, result_filename), img_composite)
+
+            # Update DB columns
+            if record:
+                setattr(record, _ORIG_COLS[idx], orig_filename)
+                setattr(record, _RESULT_COLS[idx], result_filename)
+
         if record:
-            record.original_image = "original.jpg"
-            record.result_image_1 = "result_composite.jpg"
             db.session.commit()
-            _log.info("Caries images saved for prediction %d", prediction_id)
+            _log.info("Caries images saved for prediction %d (%d angles)", prediction_id, len(angle_data))
 
     except OSError as exc:
         _log.error("Failed to save caries images for prediction %d: %s", prediction_id, exc)

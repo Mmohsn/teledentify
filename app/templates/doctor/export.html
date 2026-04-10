@@ -200,7 +200,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">📤 {{ _('Export Patient Data') }}</h1>
+            <h1 class="admin-page-title"><i class="fa-solid fa-file-export" aria-hidden="true"></i> {{ _('Export Patient Data') }}</h1>
             <p class="admin-page-sub">{{ _('Download structured data files for your assigned patients only') }}</p>
         </div>
         <a href="{{ url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
@@ -213,7 +213,7 @@
         {# ── Patients ──────────────────────────────────────────── #}
         <div class="export-card">
             <div class="export-card-header">
-                <div class="export-card-icon">👤</div>
+                <div class="export-card-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
                 <div class="export-card-header-text">
                     <h3>{{ _('Patients') }}</h3>
                     <p>CSV · demographics</p>
@@ -246,7 +246,7 @@
         {# ── AI Predictions (anxiety & behavior) ───────────────── #}
         <div class="export-card">
             <div class="export-card-header export-card-header--blue">
-                <div class="export-card-icon">🤖</div>
+                <div class="export-card-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
                 <div class="export-card-header-text">
                     <h3>{{ _('AI Predictions') }}</h3>
                     <p>CSV · anxiety &amp; behavior</p>
@@ -276,7 +276,7 @@
         {# ── Caries Detection ──────────────────────────────────── #}
         <div class="export-card">
             <div class="export-card-header export-card-header--amber">
-                <div class="export-card-icon">🦷</div>
+                <div class="export-card-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></div>
                 <div class="export-card-header-text">
                     <h3>{{ _('Caries Detection') }}</h3>
                     <p>CSV + ZIP · results &amp; images</p>
@@ -309,7 +309,7 @@
         {# ── Medical Records ───────────────────────────────────── #}
         <div class="export-card">
             <div class="export-card-header export-card-header--teal">
-                <div class="export-card-icon">📁</div>
+                <div class="export-card-icon"><i class="fa-regular fa-folder" aria-hidden="true"></i></div>
                 <div class="export-card-header-text">
                     <h3>{{ _('Medical Records') }}</h3>
                     <p>CSV · visit records</p>
@@ -341,7 +341,7 @@
         {# ── Research Dataset ──────────────────────────────────── #}
         <div class="export-card">
             <div class="export-card-header export-card-header--violet">
-                <div class="export-card-icon">🔬</div>
+                <div class="export-card-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></div>
                 <div class="export-card-header-text">
                     <h3>{{ _('Research Dataset') }}</h3>
                     <p>CSV · merged flat table</p>

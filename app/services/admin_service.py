@@ -376,14 +376,14 @@ def export_predictions_csv():
 
 
 def export_caries_csv():
-    """Generator: streams caries predictions with a JOIN on users to avoid N+1."""
+    """Generator: streams caries and crown/missing predictions with a JOIN on users to avoid N+1."""
     from sqlalchemy.orm import aliased
     PatientUser = aliased(User, name="pu")
     yield b"\xef\xbb\xbf"
-    yield _csv_row("id", "user_id", "username", "result_label", "created_at", "has_image")
+    yield _csv_row("id", "user_id", "username", "service_type", "result_label", "created_at", "has_image")
     q = (
         db.session.query(Prediction, PatientUser.username)
-        .filter(Prediction.service_type == "caries")
+        .filter(Prediction.service_type.in_(("caries", "crown_missing")))
         .outerjoin(PatientUser, Prediction.user_id == PatientUser.id)
         .order_by(Prediction.created_at.desc())
         .yield_per(500)
@@ -391,7 +391,7 @@ def export_caries_csv():
     for p, username in q:
         yield _csv_row(
             p.id, p.user_id, _csv_safe(username or ""),
-            _csv_safe(p.result_label), p.created_at,
+            p.service_type, _csv_safe(p.result_label), p.created_at,
             "Yes" if p.original_image else "No",
         )
 

@@ -219,10 +219,22 @@
 }
 
 .stat-icon {
-    font-size: 2.2rem;
-    line-height: 1;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
     flex-shrink: 0;
+    background: rgba(61, 115, 92, 0.10);
+    color: #3D735C;
 }
+
+.stat-card--patients    .stat-icon { background: rgba(61, 115, 92, 0.10);  color: #3D735C; }
+.stat-card--doctors     .stat-icon { background: rgba(74, 138, 110, 0.10); color: #4a8a6e; }
+.stat-card--pending     .stat-icon { background: rgba(232, 162, 42, 0.12); color: #c47e00; }
+.stat-card--predictions .stat-icon { background: rgba(45, 130, 183, 0.10); color: #2d82b7; }
 
 .stat-info {
     display: flex;
@@ -338,7 +350,18 @@
     box-shadow: 0 6px 18px rgba(61, 115, 92, 0.14);
 }
 
-.export-icon { font-size: 1.6rem; }
+.export-icon {
+    font-size: 1.35rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(61, 115, 92, 0.09);
+    color: #3D735C;
+    flex-shrink: 0;
+}
 
 .export-label {
     font-size: 0.95rem;
@@ -408,7 +431,7 @@
     gap: 0.5rem;
 }
 
-.doctor-avatar { font-size: 1.1rem; }
+.doctor-avatar { font-size: 1.05rem; color: #3D735C; }
 
 .td-email { color: #555; }
 
@@ -474,8 +497,10 @@
 }
 
 .admin-empty-icon {
-    font-size: 3rem;
+    font-size: 2.8rem;
     margin-bottom: 1rem;
+    color: #b2d7c7;
+    display: block;
 }
 
 .admin-empty h3 {
@@ -1753,11 +1778,12 @@ dialog.reset-modal::backdrop {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e8f0ec, #c8e6c9);
+    background: linear-gradient(135deg, #dceee6, #c8e6c9);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    color: #3D735C;
     flex-shrink: 0;
 }
 .req-card-avatar--dim { background: #f5f5f5; filter: grayscale(1); }
@@ -1890,7 +1916,9 @@ dialog.reset-modal::backdrop {
     border-color: #ffe082;
 }
 
-.patient-notif-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .05rem; }
+.patient-notif-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .05rem; display: flex; align-items: center; }
+.patient-notif--approved .patient-notif-icon { color: #2e7d32; }
+.patient-notif--rejected .patient-notif-icon { color: #b71c1c; }
 .patient-notif-body { font-size: .88rem; color: #333; line-height: 1.5; }
 .patient-notif-body strong { display: block; margin-bottom: .2rem; font-size: .92rem; }
 
@@ -1909,11 +1937,12 @@ dialog.reset-modal::backdrop {
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: #c8e6c9;
+    background: linear-gradient(135deg, #b2d7c7, #c8e6c9);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 1.6rem;
+    color: #2a5c47;
     flex-shrink: 0;
     overflow: hidden;
     border: 3px solid #fff;
@@ -1965,11 +1994,12 @@ dialog.reset-modal::backdrop {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: #c8e6c9;
+    background: linear-gradient(135deg, #b2d7c7, #c8e6c9);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+    color: #2a5c47;
     flex-shrink: 0;
     overflow: hidden;
     border: 3px solid #fff;

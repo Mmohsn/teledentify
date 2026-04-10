@@ -2,44 +2,44 @@
 {% if request.blueprint == 'admin' %}
     <a href="{{ url_for('admin.patient_profile', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
-        👤 {{ _('Profile') }}
+        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('Profile') }}
     </a>
     <a href="{{ url_for('admin.patient_medical', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'medical' %} admin-tab--active{% endif %}">
-        🏥 {{ _('Medical History') }}
+        <i class="fa-solid fa-hospital" aria-hidden="true"></i> {{ _('Medical History') }}
     </a>
     <a href="{{ url_for('admin.patient_dental', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'dental' %} admin-tab--active{% endif %}">
-        📋 {{ _('Dental History') }}
+        <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Dental History') }}
     </a>
     <a href="{{ url_for('admin.patient_predictions', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'ai' %} admin-tab--active{% endif %}">
-        🤖 {{ _('AI Predictions') }}
+        <i class="fa-solid fa-brain" aria-hidden="true"></i> {{ _('AI Predictions') }}
     </a>
     <a href="{{ url_for('admin.patient_records', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'records' %} admin-tab--active{% endif %}">
-        📁 {{ _('Medical Records') }}
+        <i class="fa-regular fa-folder" aria-hidden="true"></i> {{ _('Medical Records') }}
     </a>
 {% else %}
     <a href="{{ url_for('doctor.patient_profile', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
-        👤 {{ _('Profile') }}
+        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('Profile') }}
     </a>
     <a href="{{ url_for('medical.doctor_view', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'medical' %} admin-tab--active{% endif %}">
-        🏥 {{ _('Medical History') }}
+        <i class="fa-solid fa-hospital" aria-hidden="true"></i> {{ _('Medical History') }}
     </a>
     <a href="{{ url_for('medical.doctor_dental_history', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'dental' %} admin-tab--active{% endif %}">
-        📋 {{ _('Dental History') }}
+        <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Dental History') }}
     </a>
     <a href="{{ url_for('ai.doctor_patient_predictions', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'ai' %} admin-tab--active{% endif %}">
-        🤖 {{ _('AI Predictions') }}
+        <i class="fa-solid fa-brain" aria-hidden="true"></i> {{ _('AI Predictions') }}
     </a>
     <a href="{{ url_for('doctor.medical_records', patient_id=patient.id) }}"
        class="admin-tab{% if active_tab == 'records' %} admin-tab--active{% endif %}">
-        📁 {{ _('Medical Records') }}
+        <i class="fa-regular fa-folder" aria-hidden="true"></i> {{ _('Medical Records') }}
     </a>
 {% endif %}
 </nav>

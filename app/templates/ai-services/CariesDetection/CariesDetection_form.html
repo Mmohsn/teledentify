@@ -10,68 +10,346 @@
 
 {% block content %}
 
-{# ════════════ HERO / UPLOAD SECTION ════════════ #}
+{# ════════════ HERO SECTION ════════════ #}
 <section class="caries-hero">
     <div class="caries-hero-inner">
         <div class="caries-hero-text">
             <span class="caries-badge">{{ _('AI-Powered') }}</span>
-            <h1>{{ _('Caries Detection') }}</h1>
-            <p>{{ _('Upload a dental photo and our AI will analyze it using three specialized models to detect caries, missing teeth, and fillings.') }}</p>
+            <h1>{{ _('Multi-Angle Caries Detection') }}</h1>
+            <p>{{ _('Upload photos from 5 dental angles. Our AI analyzes each image independently and uses majority voting to deliver a confident, accurate diagnosis.') }}</p>
             <div class="caries-features">
                 <div class="caries-feature">
                     <span class="caries-feature-icon">
-                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
                     </span>
                     <span>{{ _('Caries Detection') }}</span>
                 </div>
                 <div class="caries-feature">
                     <span class="caries-feature-icon">
-                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
                     </span>
                     <span>{{ _('Missing Teeth') }}</span>
                 </div>
                 <div class="caries-feature">
                     <span class="caries-feature-icon">
-                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg>
                     </span>
                     <span>{{ _('Filling Detection') }}</span>
                 </div>
+                <div class="caries-feature">
+                    <span class="caries-feature-icon">
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>{{ _('Majority Voting') }}</span>
+                </div>
+            </div>
+            <div class="caries-hero-steps">
+                <div class="caries-step-item">
+                    <span class="caries-step-num">1</span>
+                    <span>{{ _('Upload 3–5 angle photos') }}</span>
+                </div>
+                <div class="caries-step-arrow">→</div>
+                <div class="caries-step-item">
+                    <span class="caries-step-num">2</span>
+                    <span>{{ _('AI analyzes each photo') }}</span>
+                </div>
+                <div class="caries-step-arrow">→</div>
+                <div class="caries-step-item">
+                    <span class="caries-step-num">3</span>
+                    <span>{{ _('Majority vote verdict') }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="caries-hero-visual">
+            <div class="caries-hero-visual-inner">
+                <div class="chv-icon-ring">
+                    <svg width="80" height="80" fill="none" viewBox="0 0 80 80">
+                        <circle cx="40" cy="40" r="36" stroke="#B2D7C7" stroke-width="2" stroke-dasharray="6 4"/>
+                        <circle cx="40" cy="40" r="28" fill="#eaf5f0"/>
+                        <path d="M26 42c0-8 4-14 14-14s14 6 14 14" stroke="#3D735C" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="30" y="42" width="6" height="8" rx="1.5" fill="#3D735C" opacity=".7"/>
+                        <rect x="37" y="42" width="6" height="8" rx="1.5" fill="#3D735C"/>
+                        <rect x="44" y="42" width="6" height="8" rx="1.5" fill="#3D735C" opacity=".7"/>
+                    </svg>
+                </div>
+                <p class="chv-label">{{ _('5 Angles · 3 Models · 1 Verdict') }}</p>
+                <div class="chv-dots">
+                    <span class="chv-dot chv-dot--active"></span>
+                    <span class="chv-dot chv-dot--active"></span>
+                    <span class="chv-dot chv-dot--active"></span>
+                    <span class="chv-dot"></span>
+                    <span class="chv-dot"></span>
+                </div>
+                <p class="chv-hint">{{ _('Minimum 3 of 5 angles required') }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ════════════ UPLOAD WORKSPACE ════════════ #}
+<section class="caries-workspace-section">
+    <div class="caries-workspace-inner">
+
+        <div class="caries-workspace-header">
+            <h2>{{ _('Upload Dental Photos') }}</h2>
+            <p>{{ _('Upload photos from each angle below. At least 3 are required for analysis.') }}</p>
+        </div>
+
+        {# ── Upload progress tracker ── #}
+        <div class="upload-progress-bar" id="uploadProgressBar">
+            <div class="upb-left">
+                <span class="upb-count" id="upbCount">0</span><span class="upb-total">/5</span>
+                <span class="upb-label" id="upbLabel">{{ _('angles uploaded') }}</span>
+            </div>
+            <div class="upb-track">
+                <div class="upb-fill" id="upbFill" style="width:0%"></div>
+            </div>
+            <div class="upb-right">
+                <span class="upb-hint" id="upbHint">{{ _('Upload at least 3 to analyze') }}</span>
             </div>
         </div>
 
-        <div class="caries-hero-upload">
-            <form class="caries-upload-form" id="cariesForm" action="{{ url_for('ai.caries_form') }}" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-                <div class="caries-dropzone" id="uploadZone">
-                    <div class="caries-dropzone-idle" id="dropzoneIdle">
-                        <div class="caries-dropzone-icon">
-                            <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="#3D735C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.25 16.5a4.5 4.5 0 00-1.41-8.775 5.25 5.25 0 10-9.94 2.1A3.75 3.75 0 009 18h9.75" stroke="#3D735C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <span class="caries-dropzone-title">{{ _('Drop your dental image here') }}</span>
-                        <span class="caries-dropzone-sub">{{ _('or click to browse') }}</span>
-                        <span class="caries-dropzone-hint">{{ _('JPG or PNG, max 10 MB') }}</span>
-                    </div>
-                    <div class="caries-dropzone-preview" id="dropzonePreview">
-                        <img id="previewImg" alt="Preview">
-                        <div class="caries-preview-info">
-                            <span class="caries-preview-name" id="previewName"></span>
-                            <span class="caries-preview-size" id="previewSize"></span>
-                            <button type="button" class="caries-preview-change" id="changeBtn">{{ _('Change image') }}</button>
-                        </div>
-                    </div>
-                    <input type="file" name="image" id="caries-image" accept="image/jpeg,image/png" required>
-                </div>
-
-                <div class="caries-form-footer">
-                    <div class="g-recaptcha" data-sitekey="{{ SITE_KEY }}"></div>
-                    <button type="submit" class="caries-submit-btn" id="submitBtn">
-                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                        {{ _('Analyze Image') }}
-                    </button>
-                </div>
-            </form>
+        {# ── Analysis Mode Toggle ── #}
+        <div class="analysis-mode-toggle">
+            <p class="amt-label">{{ _('What are you scanning for?') }}</p>
+            <div class="amt-pills" role="group" aria-label="{{ _('Analysis mode') }}">
+                <button type="button" class="amt-pill amt-pill--active" id="pillCaries" data-mode="caries">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 13c.5-3 7.5-3 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="9" cy="10" r="1" fill="currentColor"/>
+                        <circle cx="15" cy="10" r="1" fill="currentColor"/>
+                    </svg>
+                    {{ _('Caries & Fillings') }}
+                </button>
+                <button type="button" class="amt-pill" id="pillCrown" data-mode="crown_missing">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+                        <path d="M5 17l2-7 3 4 2-6 2 6 3-4 2 7H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    {{ _('Crown & Missing') }}
+                </button>
+            </div>
+            <p class="amt-hint" id="amtHint">{{ _('Detects active decay and fillings across all angles') }}</p>
         </div>
+
+        <form class="caries-upload-form" id="cariesForm" action="{{ url_for('ai.caries_form') }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="analysis_mode" id="analysisModeInput" value="caries">
+
+            {# ── 5-Panel Grid (3 + 2) ── #}
+            <div class="angle-grid">
+
+                {# Panel 1: Front #}
+                <div class="angle-card" id="angleCard1" data-angle="1">
+                    <div class="angle-card__header">
+                        <span class="angle-card__badge">01</span>
+                        <span class="angle-card__name">{{ _('Front View') }}</span>
+                        <span class="angle-card__status-dot" id="statusDot1"></span>
+                    </div>
+                    <div class="angle-card__zone" id="zone1">
+                        <div class="angle-card__idle" id="idle1">
+                            <div class="angle-card__guide">
+                                {# SVG: front teeth silhouette #}
+                                <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+                                    <rect x="6"  y="20" width="8"  height="20" rx="2" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.5"/>
+                                    <rect x="15" y="16" width="9"  height="24" rx="2" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.5"/>
+                                    <rect x="25" y="14" width="8"  height="26" rx="2" fill="#dceee8" stroke="#3D735C" stroke-width="1.5"/>
+                                    <rect x="34" y="14" width="8"  height="26" rx="2" fill="#dceee8" stroke="#3D735C" stroke-width="1.5"/>
+                                    <rect x="43" y="16" width="9"  height="24" rx="2" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.5"/>
+                                    <rect x="53" y="20" width="8"  height="20" rx="2" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.5"/>
+                                    <path d="M4 20 Q32 10 60 20" stroke="#3D735C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="angle-card__idle-title">{{ _('Front View') }}</span>
+                            <span class="angle-card__idle-sub">{{ _('Drop photo or click') }}</span>
+                        </div>
+                        <div class="angle-card__preview" id="preview1" style="display:none;">
+                            <div class="angle-card__preview-img-wrap">
+                                <img id="previewImg1" alt="Front preview">
+                                <span class="angle-card__check">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="angle-card__preview-info">
+                                <span class="angle-card__preview-name" id="previewName1"></span>
+                                <button type="button" class="angle-card__change-btn" data-angle="1">{{ _('Change') }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" name="angle_1" id="fileInput1" accept="image/jpeg,image/png">
+                </div>
+
+                {# Panel 2: Right Side #}
+                <div class="angle-card" id="angleCard2" data-angle="2">
+                    <div class="angle-card__header">
+                        <span class="angle-card__badge">02</span>
+                        <span class="angle-card__name">{{ _('Right Side') }}</span>
+                        <span class="angle-card__status-dot" id="statusDot2"></span>
+                    </div>
+                    <div class="angle-card__zone" id="zone2">
+                        <div class="angle-card__idle" id="idle2">
+                            <div class="angle-card__guide">
+                                {# SVG: right side profile #}
+                                <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+                                    <path d="M8 38 Q8 20 16 18 Q24 16 28 20 Q30 22 30 26 L30 38" stroke="#3D735C" stroke-width="1.5" fill="#eaf5f0"/>
+                                    <rect x="8"  y="26" width="7" height="12" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="16" y="22" width="7" height="16" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="24" y="20" width="7" height="18" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <path d="M36 18 Q44 16 52 20 Q56 22 56 28 Q56 34 52 36 Q44 38 36 38 L36 18Z" stroke="#3D735C" stroke-width="1.5" fill="#f4faf7" stroke-linejoin="round"/>
+                                    <ellipse cx="48" cy="27" rx="5" ry="6" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                </svg>
+                            </div>
+                            <span class="angle-card__idle-title">{{ _('Right Side') }}</span>
+                            <span class="angle-card__idle-sub">{{ _('Drop photo or click') }}</span>
+                        </div>
+                        <div class="angle-card__preview" id="preview2" style="display:none;">
+                            <div class="angle-card__preview-img-wrap">
+                                <img id="previewImg2" alt="Right side preview">
+                                <span class="angle-card__check">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="angle-card__preview-info">
+                                <span class="angle-card__preview-name" id="previewName2"></span>
+                                <button type="button" class="angle-card__change-btn" data-angle="2">{{ _('Change') }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" name="angle_2" id="fileInput2" accept="image/jpeg,image/png">
+                </div>
+
+                {# Panel 3: Left Side #}
+                <div class="angle-card" id="angleCard3" data-angle="3">
+                    <div class="angle-card__header">
+                        <span class="angle-card__badge">03</span>
+                        <span class="angle-card__name">{{ _('Left Side') }}</span>
+                        <span class="angle-card__status-dot" id="statusDot3"></span>
+                    </div>
+                    <div class="angle-card__zone" id="zone3">
+                        <div class="angle-card__idle" id="idle3">
+                            <div class="angle-card__guide">
+                                {# SVG: left side (mirrored) #}
+                                <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+                                    <path d="M56 38 Q56 20 48 18 Q40 16 36 20 Q34 22 34 26 L34 38" stroke="#3D735C" stroke-width="1.5" fill="#eaf5f0"/>
+                                    <rect x="49" y="26" width="7" height="12" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="41" y="22" width="7" height="16" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="33" y="20" width="7" height="18" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <path d="M28 18 Q20 16 12 20 Q8 22 8 28 Q8 34 12 36 Q20 38 28 38 L28 18Z" stroke="#3D735C" stroke-width="1.5" fill="#f4faf7" stroke-linejoin="round"/>
+                                    <ellipse cx="16" cy="27" rx="5" ry="6" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                </svg>
+                            </div>
+                            <span class="angle-card__idle-title">{{ _('Left Side') }}</span>
+                            <span class="angle-card__idle-sub">{{ _('Drop photo or click') }}</span>
+                        </div>
+                        <div class="angle-card__preview" id="preview3" style="display:none;">
+                            <div class="angle-card__preview-img-wrap">
+                                <img id="previewImg3" alt="Left side preview">
+                                <span class="angle-card__check">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="angle-card__preview-info">
+                                <span class="angle-card__preview-name" id="previewName3"></span>
+                                <button type="button" class="angle-card__change-btn" data-angle="3">{{ _('Change') }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" name="angle_3" id="fileInput3" accept="image/jpeg,image/png">
+                </div>
+
+                {# Panel 4: Upper Occlusal — row 2, centered via CSS #}
+                <div class="angle-card angle-card--row2" id="angleCard4" data-angle="4">
+                    <div class="angle-card__header">
+                        <span class="angle-card__badge">04</span>
+                        <span class="angle-card__name">{{ _('Upper Occlusal') }}</span>
+                        <span class="angle-card__status-dot" id="statusDot4"></span>
+                    </div>
+                    <div class="angle-card__zone" id="zone4">
+                        <div class="angle-card__idle" id="idle4">
+                            <div class="angle-card__guide">
+                                {# SVG: upper arch (horseshoe) #}
+                                <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+                                    <path d="M10 42 Q8 20 18 12 Q26 6 32 6 Q38 6 46 12 Q56 20 54 42" stroke="#3D735C" stroke-width="1.5" fill="#eaf5f0" stroke-linecap="round"/>
+                                    <rect x="10" y="32" width="7"  height="10" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="18" y="20" width="8"  height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="27" y="16" width="10" height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="38" y="20" width="8"  height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="47" y="32" width="7"  height="10" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                </svg>
+                            </div>
+                            <span class="angle-card__idle-title">{{ _('Upper Occlusal') }}</span>
+                            <span class="angle-card__idle-sub">{{ _('Drop photo or click') }}</span>
+                        </div>
+                        <div class="angle-card__preview" id="preview4" style="display:none;">
+                            <div class="angle-card__preview-img-wrap">
+                                <img id="previewImg4" alt="Upper occlusal preview">
+                                <span class="angle-card__check">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="angle-card__preview-info">
+                                <span class="angle-card__preview-name" id="previewName4"></span>
+                                <button type="button" class="angle-card__change-btn" data-angle="4">{{ _('Change') }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" name="angle_4" id="fileInput4" accept="image/jpeg,image/png">
+                </div>
+
+                {# Panel 5: Lower Occlusal #}
+                <div class="angle-card angle-card--row2" id="angleCard5" data-angle="5">
+                    <div class="angle-card__header">
+                        <span class="angle-card__badge">05</span>
+                        <span class="angle-card__name">{{ _('Lower Occlusal') }}</span>
+                        <span class="angle-card__status-dot" id="statusDot5"></span>
+                    </div>
+                    <div class="angle-card__zone" id="zone5">
+                        <div class="angle-card__idle" id="idle5">
+                            <div class="angle-card__guide">
+                                {# SVG: lower arch (inverted horseshoe) #}
+                                <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+                                    <path d="M10 6 Q8 28 18 36 Q26 42 32 42 Q38 42 46 36 Q56 28 54 6" stroke="#3D735C" stroke-width="1.5" fill="#eaf5f0" stroke-linecap="round"/>
+                                    <rect x="10" y="6"  width="7"  height="10" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="18" y="14" width="8"  height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="27" y="18" width="10" height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="38" y="14" width="8"  height="14" rx="1.5" fill="#dceee8" stroke="#3D735C" stroke-width="1.2"/>
+                                    <rect x="47" y="6"  width="7"  height="10" rx="1.5" fill="#B2D7C7" stroke="#3D735C" stroke-width="1.2"/>
+                                </svg>
+                            </div>
+                            <span class="angle-card__idle-title">{{ _('Lower Occlusal') }}</span>
+                            <span class="angle-card__idle-sub">{{ _('Drop photo or click') }}</span>
+                        </div>
+                        <div class="angle-card__preview" id="preview5" style="display:none;">
+                            <div class="angle-card__preview-img-wrap">
+                                <img id="previewImg5" alt="Lower occlusal preview">
+                                <span class="angle-card__check">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="angle-card__preview-info">
+                                <span class="angle-card__preview-name" id="previewName5"></span>
+                                <button type="button" class="angle-card__change-btn" data-angle="5">{{ _('Change') }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" name="angle_5" id="fileInput5" accept="image/jpeg,image/png">
+                </div>
+
+            </div>{# /angle-grid #}
+
+            {# ── Form footer ── #}
+            <div class="caries-form-footer">
+                <div class="g-recaptcha" data-sitekey="{{ SITE_KEY }}"></div>
+                <button type="submit" class="caries-submit-btn" id="submitBtn" disabled>
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span id="submitBtnText">{{ _('Upload 3 angles to analyze') }}</span>
+                </button>
+                <p class="caries-footer-note">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    {{ _('Analysis may take 15–30 seconds depending on image quality') }}
+                </p>
+            </div>
+        </form>
     </div>
 </section>
 
@@ -80,21 +358,19 @@
     <div class="caries-instructions-header">
         <span class="caries-badge caries-badge--light">{{ _('Guidelines') }}</span>
         <h2>{{ _('Photo Instructions') }}</h2>
-        <p>{{ _('Follow these simple guidelines to capture clear dental photos for accurate assessment.') }}</p>
+        <p>{{ _('Follow these guidelines to capture clear dental photos for accurate assessment.') }}</p>
     </div>
 
     <div class="caries-instructions-grid">
 
-        {# ── Instruction 1 ─────────────────── #}
         <div class="ci-card">
             <div class="ci-card-num">01</div>
             <div class="ci-card-body">
                 <h3>{{ _('Front Dental Photography') }}</h3>
                 <ul>
                     <li>{{ _('Have the child sit on a stable chair in an upright position, with the head level and not tilted.') }}</li>
-                    <li>{{ _('Ask the child to pull the cheeks outward with their fingers from both sides if they can, or a parent or sibling may assist by gently pulling the cheeks with their fingers or any clean tool so that the front teeth appear clearly, as shown in the image.') }}</li>
-                    <li>{{ _('It is preferable for the person taking the photo to sit directly in front of the child at the same level.') }}</li>
-                    <li>{{ _('The phone camera lens should be aligned with the child\'s mouth and positioned at a distance of 10 to 15 cm.') }}</li>
+                    <li>{{ _('Ask the child to pull the cheeks outward with their fingers from both sides if they can, or a parent or sibling may assist.') }}</li>
+                    <li>{{ _('The phone camera lens should be aligned with the child\'s mouth at a distance of 10 to 15 cm.') }}</li>
                 </ul>
             </div>
             <div class="ci-card-images">
@@ -103,17 +379,14 @@
             </div>
         </div>
 
-        {# ── Instruction 2 ─────────────────── #}
         <div class="ci-card">
             <div class="ci-card-num">02</div>
             <div class="ci-card-body">
                 <h3>{{ _('Side Dental Photography') }}</h3>
                 <ul>
-                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
-                    <li>{{ _('Ask the child to tilt their head toward the side that needs to be photographed, then pull the cheek on that side using their fingers if they can.') }}</li>
-                    <li>{{ _('A parent or sibling may help by pulling the cheek with their fingers or using a clean tool so the side teeth appear clearly, as shown in the images.') }}</li>
-                    <li>{{ _('The person taking the photo should sit directly in front of the child at the same level.') }}</li>
-                    <li>{{ _('The phone camera lens should be aligned with the tilted head and positioned at a distance of 10 to 15 cm.') }}</li>
+                    <li>{{ _('Ask the child to tilt their head toward the side that needs to be photographed, then pull the cheek on that side.') }}</li>
+                    <li>{{ _('A parent or sibling may help so the side teeth appear clearly.') }}</li>
+                    <li>{{ _('Take one photo for the right side and one for the left side.') }}</li>
                 </ul>
             </div>
             <div class="ci-card-images">
@@ -122,17 +395,13 @@
             </div>
         </div>
 
-        {# ── Instruction 3 ─────────────────── #}
         <div class="ci-card">
             <div class="ci-card-num">03</div>
             <div class="ci-card-body">
                 <h3>{{ _('Upper Dental Photography') }}</h3>
                 <ul>
-                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
                     <li>{{ _('Ask the child to tilt their head backward as much as possible, then place the tongue down without touching the upper teeth.') }}</li>
-                    <li>{{ _('The person taking the photo should position themselves above the child\'s head level.') }}</li>
-                    <li>{{ _('The phone camera lens should be angled downward to capture the upper teeth clearly.') }}</li>
-                    <li>{{ _('Maintain a distance of 10 to 15 cm from the mouth.') }}</li>
+                    <li>{{ _('Position the camera above the child\'s head level, angled downward to capture the upper teeth clearly.') }}</li>
                 </ul>
             </div>
             <div class="ci-card-images">
@@ -141,17 +410,13 @@
             </div>
         </div>
 
-        {# ── Instruction 4 ─────────────────── #}
         <div class="ci-card">
             <div class="ci-card-num">04</div>
             <div class="ci-card-body">
                 <h3>{{ _('Lower Dental Photography') }}</h3>
                 <ul>
-                    <li>{{ _('Have the child sit on a stable chair in an upright position.') }}</li>
                     <li>{{ _('Ask the child to tilt their head forward slightly and open their mouth wide.') }}</li>
-                    <li>{{ _('The person taking the photo should position themselves below the child\'s head level.') }}</li>
-                    <li>{{ _('The phone camera lens should be angled upward to capture the lower teeth clearly.') }}</li>
-                    <li>{{ _('Maintain a distance of 10 to 15 cm from the mouth.') }}</li>
+                    <li>{{ _('Position the camera below the child\'s head level, angled upward to capture the lower teeth clearly.') }}</li>
                 </ul>
             </div>
             <div class="ci-card-images">
@@ -172,20 +437,27 @@
                 <circle cx="28" cy="28" r="24" fill="none" stroke="#3D735C" stroke-width="4" stroke-dasharray="100 51" stroke-linecap="round" class="caries-spinner-ring"/>
             </svg>
         </div>
-        <h3>{{ _('Analyzing your image') }}</h3>
-        <p>{{ _('Our AI models are processing your dental photo. This may take a moment...') }}</p>
+        <h3>{{ _('Analyzing your photos') }}</h3>
+        <p id="loadingSubText">{{ _('Our AI models are processing your dental photos...') }}</p>
         <div class="caries-loading-steps">
             <span class="caries-lstep active">{{ _('Uploading') }}</span>
             <span class="caries-lstep">{{ _('Detecting Caries') }}</span>
             <span class="caries-lstep">{{ _('Detecting Fillings') }}</span>
-            <span class="caries-lstep">{{ _('Finalizing') }}</span>
+            <span class="caries-lstep">{{ _('Computing Verdict') }}</span>
+        </div>
+        <div class="caries-loading-angles" id="loadingAngles">
+            <span class="cla-dot" id="claDot1"></span>
+            <span class="cla-dot" id="claDot2"></span>
+            <span class="cla-dot" id="claDot3"></span>
+            <span class="cla-dot" id="claDot4"></span>
+            <span class="cla-dot" id="claDot5"></span>
         </div>
     </div>
 </div>
 
 {# ════════════ RESULT MODAL ════════════ #}
 <div id="resultModalOverlay" class="result-modal-overlay" style="display:none;">
-    <div class="result-modal" id="resultModal" style="max-width:900px;width:92%;">
+    <div class="result-modal" id="resultModal" style="max-width:1000px;width:95%;">
         <button class="close-modal" onclick="closeResultModal()" aria-label="{{ _('Close') }}">&times;</button>
         <div id="modalResultText"></div>
         <button class="modal-action" onclick="closeResultModal()">{{ _('Close') }}</button>
@@ -197,116 +469,267 @@
 {% block extra_js %}
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
-const form = document.getElementById('cariesForm');
-const modalOverlay = document.getElementById('resultModalOverlay');
-const modalResultText = document.getElementById('modalResultText');
-const submitBtn = document.getElementById('submitBtn');
-const loadingOverlay = document.getElementById('loadingOverlay');
-const fileInput = document.getElementById('caries-image');
-const uploadZone = document.getElementById('uploadZone');
-const dropzoneIdle = document.getElementById('dropzoneIdle');
-const dropzonePreview = document.getElementById('dropzonePreview');
-const previewImg = document.getElementById('previewImg');
-const previewName = document.getElementById('previewName');
-const previewSize = document.getElementById('previewSize');
-const changeBtn = document.getElementById('changeBtn');
+(function() {
+    'use strict';
 
-/* ── Click to browse (only when no file selected) ─────── */
-dropzoneIdle.addEventListener('click', function() {
-    fileInput.click();
-});
+    const MIN_ANGLES = 3;
+    const TOTAL_ANGLES = 5;
 
-/* ── Image preview ─────────────────────────────────────── */
-fileInput.addEventListener('change', function() {
-    if (this.files && this.files[0]) {
-        var file = this.files[0];
-        previewImg.src = URL.createObjectURL(file);
-        previewName.textContent = file.name;
-        previewSize.textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
-        uploadZone.classList.add('has-file');
-    }
-});
+    /* ── State ──────────────────────────────────────────────── */
+    const uploaded = {}; // angle index → File
 
-changeBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    fileInput.value = '';
-    uploadZone.classList.remove('has-file');
-    fileInput.click();
-});
+    /* ── DOM refs ───────────────────────────────────────────── */
+    const form          = document.getElementById('cariesForm');
+    const submitBtn     = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const upbCount      = document.getElementById('upbCount');
+    const upbFill       = document.getElementById('upbFill');
+    const upbHint       = document.getElementById('upbHint');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const modalOverlay  = document.getElementById('resultModalOverlay');
+    const modalResult   = document.getElementById('modalResultText');
 
-/* ── Drag & drop ───────────────────────────────────────── */
-uploadZone.addEventListener('dragover', function(e) {
-    e.preventDefault();
-    this.classList.add('dragover');
-});
-uploadZone.addEventListener('dragleave', function() {
-    this.classList.remove('dragover');
-});
-uploadZone.addEventListener('drop', function(e) {
-    e.preventDefault();
-    this.classList.remove('dragover');
-    if (e.dataTransfer.files.length) {
-        fileInput.files = e.dataTransfer.files;
-        fileInput.dispatchEvent(new Event('change'));
-    }
-});
-
-/* ── Modal helpers ─────────────────────────────────────── */
-function closeResultModal() {
-    modalOverlay.style.display = 'none';
-}
-modalOverlay.addEventListener('click', function(e) {
-    if (e.target === modalOverlay) closeResultModal();
-});
-
-/* ── Loading step animation ────────────────────────────── */
-function animateLoadingSteps() {
-    const steps = document.querySelectorAll('.caries-lstep');
-    let idx = 0;
-    return setInterval(function() {
-        steps.forEach(function(s) { s.classList.remove('active'); });
-        idx = (idx + 1) % steps.length;
-        steps[idx].classList.add('active');
-    }, 2000);
-}
-
-/* ── Form submission via fetch ─────────────────────────── */
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    if (!grecaptcha.getResponse()) {
-        alert("{{ _('Please complete the reCAPTCHA before submitting.') }}");
-        return;
-    }
-    if (!fileInput.files.length) {
-        alert("{{ _('Please select a dental image to analyze.') }}");
-        return;
+    /* ── Progress bar update ────────────────────────────────── */
+    function updateProgress() {
+        const count = Object.keys(uploaded).length;
+        upbCount.textContent = count;
+        upbFill.style.width = (count / TOTAL_ANGLES * 100) + '%';
+        if (count === 0) {
+            upbHint.textContent = '{{ _("Upload at least 3 to analyze") }}';
+            upbHint.className = 'upb-hint';
+        } else if (count < MIN_ANGLES) {
+            upbHint.textContent = '{{ _("Need") }} ' + (MIN_ANGLES - count) + ' {{ _("more to analyze") }}';
+            upbHint.className = 'upb-hint upb-hint--warn';
+        } else if (count < TOTAL_ANGLES) {
+            upbHint.textContent = '{{ _("Ready!") }} {{ _("Add") }} ' + (TOTAL_ANGLES - count) + ' {{ _("more for higher confidence") }}';
+            upbHint.className = 'upb-hint upb-hint--ok';
+        } else {
+            upbHint.textContent = '{{ _("All 5 angles uploaded — maximum confidence!") }}';
+            upbHint.className = 'upb-hint upb-hint--full';
+        }
+        const ready = count >= MIN_ANGLES;
+        submitBtn.disabled = !ready;
+        submitBtnText.textContent = ready
+            ? '{{ _("Analyze") }} ' + count + ' {{ _("Angles") }}'
+            : '{{ _("Upload") }} ' + (MIN_ANGLES - count) + ' {{ _("more to analyze") }}';
     }
 
-    submitBtn.disabled = true;
-    loadingOverlay.style.display = 'flex';
-    var stepInterval = animateLoadingSteps();
-    const formData = new FormData(form);
+    /* ── Per-card logic ─────────────────────────────────────── */
+    function setupCard(angleIdx) {
+        const card      = document.getElementById('angleCard' + angleIdx);
+        const zone      = document.getElementById('zone' + angleIdx);
+        const idle      = document.getElementById('idle' + angleIdx);
+        const preview   = document.getElementById('preview' + angleIdx);
+        const previewImg = document.getElementById('previewImg' + angleIdx);
+        const previewName = document.getElementById('previewName' + angleIdx);
+        const fileInput = document.getElementById('fileInput' + angleIdx);
+        const statusDot = document.getElementById('statusDot' + angleIdx);
+        const changeBtn = zone.querySelector('.angle-card__change-btn');
 
-    fetch(form.action, { method: 'POST', body: formData })
-        .then(function(response) { return response.text(); })
-        .then(function(html) {
-            clearInterval(stepInterval);
-            modalResultText.innerHTML = html;
-            modalOverlay.style.display = 'flex';
-            submitBtn.disabled = false;
-            loadingOverlay.style.display = 'none';
-            grecaptcha.reset();
-        })
-        .catch(function() {
-            clearInterval(stepInterval);
-            modalResultText.textContent = "{{ _('An error occurred. Please try again.') }}";
-            modalOverlay.style.display = 'flex';
-            submitBtn.disabled = false;
-            loadingOverlay.style.display = 'none';
-            grecaptcha.reset();
+        const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+
+        function showPreview(file) {
+            if (file.size > MAX_BYTES) {
+                alert('{{ _("Image is too large. Maximum allowed size is 10 MB.") }}');
+                fileInput.value = '';
+                return;
+            }
+            previewImg.src = URL.createObjectURL(file);
+            previewName.textContent = file.name.length > 20
+                ? file.name.substring(0, 18) + '…'
+                : file.name;
+            idle.style.display = 'none';
+            preview.style.display = 'flex';
+            card.classList.add('angle-card--uploaded');
+            statusDot.classList.add('status-dot--ok');
+            uploaded[angleIdx] = file;
+            updateProgress();
+        }
+
+        function clearPreview() {
+            idle.style.display = 'flex';
+            preview.style.display = 'none';
+            card.classList.remove('angle-card--uploaded');
+            statusDot.classList.remove('status-dot--ok');
+            previewImg.src = '';
+            fileInput.value = '';
+            delete uploaded[angleIdx];
+            updateProgress();
+        }
+
+        /* Click on idle area → open file picker */
+        idle.addEventListener('click', function() {
+            fileInput.click();
         });
-});
+
+        /* File selected */
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                showPreview(this.files[0]);
+            }
+        });
+
+        /* Change button */
+        if (changeBtn) {
+            changeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                clearPreview();
+                fileInput.click();
+            });
+        }
+
+        /* Drag & drop on card */
+        zone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            card.classList.add('angle-card--dragover');
+        });
+        zone.addEventListener('dragleave', function(e) {
+            if (!zone.contains(e.relatedTarget)) {
+                card.classList.remove('angle-card--dragover');
+            }
+        });
+        zone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            card.classList.remove('angle-card--dragover');
+            var files = e.dataTransfer.files;
+            if (files.length) {
+                var file = files[0];
+                var ext = file.name.split('.').pop().toLowerCase();
+                if (['jpg', 'jpeg', 'png'].indexOf(ext) === -1) {
+                    alert('{{ _("Only JPG and PNG images are supported.") }}');
+                    return;
+                }
+                // Inject into file input
+                var dt = new DataTransfer();
+                dt.items.add(file);
+                fileInput.files = dt.files;
+                showPreview(file);
+            }
+        });
+    }
+
+    /* Initialize all 5 cards */
+    for (var i = 1; i <= TOTAL_ANGLES; i++) {
+        setupCard(i);
+    }
+
+    /* ── Loading animation ──────────────────────────────────── */
+    function animateLoadingSteps() {
+        const steps = document.querySelectorAll('.caries-lstep');
+        let idx = 0;
+        return setInterval(function() {
+            steps.forEach(function(s) { s.classList.remove('active'); });
+            idx = (idx + 1) % steps.length;
+            steps[idx].classList.add('active');
+        }, 2200);
+    }
+
+    function animateAngleDots() {
+        const count = Object.keys(uploaded).length;
+        let idx = 0;
+        return setInterval(function() {
+            for (var i = 1; i <= TOTAL_ANGLES; i++) {
+                document.getElementById('claDot' + i).classList.remove('cla-dot--active');
+            }
+            idx = (idx % count) + 1;
+            // find idx-th uploaded dot
+            var keys = Object.keys(uploaded).map(Number).sort();
+            var key = keys[(idx - 1) % keys.length];
+            var dot = document.getElementById('claDot' + key);
+            if (dot) dot.classList.add('cla-dot--active');
+        }, 600);
+    }
+
+    /* ── Modal helpers ──────────────────────────────────────── */
+    function closeResultModal() {
+        modalOverlay.style.display = 'none';
+    }
+    window.closeResultModal = closeResultModal;
+    modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeResultModal();
+    });
+
+    /* ── Analysis mode toggle ──────────────────────────────── */
+    const pillCaries  = document.getElementById('pillCaries');
+    const pillCrown   = document.getElementById('pillCrown');
+    const modeInput   = document.getElementById('analysisModeInput');
+    const amtHint     = document.getElementById('amtHint');
+
+    const MODE_HINTS = {
+        caries:        '{{ _("Detects active decay and fillings across all angles") }}',
+        crown_missing: '{{ _("Detects crowns (implants/restorations) and missing teeth") }}',
+    };
+    const MODE_SUBMIT_LABELS = {
+        caries:        '{{ _("Analyze") }}',
+        crown_missing: '{{ _("Analyze") }}',
+    };
+
+    function setMode(mode) {
+        modeInput.value = mode;
+        amtHint.textContent = MODE_HINTS[mode] || '';
+
+        // Update pill active states
+        pillCaries.classList.toggle('amt-pill--active', mode === 'caries');
+        pillCrown.classList.toggle('amt-pill--active',  mode === 'crown_missing');
+
+        // Swap section accent class for visual feedback
+        const workspace = document.querySelector('.caries-workspace-section');
+        if (workspace) {
+            workspace.classList.toggle('workspace--crown-mode', mode === 'crown_missing');
+        }
+        // Update progress bar theme
+        const upbFillEl = document.getElementById('upbFill');
+        if (upbFillEl) {
+            upbFillEl.classList.toggle('upb-fill--crown', mode === 'crown_missing');
+        }
+        updateProgress();
+    }
+
+    pillCaries.addEventListener('click', function() { setMode('caries'); });
+    pillCrown.addEventListener('click',  function() { setMode('crown_missing'); });
+
+    /* ── Form submit ────────────────────────────────────────── */
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!grecaptcha.getResponse()) {
+            alert("{{ _('Please complete the reCAPTCHA before submitting.') }}");
+            return;
+        }
+        if (Object.keys(uploaded).length < MIN_ANGLES) {
+            alert("{{ _('Please upload at least 3 dental angle images.') }}");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        loadingOverlay.style.display = 'flex';
+        var stepInterval = animateLoadingSteps();
+        var dotInterval  = animateAngleDots();
+
+        var formData = new FormData(form);
+
+        fetch(form.action, { method: 'POST', body: formData })
+            .then(function(response) { return response.text(); })
+            .then(function(html) {
+                clearInterval(stepInterval);
+                clearInterval(dotInterval);
+                modalResult.innerHTML = html;
+                modalOverlay.style.display = 'flex';
+                submitBtn.disabled = false;
+                loadingOverlay.style.display = 'none';
+                grecaptcha.reset();
+            })
+            .catch(function() {
+                clearInterval(stepInterval);
+                clearInterval(dotInterval);
+                modalResult.innerHTML = "<div class='result-error'><p>{{ _('An error occurred. Please try again.') }}</p></div>";
+                modalOverlay.style.display = 'flex';
+                submitBtn.disabled = false;
+                loadingOverlay.style.display = 'none';
+                grecaptcha.reset();
+            });
+    });
+})();
 </script>
 {% endblock %}

@@ -1,0 +1,134 @@
+<svg viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI dental analysis illustration">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6ede4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f4f8f6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#3D735C" flood-opacity="0.14"/>
+    </filter>
+    <filter id="phoneShadow" x="-15%" y="-10%" width="130%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#3D735C" flood-opacity="0.20"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="148" y="82" width="184" height="316" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background glow -->
+  <ellipse cx="260" cy="240" rx="230" ry="210" fill="url(#bgGlow)"/>
+
+  <!-- Decorative floating dots -->
+  <circle cx="58"  cy="130" r="7"  fill="#B2D7C7" opacity="0.7"/>
+  <circle cx="78"  cy="155" r="4"  fill="#3D735C" opacity="0.3"/>
+  <circle cx="44"  cy="310" r="5"  fill="#4a8a6e" opacity="0.45"/>
+  <circle cx="455" cy="160" r="8"  fill="#B2D7C7" opacity="0.65"/>
+  <circle cx="472" cy="200" r="4"  fill="#3D735C" opacity="0.3"/>
+  <circle cx="460" cy="340" r="6"  fill="#4a8a6e" opacity="0.4"/>
+  <circle cx="100" cy="410" r="5"  fill="#B2D7C7" opacity="0.5"/>
+  <circle cx="420" cy="420" r="5"  fill="#B2D7C7" opacity="0.5"/>
+
+  <!-- Phone body -->
+  <rect x="140" y="52" width="200" height="376" rx="24" fill="white" filter="url(#phoneShadow)"/>
+  <rect x="140" y="52" width="200" height="376" rx="24" fill="none" stroke="#d0e6dd" stroke-width="1.5"/>
+
+  <!-- Phone notch -->
+  <rect x="196" y="60" width="88" height="14" rx="7" fill="#e2ede8"/>
+
+  <!-- Screen area -->
+  <rect x="148" y="82" width="184" height="316" rx="4" fill="#f4f9f6"/>
+
+  <!-- Screen top bar -->
+  <rect x="148" y="82" width="184" height="38" rx="4" fill="#3D735C" clip-path="url(#screenClip)"/>
+  <circle cx="165" cy="101" r="7" fill="#4a8a6e"/>
+  <text x="174" y="105" font-family="Inter,system-ui,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)" font-weight="500">AI</text>
+  <text x="240" y="106" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="white" text-anchor="middle" font-weight="700">Dental Analysis</text>
+  <circle cx="320" cy="101" r="5" fill="rgba(255,255,255,0.2)"/>
+  <rect x="317" y="98" width="6" height="1.5" rx="1" fill="white"/>
+  <rect x="317" y="101" width="4" height="1.5" rx="1" fill="white"/>
+  <rect x="317" y="104" width="6" height="1.5" rx="1" fill="white"/>
+
+  <!-- Tooth illustration on screen -->
+  <!-- Tooth crown -->
+  <path d="M 240,130 C 221,130 209,141 207,158 C 205,172 210,182 208,200 C 205,217 198,230 201,245 C 204,259 216,265 226,261 C 233,258 235,251 240,251 C 245,251 247,258 254,261 C 264,265 276,259 279,245 C 282,230 275,217 272,200 C 270,182 275,172 273,158 C 271,141 259,130 240,130 Z"
+        fill="white" stroke="#b2d7c7" stroke-width="2"/>
+
+  <!-- Caries highlight (red zone) -->
+  <path d="M 258,148 C 264,152 268,162 265,172 C 262,178 256,180 258,185 C 260,190 266,192 264,198"
+        fill="none" stroke="#ff8a65" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="263" cy="160" r="8" fill="#ff8a65" opacity="0.18"/>
+
+  <!-- Tooth roots -->
+  <path d="M 226,251 C 224,262 221,275 219,284 C 217,293 225,296 231,289" fill="none" stroke="#b2d7c7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 240,251 L 240,286" fill="none" stroke="#b2d7c7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 254,251 C 256,262 259,275 261,284 C 263,293 255,296 249,289" fill="none" stroke="#b2d7c7" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Scanning line animation hint -->
+  <line x1="155" y1="190" x2="325" y2="190" stroke="#4a8a6e" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.45"/>
+
+  <!-- Caries dot marker -->
+  <circle cx="263" cy="163" r="3.5" fill="#e53e3e" opacity="0.85"/>
+  <circle cx="263" cy="163" r="6" fill="none" stroke="#e53e3e" stroke-width="1" opacity="0.4"/>
+
+  <!-- Healthy indicator -->
+  <circle cx="218" cy="170" r="3" fill="#1a7a47" opacity="0.75"/>
+
+  <!-- Result chips -->
+  <rect x="155" y="305" width="79" height="26" rx="8" fill="#e8f5e9"/>
+  <circle cx="168" cy="318" r="5.5" fill="#1a7a47"/>
+  <path d="M 165,318 l3,3 l5,-5" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="177" y="322" font-family="Inter,system-ui,sans-serif" font-size="8.5" fill="#1a7a47" font-weight="700">Healthy 86%</text>
+
+  <rect x="242" y="305" width="79" height="26" rx="8" fill="#fff3e0"/>
+  <circle cx="255" cy="318" r="5.5" fill="#e8a22a"/>
+  <text x="252" y="321" font-family="Inter,system-ui,sans-serif" font-size="9" fill="white" text-anchor="middle" font-weight="700">!</text>
+  <text x="264" y="322" font-family="Inter,system-ui,sans-serif" font-size="8.5" fill="#c47e00" font-weight="700">Risk  14%</text>
+
+  <!-- Confidence bar -->
+  <rect x="155" y="340" width="170" height="5" rx="2.5" fill="#e0ede8"/>
+  <rect x="155" y="340" width="148" height="5" rx="2.5" fill="#3D735C"/>
+  <text x="155" y="357" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#9ab8ab">Confidence</text>
+  <text x="325" y="357" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#3D735C" text-anchor="end" font-weight="700">87%</text>
+
+  <!-- Bottom bar line -->
+  <line x1="155" y1="368" x2="325" y2="368" stroke="#e8f0ec" stroke-width="1"/>
+  <circle cx="195" cy="380" r="5" fill="#e8f0ec"/>
+  <circle cx="240" cy="380" r="5" fill="#3D735C"/>
+  <circle cx="285" cy="380" r="5" fill="#e8f0ec"/>
+
+  <!-- Phone home indicator -->
+  <rect x="213" y="414" width="54" height="5" rx="2.5" fill="#d0e6dd"/>
+
+  <!-- ── Floating card: AI-Powered (top-right) ── -->
+  <rect x="355" y="108" width="118" height="54" rx="14" fill="white" filter="url(#cardShadow)"/>
+  <rect x="355" y="108" width="118" height="54" rx="14" fill="none" stroke="#e8f0ec" stroke-width="1"/>
+  <rect x="365" y="120" width="30" height="30" rx="8" fill="#3D735C"/>
+  <!-- brain icon (simplified) -->
+  <ellipse cx="380" cy="132" rx="7" ry="6" fill="none" stroke="white" stroke-width="1.5"/>
+  <line x1="380" y1="138" x2="380" y2="142" stroke="white" stroke-width="1.5"/>
+  <line x1="375" y1="133" x2="373" y2="136" stroke="white" stroke-width="1.2"/>
+  <line x1="385" y1="133" x2="387" y2="136" stroke="white" stroke-width="1.2"/>
+  <text x="401" y="131" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="#1a2e25" font-weight="700">AI-Powered</text>
+  <text x="401" y="144" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#7a9e8e">Instant detection</text>
+
+  <!-- ── Floating card: Assessments (bottom-right) ── -->
+  <rect x="365" y="300" width="118" height="54" rx="14" fill="white" filter="url(#cardShadow)"/>
+  <rect x="365" y="300" width="118" height="54" rx="14" fill="none" stroke="#e8f0ec" stroke-width="1"/>
+  <rect x="375" y="312" width="30" height="30" rx="8" fill="#4a8a6e"/>
+  <!-- chart icon -->
+  <rect x="379" y="332" width="5" height="6" rx="1" fill="white"/>
+  <rect x="386" y="328" width="5" height="10" rx="1" fill="white"/>
+  <rect x="393" y="324" width="5" height="14" rx="1" fill="white"/>
+  <text x="411" y="322" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="#1a2e25" font-weight="700">500+</text>
+  <text x="411" y="335" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#7a9e8e">Assessments run</text>
+
+  <!-- ── Floating card: Accuracy (left) ── -->
+  <rect x="28" y="205" width="104" height="54" rx="14" fill="white" filter="url(#cardShadow)"/>
+  <rect x="28" y="205" width="104" height="54" rx="14" fill="none" stroke="#e8f0ec" stroke-width="1"/>
+  <rect x="38" y="217" width="30" height="30" rx="8" fill="#1a7a47"/>
+  <!-- shield-check icon -->
+  <path d="M 53,221 C 53,221 58,223 58,227 C 58,232 53,236 53,236 C 53,236 48,232 48,227 C 48,223 53,221 53,221 Z" fill="none" stroke="white" stroke-width="1.5"/>
+  <path d="M 50,228 l2.5,2.5 l4.5,-4.5" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="228" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#1a2e25" font-weight="800">98%</text>
+  <text x="74" y="241" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#7a9e8e">Accuracy rate</text>
+</svg>

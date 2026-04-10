@@ -1,32 +1,32 @@
 <nav class="admin-tabs">
     <a href="{{ url_for('patient.dashboard') }}"
        class="admin-tab{% if active_tab == 'dashboard' %} admin-tab--active{% endif %}">
-        🏠 {{ _('Dashboard') }}
+        <i class="fa-solid fa-house" aria-hidden="true"></i> {{ _('Dashboard') }}
     </a>
     <a href="{{ url_for('patient.profile') }}"
        class="admin-tab{% if active_tab == 'profile' %} admin-tab--active{% endif %}">
-        👤 {{ _('Profile') }}
+        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('Profile') }}
     </a>
     <a href="{{ url_for('medical.history') }}"
        class="admin-tab{% if active_tab == 'medical' %} admin-tab--active{% endif %}">
-        🏥 {{ _('Medical History') }}
+        <i class="fa-solid fa-hospital" aria-hidden="true"></i> {{ _('Medical History') }}
     </a>
     <a href="{{ url_for('medical.dental_history') }}"
        class="admin-tab{% if active_tab == 'dental' %} admin-tab--active{% endif %}">
-        📋 {{ _('Dental History') }}
+        <i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Dental History') }}
     </a>
     <a href="{{ url_for('ai.history') }}"
        class="admin-tab{% if active_tab == 'ai' %} admin-tab--active{% endif %}">
-        🤖 {{ _('AI Predictions') }}
+        <i class="fa-solid fa-brain" aria-hidden="true"></i> {{ _('AI Predictions') }}
     </a>
     <a href="{{ url_for('patient.doctors_list') }}"
        class="admin-tab{% if active_tab == 'doctors' %} admin-tab--active{% endif %}">
-        🔍 {{ _('Find a Doctor') }}
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{ _('Find a Doctor') }}
     </a>
     {% if current_user.doctor_id %}
     <a href="{{ url_for('patient.book_appointment_page') }}"
        class="admin-tab{% if active_tab == 'book' %} admin-tab--active{% endif %}">
-        📅 {{ _('Book Appointment') }}
+        <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> {{ _('Book Appointment') }}
     </a>
     {% endif %}
 </nav>

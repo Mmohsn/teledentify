@@ -314,8 +314,9 @@ def create_app():
 
     # Load ML models once at startup
     ModelRegistry.load_models()
-    from .services.prediction_service import _get_caries_models
-    _get_caries_models()  # pre-load YOLO models so first request is fast
+    from .services.prediction_service import _get_caries_models, _get_teeth_detector
+    _get_caries_models()    # pre-load YOLO caries models so first request is fast
+    _get_teeth_detector()   # pre-load crown/missing ONNX model; surfaces any issues immediately
 
     # Force password-change wall — intercept every request for flagged accounts
     _CHANGE_PWD_EXEMPT = {"auth.change_password", "auth.elevate", "auth.logout", "static", "set_language"}
@@ -365,8 +366,8 @@ def create_app():
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
             "script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com; "
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; "
+            "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; "
             "img-src 'self' data: blob:; "
             "frame-src https://www.google.com; "
             "connect-src 'self';"

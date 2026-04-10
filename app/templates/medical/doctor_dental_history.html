@@ -13,7 +13,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-user" aria-hidden="true"></i> {{ patient.username }}</h1>
             <p class="admin-page-sub">{{ _('Dental History — doctor can update') }}</p>
         </div>
         <a href="{{ url_for('admin.patients_list') if request.blueprint == 'admin' else url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
@@ -36,7 +36,7 @@
 
             <!-- Card 1: Visit History -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🗓️ {{ _('Visit History') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Visit History') }}</h2>
 
                 {% for field in [form.previous_dental_visit, form.visit_reason] %}
                 <div class="profile-field">
@@ -51,7 +51,7 @@
 
             <!-- Card 2: Treatment History -->
             <div class="profile-card">
-                <h2 class="profile-card-title">🦷 {{ _('Treatment History') }}</h2>
+                <h2 class="profile-card-title"><i class="fa-solid fa-tooth" aria-hidden="true"></i> {{ _('Treatment History') }}</h2>
 
                 {% for field in [form.fillings_history, form.extractions_history,
                                  form.pulp_therapy, form.steel_crowns,

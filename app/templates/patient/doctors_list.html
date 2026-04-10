@@ -475,7 +475,7 @@
 
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🔍 {{ _('Find a Doctor') }}</h1>
+            <h1 class="admin-page-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{ _('Find a Doctor') }}</h1>
             <p class="admin-page-sub">{{ _('Browse our verified specialists and send a join request to get started.') }}</p>
         </div>
     </div>
@@ -485,7 +485,7 @@
     <!-- ── Assigned-doctor banner ───────────────────────────── -->
     {% if my_doctor_id %}
     <div class="dl-assigned-banner">
-        <div class="dl-banner-icon">✅</div>
+        <div class="dl-banner-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
         <div class="dl-banner-body">
             <div class="dl-banner-title">{{ _('You already have an assigned doctor') }}</div>
             <div class="dl-banner-sub">
@@ -495,7 +495,7 @@
         <form method="POST" action="{{ url_for('patient.leave_doctor') }}" style="margin:0"
               onsubmit="return confirm('{{ _('Leave your current doctor? Upcoming appointments will be cancelled.') }}')">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="dl-banner-leave">🚪 {{ _('Leave Doctor') }}</button>
+            <button type="submit" class="dl-banner-leave"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> {{ _('Leave Doctor') }}</button>
         </form>
     </div>
     {% endif %}
@@ -516,13 +516,13 @@
             </div>
             <div class="dl-filter-inputs">
                 <input type="text" name="specialty" value="{{ specialty }}"
-                       class="dl-filter-input" placeholder="🩺 {{ _('Specialty') }}">
+                       class="dl-filter-input" placeholder="{{ _('Specialty') }}">
                 <input type="text" name="hospital" value="{{ hospital }}"
-                       class="dl-filter-input" placeholder="🏥 {{ _('Hospital') }}">
+                       class="dl-filter-input" placeholder="{{ _('Hospital') }}">
             </div>
-            <button type="submit" class="admin-btn admin-btn--primary dl-search-btn">🔍 {{ _('Search') }}</button>
+            <button type="submit" class="admin-btn admin-btn--primary dl-search-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{ _('Search') }}</button>
             {% if search or specialty or hospital or sort != 'rating_desc' or req_filter != 'all' %}
-            <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--outline dl-clear-btn">✕ {{ _('Clear all') }}</a>
+            <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--outline dl-clear-btn"><i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Clear all') }}</a>
             {% endif %}
         </div>
 
@@ -532,13 +532,13 @@
         <div class="dl-chip-row">
             <span class="dl-chip-label">{{ _('Sort by') }}</span>
             {% set sort_opts = [
-                ('rating_desc', '⭐ ' ~ _('Top Rated')),
-                ('rating_asc',  '⭐ ' ~ _('Lowest Rated')),
-                ('newest',      '🕐 ' ~ _('Newest')),
-                ('oldest',      '🕐 ' ~ _('Oldest')),
-                ('name_asc',    '🔤 ' ~ _('Name A→Z')),
-                ('name_desc',   '🔤 ' ~ _('Name Z→A')),
-                ('exp_desc',    '🏅 ' ~ _('Most Experienced')),
+                ('rating_desc', _('Top Rated')),
+                ('rating_asc',  _('Lowest Rated')),
+                ('newest',      _('Newest')),
+                ('oldest',      _('Oldest')),
+                ('name_asc',    _('Name A→Z')),
+                ('name_desc',   _('Name Z→A')),
+                ('exp_desc',    _('Most Experienced')),
             ] %}
             {% for val, label in sort_opts %}
             <a href="?search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ val }}&req_filter={{ req_filter }}"
@@ -553,9 +553,9 @@
             <span class="dl-chip-label">{{ _('My Requests') }}</span>
             {% set rf_opts = [
                 ('all',      _('All Doctors')),
-                ('pending',  '⏳ ' ~ _('Pending')),
-                ('approved', '✔ ' ~ _('Approved')),
-                ('rejected', '✖ ' ~ _('Rejected')),
+                ('pending',  _('Pending')),
+                ('approved', _('Approved')),
+                ('rejected', _('Rejected')),
             ] %}
             {% for val, label in rf_opts %}
             <a href="?search={{ search|urlencode }}&specialty={{ specialty|urlencode }}&hospital={{ hospital|urlencode }}&sort={{ sort }}&req_filter={{ val }}"
@@ -596,14 +596,14 @@
             <!-- Gradient header strip -->
             <div class="dc-card-header">
                 {% if is_current %}
-                <span class="dc-header-badge dc-header-badge--current">✔ {{ _('Your Doctor') }}</span>
+                <span class="dc-header-badge dc-header-badge--current"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Your Doctor') }}</span>
                 {% elif dp_exp %}
                 <span class="dc-header-badge dc-header-badge--exp">{{ dp_exp }}+ {{ _('yrs exp.') }}</span>
                 {% else %}
                 <span></span>
                 {% endif %}
                 {% if dp_rating >= 4.5 %}
-                <span class="dc-header-badge" style="background:rgba(244,162,0,.25);color:#fff8e1">🏆 {{ _('Top Rated') }}</span>
+                <span class="dc-header-badge" style="background:rgba(244,162,0,.25);color:#fff8e1"><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ _('Top Rated') }}</span>
                 {% endif %}
 
                 <!-- Avatar (overlaps header/body boundary) -->
@@ -612,7 +612,7 @@
                         {% if dp_pic %}
                         <img src="{{ url_for('doctor.serve_profile_picture', filename=dp_pic) }}"
                              alt="{{ dp_name or doctor.username }}">
-                        {% else %}🩺{% endif %}
+                        {% else %}<i class="fa-solid fa-stethoscope" aria-hidden="true"></i>{% endif %}
                     </div>
                 </div>
             </div>
@@ -626,14 +626,14 @@
                 {% endif %}
 
                 {% if dp_hosp %}
-                <div class="dc-hospital">🏥 {{ dp_hosp }}</div>
+                <div class="dc-hospital"><i class="fa-solid fa-hospital" aria-hidden="true"></i> {{ dp_hosp }}</div>
                 {% endif %}
 
                 <!-- Rating -->
                 {% if dp_rev %}
                 <div class="dc-rating-row">
                     <span class="dc-stars">
-                        {% for i in range(1,6) %}{% if i <= dp_rating|int %}★{% elif (i - dp_rating) < 1 %}<span style="opacity:.55">★</span>{% else %}☆{% endif %}{% endfor %}
+                        {% for i in range(1,6) %}{% if i <= dp_rating|int %}<i class="fa-solid fa-star" aria-hidden="true"></i>{% elif (i - dp_rating) < 1 %}<i class="fa-solid fa-star-half-stroke" aria-hidden="true" style="opacity:.7"></i>{% else %}<i class="fa-regular fa-star" aria-hidden="true"></i>{% endif %}{% endfor %}
                     </span>
                     <span class="dc-rating-val">{{ "%.1f"|format(dp_rating) }}</span>
                     <span class="dc-rating-count">({{ dp_rev }})</span>
@@ -648,15 +648,15 @@
                 <div class="dc-actions">
                     <a href="{{ url_for('patient.doctor_public_profile', doctor_id=doctor.id) }}"
                        class="admin-btn admin-btn--outline">
-                        👤 {{ _('Profile') }}
+                        <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('Profile') }}
                     </a>
 
                     {% if is_current %}
-                    <span class="badge-approved">✔ {{ _('Assigned') }}</span>
+                    <span class="badge-approved"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Assigned') }}</span>
 
                     {% elif req_status == 'pending' %}
                     <div class="dc-pending-group">
-                        <span class="badge-pending">⏳ {{ _('Pending') }}</span>
+                        <span class="badge-pending"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending') }}</span>
                         <form method="POST"
                               action="{{ url_for('patient.cancel_doctor_request_route', doctor_id=doctor.id) }}"
                               style="margin:0">
@@ -664,7 +664,7 @@
                             {{ list_state() }}
                             <button type="submit" class="admin-btn--ghost-danger"
                                     onclick="return confirm('{{ _('Cancel this request?') }}')">
-                                ✕
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                             </button>
                         </form>
                     </div>
@@ -676,7 +676,7 @@
                           onsubmit="return confirm('{{ _('Switch to this doctor? This will leave your current doctor.') }}')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         {{ list_state() }}
-                        <button type="submit" class="admin-btn admin-btn--switch">🔄 {{ _('Switch') }}</button>
+                        <button type="submit" class="admin-btn admin-btn--switch"><i class="fa-solid fa-rotate" aria-hidden="true"></i> {{ _('Switch') }}</button>
                     </form>
                     {% else %}
                     <form method="POST" action="{{ url_for('patient.request_doctor', doctor_id=doctor.id) }}">
@@ -692,14 +692,14 @@
                           onsubmit="return confirm('{{ _('Switch to this doctor? Your upcoming appointments will be cancelled.') }}')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         {{ list_state() }}
-                        <button type="submit" class="admin-btn admin-btn--switch">🔄 {{ _('Switch') }}</button>
+                        <button type="submit" class="admin-btn admin-btn--switch"><i class="fa-solid fa-rotate" aria-hidden="true"></i> {{ _('Switch') }}</button>
                     </form>
 
                     {% else %}
                     <form method="POST" action="{{ url_for('patient.request_doctor', doctor_id=doctor.id) }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         {{ list_state() }}
-                        <button type="submit" class="admin-btn admin-btn--primary">➕ {{ _('Select') }}</button>
+                        <button type="submit" class="admin-btn admin-btn--primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{ _('Select') }}</button>
                     </form>
                     {% endif %}
 
@@ -727,12 +727,12 @@
 
     {% else %}
     <div class="admin-empty" style="margin-top:2rem">
-        <div class="admin-empty-icon">🩺</div>
+        <div class="admin-empty-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
         <h3>{{ _('No Doctors Found') }}</h3>
         <p>{{ _('Try adjusting your search or filters.') }}</p>
         {% if search or specialty or hospital or req_filter != 'all' %}
         <a href="{{ url_for('patient.doctors_list') }}" class="admin-btn admin-btn--outline" style="margin-top:.8rem">
-            ✕ {{ _('Clear Filters') }}
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Clear Filters') }}
         </a>
         {% endif %}
     </div>

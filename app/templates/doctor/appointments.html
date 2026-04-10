@@ -198,7 +198,7 @@
 
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">📅 {{ _('My Appointments') }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('My Appointments') }}</h1>
             <p class="admin-page-sub">{{ _('View and track your scheduled patient appointments.') }}</p>
         </div>
     </div>
@@ -209,15 +209,15 @@
     <div class="apv-filter-bar">
         <a href="?view=today"
            class="apv-filter-chip{% if view == 'today' %} apv-filter-chip--active{% endif %}">
-            🌅 {{ _('Today') }}
+            <i class="fa-solid fa-sun" aria-hidden="true"></i> {{ _('Today') }}
         </a>
         <a href="?view=upcoming"
            class="apv-filter-chip{% if view == 'upcoming' %} apv-filter-chip--active{% endif %}">
-            🗓 {{ _('Upcoming') }}
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ _('Upcoming') }}
         </a>
         <a href="?view=past"
            class="apv-filter-chip{% if view == 'past' %} apv-filter-chip--active{% endif %}">
-            📁 {{ _('Past') }}
+            <i class="fa-regular fa-folder" aria-hidden="true"></i> {{ _('Past') }}
         </a>
         <span class="apv-total">{{ total }} {{ _('appointment(s)') }}</span>
     </div>
@@ -228,7 +228,7 @@
     <div class="apv-date-group">
         <div class="apv-date-header">
             <span class="apv-date-pill{% if is_today %} apv-date-pill--today{% endif %}">
-                {% if is_today %}⚡ {{ _('Today') }} — {% endif %}
+                {% if is_today %}<i class="fa-solid fa-bolt" aria-hidden="true"></i> {{ _('Today') }} — {% endif %}
                 {{ date.strftime('%A, %d %b %Y') }}
             </span>
             <span class="apv-count-chip">{{ rows|length }} {{ _('appt.') }}</span>
@@ -253,18 +253,18 @@
             <!-- Body -->
             <div class="apv-body">
                 <div class="apv-patient">
-                    👤 {{ pat_username }}
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> {{ pat_username }}
                     <span class="apv-email">{{ pat_email }}</span>
                     <span class="apv-status apv-status--{{ appt.status }}">
-                        {% if appt.status == 'pending' %}⏳ {{ _('Pending') }}
-                        {% elif appt.status == 'confirmed' %}✅ {{ _('Confirmed') }}
-                        {% elif appt.status == 'visited' %}🏆 {{ _('Visited') }}
-                        {% elif appt.status == 'not_visited' %}⚪ {{ _('Not Visited') }}
-                        {% else %}✖ {{ _('Cancelled') }}{% endif %}
+                        {% if appt.status == 'pending' %}<i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Pending') }}
+                        {% elif appt.status == 'confirmed' %}<i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ _('Confirmed') }}
+                        {% elif appt.status == 'visited' %}<i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ _('Visited') }}
+                        {% elif appt.status == 'not_visited' %}<i class="fa-regular fa-circle" aria-hidden="true"></i> {{ _('Not Visited') }}
+                        {% else %}<i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Cancelled') }}{% endif %}
                     </span>
                 </div>
                 {% if appt.notes %}
-                <div class="apv-notes">📝 {{ appt.notes }}</div>
+                <div class="apv-notes"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i> {{ appt.notes }}</div>
                 {% endif %}
 
                 <!-- Action buttons per status -->
@@ -274,7 +274,7 @@
                           action="{{ url_for('doctor.confirm_appointment_route', appt_id=appt.id) }}?view={{ view }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="apv-btn apv-btn--approve">
-                            ✔ {{ _('Approve') }}
+                            <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approve') }}
                         </button>
                     </form>
                     <form method="POST"
@@ -282,7 +282,7 @@
                           onsubmit="return confirm('{{ _('Decline this appointment request?') }}')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="apv-btn apv-btn--reject">
-                            ✖ {{ _('Reject') }}
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Reject') }}
                         </button>
                     </form>
                 </div>
@@ -293,14 +293,14 @@
                           action="{{ url_for('doctor.mark_visited_route', appt_id=appt.id) }}?view={{ view }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="apv-btn apv-btn--visited">
-                            ✔ {{ _('Mark as Visited') }}
+                            <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Mark as Visited') }}
                         </button>
                     </form>
                     <form method="POST"
                           action="{{ url_for('doctor.mark_not_visited_route', appt_id=appt.id) }}?view={{ view }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="apv-btn apv-btn--not-visited">
-                            ✖ {{ _('Not Visited') }}
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Not Visited') }}
                         </button>
                     </form>
                 </div>
@@ -315,7 +315,7 @@
 
     {% else %}
     <div class="apv-empty">
-        <div class="apv-empty-icon">📅</div>
+        <div class="apv-empty-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></div>
         {% if view == 'today' %}
         <p>{{ _('No appointments scheduled for today.') }}</p>
         {% elif view == 'past' %}

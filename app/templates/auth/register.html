@@ -85,7 +85,7 @@
                     <label class="role-option" id="role-label-{{ subfield.data }}">
                         {{ subfield(id='role_' ~ subfield.data) }}
                         <span class="role-option-icon">
-                            {% if subfield.data == 'patient' %}🧑{% else %}🩺{% endif %}
+                            {% if subfield.data == 'patient' %}<i class="fa-regular fa-user" aria-hidden="true"></i>{% else %}<i class="fa-solid fa-stethoscope" aria-hidden="true"></i>{% endif %}
                         </span>
                         {{ subfield.label.text }}
                     </label>

@@ -13,11 +13,19 @@ class Prediction(db.Model):
     confidence   = db.Column(db.Float,       nullable=True)
     created_at   = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # Caries detection images (nullable — only set for caries predictions)
-    original_image = db.Column(db.String(255), nullable=True)
-    result_image_1 = db.Column(db.String(255), nullable=True)  # Model 1 annotated
-    result_image_2 = db.Column(db.String(255), nullable=True)  # Model 2 annotated
-    result_image_3 = db.Column(db.String(255), nullable=True)  # Model 3 annotated
+    # Caries detection images — one set per angle (angle_1..angle_5)
+    # original_image / result_image_1 = angle 1 (front)
+    # original_image_N / result_image_N = angle N (right, left, upper, lower)
+    original_image   = db.Column(db.String(255), nullable=True)  # angle 1 original
+    result_image_1   = db.Column(db.String(255), nullable=True)  # angle 1 result
+    original_image_2 = db.Column(db.String(255), nullable=True)  # angle 2 original
+    result_image_2   = db.Column(db.String(255), nullable=True)  # angle 2 result
+    original_image_3 = db.Column(db.String(255), nullable=True)  # angle 3 original
+    result_image_3   = db.Column(db.String(255), nullable=True)  # angle 3 result
+    original_image_4 = db.Column(db.String(255), nullable=True)  # angle 4 original
+    result_image_4   = db.Column(db.String(255), nullable=True)  # angle 4 result
+    original_image_5 = db.Column(db.String(255), nullable=True)  # angle 5 original
+    result_image_5   = db.Column(db.String(255), nullable=True)  # angle 5 result
     user = db.relationship("User", backref=db.backref("predictions", lazy=True))
 
     __table_args__ = (

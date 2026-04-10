@@ -111,7 +111,7 @@ def export_doctor_predictions_csv(doctor_id):
 
 
 def export_doctor_caries_csv(doctor_id):
-    """Export caries detection results for this doctor's patients."""
+    """Export caries and crown/missing detection results for this doctor's patients."""
     ids = _patient_ids(doctor_id)
     if not ids:
         rows = []
@@ -120,7 +120,7 @@ def export_doctor_caries_csv(doctor_id):
             Prediction.query
             .filter(
                 Prediction.user_id.in_(ids),
-                Prediction.service_type == "caries",
+                Prediction.service_type.in_(("caries", "crown_missing")),
             )
             .options(joinedload(Prediction.user))
             .order_by(Prediction.created_at.desc())
@@ -129,12 +129,12 @@ def export_doctor_caries_csv(doctor_id):
     writer, wrapper, buf = _csv_writer()
     writer.writerow([
         "prediction_id", "patient_id",
-        "result_label", "created_at", "has_image",
+        "service_type", "result_label", "created_at", "has_image",
     ])
     for pred in rows:
         writer.writerow([
             pred.id, pred.user_id,
-            pred.result_label, pred.created_at,
+            pred.service_type, pred.result_label, pred.created_at,
             "Yes" if pred.original_image else "No",
         ])
     return _csv_bytes(wrapper, buf)

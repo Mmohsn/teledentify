@@ -13,7 +13,7 @@
     <div class="admin-page-header">
         <div>
             <h1 class="admin-page-title">
-                🔔 {{ _('Patient Requests') }}
+                <i class="fa-regular fa-bell" aria-hidden="true"></i> {{ _('Patient Requests') }}
                 {% if pending_count %}
                 <span class="req-header-badge">{{ pending_count }} {{ _('new') }}</span>
                 {% endif %}
@@ -31,7 +31,7 @@
     <div class="cap-meter">
         <div class="cap-meter-header">
             <span class="cap-meter-label">
-                👥 {{ _('Patient Capacity') }}
+                <i class="fa-solid fa-users" aria-hidden="true"></i> {{ _('Patient Capacity') }}
                 {% if at_capacity %}
                 <span class="cap-badge cap-badge--full">{{ _('Full') }}</span>
                 {% endif %}
@@ -47,7 +47,7 @@
         </div>
         {% if at_capacity %}
         <p class="cap-hint cap-hint--warn">
-            ⚠ {{ _('You are at full capacity. Increase your limit in') }}
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ _('You are at full capacity. Increase your limit in') }}
             <a href="{{ url_for('doctor.profile') }}">{{ _('Profile Settings') }}</a>.
         </p>
         {% endif %}
@@ -56,17 +56,17 @@
     <!-- Summary chips -->
     <div class="req-summary">
         <div class="req-chip req-chip--pending">
-            <span class="req-chip-icon">⏳</span>
+            <span class="req-chip-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
             <span class="req-chip-num">{{ pending_count }}</span>
             <span class="req-chip-label">{{ _('Pending') }}</span>
         </div>
         <div class="req-chip req-chip--approved">
-            <span class="req-chip-icon">✔</span>
+            <span class="req-chip-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
             <span class="req-chip-num">{{ approved_count }}</span>
             <span class="req-chip-label">{{ _('Approved') }}</span>
         </div>
         <div class="req-chip req-chip--rejected">
-            <span class="req-chip-icon">✖</span>
+            <span class="req-chip-icon"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span>
             <span class="req-chip-num">{{ rejected_count }}</span>
             <span class="req-chip-label">{{ _('Rejected') }}</span>
         </div>
@@ -82,16 +82,16 @@
         <div class="req-grid">
             {% for req in pending_list %}
             <div class="req-card req-card--pending">
-                <div class="req-card-avatar">👤</div>
+                <div class="req-card-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
                 <div class="req-card-body">
                     <div class="req-card-name">{{ req.patient.username }}</div>
                     <div class="req-card-email">{{ req.patient.email }}</div>
-                    <div class="req-card-date">🕐 {{ req.requested_at.strftime('%d %b %Y, %H:%M') }}</div>
+                    <div class="req-card-date"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ req.requested_at.strftime('%d %b %Y, %H:%M') }}</div>
                 </div>
                 <div class="req-card-actions">
                     {% if at_capacity %}
                     <button class="req-btn req-btn--approve" disabled title="{{ _('At full capacity') }}">
-                        ✔ {{ _('Approve') }}
+                        <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approve') }}
                     </button>
                     <span class="cap-hint" style="font-size:.72rem;color:#b07000;text-align:end;max-width:110px">
                         {{ _('Capacity full') }}
@@ -101,7 +101,7 @@
                           action="{{ url_for('doctor.approve_request', req_id=req.id) }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="req-btn req-btn--approve">
-                            ✔ {{ _('Approve') }}
+                            <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approve') }}
                         </button>
                     </form>
                     {% endif %}
@@ -110,7 +110,7 @@
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="req-btn req-btn--reject"
                                 onclick="return confirm('{{ _("Reject this patient request?") }}')">
-                            ✖ {{ _('Reject') }}
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Reject') }}
                         </button>
                     </form>
                 </div>
@@ -131,17 +131,17 @@
         <div class="req-grid">
             {% for req in approved_pg.items %}
             <div class="req-card req-card--approved">
-                <div class="req-card-avatar">👤</div>
+                <div class="req-card-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
                 <div class="req-card-body">
                     <div class="req-card-name">{{ req.patient.username }}</div>
                     <div class="req-card-email">{{ req.patient.email }}</div>
                     <div class="req-card-date">
-                        ✔ {{ _('Approved') }}
+                        <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approved') }}
                         {% if req.resolved_at %} · {{ req.resolved_at.strftime('%d %b %Y') }}{% endif %}
                     </div>
                 </div>
                 <div class="req-card-actions">
-                    <span class="status-badge status-badge--active">✔ {{ _('Approved') }}</span>
+                    <span class="status-badge status-badge--active"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approved') }}</span>
                 </div>
             </div>
             {% endfor %}
@@ -171,17 +171,17 @@
         <div class="req-grid">
             {% for req in rejected_pg.items %}
             <div class="req-card req-card--rejected">
-                <div class="req-card-avatar req-card-avatar--dim">👤</div>
+                <div class="req-card-avatar req-card-avatar--dim"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
                 <div class="req-card-body">
                     <div class="req-card-name">{{ req.patient.username }}</div>
                     <div class="req-card-email">{{ req.patient.email }}</div>
                     <div class="req-card-date">
-                        ✖ {{ _('Rejected') }}
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Rejected') }}
                         {% if req.resolved_at %} · {{ req.resolved_at.strftime('%d %b %Y') }}{% endif %}
                     </div>
                 </div>
                 <div class="req-card-actions">
-                    <span class="status-badge status-badge--suspended">✖ {{ _('Rejected') }}</span>
+                    <span class="status-badge status-badge--suspended"><i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Rejected') }}</span>
                 </div>
             </div>
             {% endfor %}
@@ -203,7 +203,7 @@
     <!-- Empty state -->
     {% if not pending_list and not approved_pg.items and not rejected_pg.items %}
     <div class="admin-empty" style="margin-top:2rem">
-        <div class="admin-empty-icon">🔔</div>
+        <div class="admin-empty-icon"><i class="fa-regular fa-bell" aria-hidden="true"></i></div>
         <h3>{{ _('No Requests Yet') }}</h3>
         <p>{{ _('When patients request to join your practice, they will appear here.') }}</p>
     </div>

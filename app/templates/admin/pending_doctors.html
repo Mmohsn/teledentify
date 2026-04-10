@@ -37,7 +37,7 @@
                 <tr>
                     <td class="td-num">{{ loop.index }}</td>
                     <td class="td-name">
-                        <span class="doctor-avatar">🩺</span>
+                        <span class="doctor-avatar"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
                         {{ doc.username }}
                     </td>
                     <td class="td-email">{{ doc.email }}</td>
@@ -45,20 +45,20 @@
                     <td class="td-actions">
                         <a href="{{ url_for('admin.doctor_profile_view', user_id=doc.id) }}"
                            class="action-btn action-btn--view">
-                            👤 {{ _('View Profile') }}
+                            <i class="fa-regular fa-user" aria-hidden="true"></i> {{ _('View Profile') }}
                         </a>
                         <form method="POST" action="{{ url_for('admin.approve', user_id=doc.id) }}" style="display:inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="action-btn action-btn--approve"
                                     onclick="return confirm('{{ _('Approve Dr.') }} {{ doc.username }}?')">
-                                ✔ {{ _('Approve') }}
+                                <i class="fa-solid fa-check" aria-hidden="true"></i> {{ _('Approve') }}
                             </button>
                         </form>
                         <form method="POST" action="{{ url_for('admin.reject', user_id=doc.id) }}" style="display:inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="action-btn action-btn--reject"
                                     onclick="return confirm('{{ _('Reject and remove Dr.') }} {{ doc.username }}?')">
-                                ✖ {{ _('Reject') }}
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ _('Reject') }}
                             </button>
                         </form>
                     </td>
@@ -70,7 +70,7 @@
 
     {% else %}
     <div class="admin-empty">
-        <div class="admin-empty-icon">✅</div>
+        <div class="admin-empty-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
         <h3>{{ _('No Pending Doctors') }}</h3>
         <p>{{ _('All doctor registration requests have been processed.') }}</p>
     </div>

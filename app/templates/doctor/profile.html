@@ -24,9 +24,9 @@
                      alt="{{ _('Profile photo') }}"
                      class="prof-hero__avatar">
                 {% else %}
-                <div class="prof-hero__avatar prof-hero__avatar--placeholder" id="avatarPlaceholder">🩺</div>
+                <div class="prof-hero__avatar prof-hero__avatar--placeholder" id="avatarPlaceholder"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
                 {% endif %}
-                <label for="profile_picture_input" class="prof-hero__avatar-edit" title="{{ _('Change photo') }}">✏️</label>
+                <label for="profile_picture_input" class="prof-hero__avatar-edit" title="{{ _('Change photo') }}"><i class="fa-solid fa-pen" aria-hidden="true"></i></label>
             </div>
 
             <div class="prof-hero__info">
@@ -40,11 +40,11 @@
                 <div class="prof-hero__rating">
                     {% for i in range(1, 6) %}
                         {% if i <= dp.average_rating | int %}
-                            <span class="star star--full">★</span>
+                            <span class="star star--full"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                         {% elif (i - dp.average_rating) < 1 %}
-                            <span class="star star--half">★</span>
+                            <span class="star star--half"><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i></span>
                         {% else %}
-                            <span class="star star--empty">☆</span>
+                            <span class="star star--empty"><i class="fa-regular fa-star" aria-hidden="true"></i></span>
                         {% endif %}
                     {% endfor %}
                     <span class="prof-hero__rating-text">
@@ -56,7 +56,7 @@
 
             {% if dp.updated_at %}
             <div class="prof-hero__updated">
-                🕐 {{ _('Updated') }}: {{ dp.updated_at.strftime('%d %b %Y') }}
+                <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Updated') }}: {{ dp.updated_at.strftime('%d %b %Y') }}
             </div>
             {% endif %}
 
@@ -75,7 +75,7 @@
             <!-- ── 1. Basic Information ───────────────────────── -->
             <div class="profile-card">
                 <h2 class="profile-card-title">
-                    <span class="pct-icon">👤</span>{{ _('Basic Information') }}
+                    <span class="pct-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span>{{ _('Basic Information') }}
                 </h2>
 
                 <div class="profile-field">
@@ -122,7 +122,7 @@
             <!-- ── 2. Professional Details ────────────────────── -->
             <div class="profile-card">
                 <h2 class="profile-card-title">
-                    <span class="pct-icon">🏥</span>{{ _('Professional Details') }}
+                    <span class="pct-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>{{ _('Professional Details') }}
                 </h2>
 
                 <div class="profile-field">
@@ -148,7 +148,7 @@
             <!-- ── 3. Education & Qualifications ──────────────── -->
             <div class="profile-card">
                 <h2 class="profile-card-title">
-                    <span class="pct-icon">🎓</span>{{ _('Education & Qualifications') }}
+                    <span class="pct-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>{{ _('Education & Qualifications') }}
                 </h2>
 
                 <div class="profile-field-row">
@@ -180,7 +180,7 @@
             <!-- ── 4. Availability & Booking ──────────────────── -->
             <div class="profile-card">
                 <h2 class="profile-card-title">
-                    <span class="pct-icon">🗓️</span>{{ _('Availability & Booking') }}
+                    <span class="pct-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>{{ _('Availability & Booking') }}
                 </h2>
 
                 <!-- Day picker pills -->
@@ -246,16 +246,16 @@
             <!-- ── 5. Contact Information ──────────────────────── -->
             <div class="profile-card profile-card--contact">
                 <h2 class="profile-card-title">
-                    <span class="pct-icon">📞</span>{{ _('Contact Information') }}
+                    <span class="pct-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>{{ _('Contact Information') }}
                 </h2>
                 <p class="profile-card-note">
-                    🔒 {{ _('Visible only to your assigned patients and admin.') }}
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> {{ _('Visible only to your assigned patients and admin.') }}
                 </p>
 
                 <div class="profile-field">
                     {{ form.phone.label }}
                     <div class="input-group">
-                        <span class="input-addon input-addon--prefix">📱</span>
+                        <span class="input-addon input-addon--prefix"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
                         {{ form.phone(class='profile-input', placeholder='+966 5x xxx xxxx') }}
                     </div>
                 </div>
@@ -263,7 +263,7 @@
                 <div class="profile-field">
                     {{ form.contact_email.label }}
                     <div class="input-group">
-                        <span class="input-addon input-addon--prefix">✉️</span>
+                        <span class="input-addon input-addon--prefix"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
                         {{ form.contact_email(class='profile-input', placeholder='doctor@example.com') }}
                     </div>
                     {% if form.contact_email.errors %}
@@ -277,7 +277,7 @@
         <div class="profile-submit-row">
             <p class="profile-updated">
                 {% if dp.updated_at %}
-                🕐 {{ _('Last saved') }}: {{ dp.updated_at.strftime('%d %b %Y, %H:%M') }}
+                <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ _('Last saved') }}: {{ dp.updated_at.strftime('%d %b %Y, %H:%M') }}
                 {% endif %}
             </p>
             {{ form.submit(class='admin-btn admin-btn--primary prof-save-btn') }}
@@ -288,16 +288,16 @@
     <!-- ── Ratings & Reviews ─────────────────────────────────── -->
     <section class="rr-section">
         <div class="rr-header">
-            <h2 class="rr-title">⭐ {{ _('Ratings & Reviews') }}</h2>
+            <h2 class="rr-title"><i class="fa-solid fa-star" aria-hidden="true"></i> {{ _('Ratings & Reviews') }}</h2>
             {% if dp.review_count %}
             <div class="rr-aggregate">
                 <span class="rr-avg-score">{{ "%.1f"|format(dp.average_rating) }}</span>
                 <div class="rr-avg-right">
                     <div class="rr-stars">
                         {% for i in range(1, 6) %}
-                            {% if i <= dp.average_rating | int %}<span class="rr-star rr-star--full">★</span>
-                            {% elif (i - dp.average_rating) < 1 %}<span class="rr-star rr-star--half">★</span>
-                            {% else %}<span class="rr-star rr-star--empty">☆</span>
+                            {% if i <= dp.average_rating | int %}<span class="rr-star rr-star--full"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                            {% elif (i - dp.average_rating) < 1 %}<span class="rr-star rr-star--half"><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i></span>
+                            {% else %}<span class="rr-star rr-star--empty"><i class="fa-regular fa-star" aria-hidden="true"></i></span>
                             {% endif %}
                         {% endfor %}
                     </div>
@@ -314,7 +314,7 @@
                 <div class="rr-card-top">
                     <div class="rr-card-stars">
                         {% for i in range(1, 6) %}
-                        <span class="rr-star{% if i <= r.rating %} rr-star--full{% else %} rr-star--empty{% endif %}">★</span>
+                        <span class="rr-star{% if i <= r.rating %} rr-star--full{% else %} rr-star--empty{% endif %}"><i class="fa-{% if i <= r.rating %}solid{% else %}regular{% endif %} fa-star" aria-hidden="true"></i></span>
                         {% endfor %}
                         <span class="rr-card-score">{{ r.rating }}/5</span>
                     </div>
@@ -328,7 +328,7 @@
         </ul>
         {% else %}
         <div class="rr-empty">
-            <div class="rr-empty-icon">⭐</div>
+            <div class="rr-empty-icon"><i class="fa-regular fa-star" aria-hidden="true"></i></div>
             <p>{{ _('No ratings yet. Ratings from your patients will appear here.') }}</p>
         </div>
         {% endif %}

@@ -13,7 +13,7 @@
     <!-- Page header -->
     <div class="admin-page-header">
         <div>
-            <h1 class="admin-page-title">🧑 {{ patient.username }}</h1>
+            <h1 class="admin-page-title"><i class="fa-regular fa-user" aria-hidden="true"></i> {{ patient.username }}</h1>
             <p class="admin-page-sub">{{ _('Patient Profile — read only') }}</p>
         </div>
         <a href="{{ url_for('admin.patients_list') if request.blueprint == 'admin' else url_for('doctor.dashboard') }}" class="admin-btn admin-btn--outline">
