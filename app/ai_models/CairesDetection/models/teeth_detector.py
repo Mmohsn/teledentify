@@ -59,7 +59,7 @@ except ImportError:
 # Configuration
 # ══════════════════════════════════════════════════════════════════════════════
 
-CLASS_NAMES = ["crown", "missing"]
+CLASS_NAMES = ["filled", "missing"]
 
 # Confidence thresholds (calibrated on validation set)
 CONFIRM_THRESHOLD   = 0.40   # avg_conf >= this  → confirmed
@@ -68,7 +68,7 @@ UNCERTAIN_THRESHOLD = 0.20   # avg_conf in band   → ask for more images
 
 # Per-class detection thresholds (stricter for missing to reduce false positives)
 PER_CLASS_CONF = {
-    "crown"  : 0.35,
+    "filled"  : 0.35,
     "missing": 0.25,
 }
 
@@ -77,7 +77,7 @@ INPUT_SIZE         = 640      # must match training imgsz
 
 # Visualisation colours  (BGR for cv2, RGB for PIL)
 COLOURS_RGB = {
-    "crown"  : (76,  114, 176),   # blue
+    "filled"  : (76,  114, 176),   # blue
     "missing": (221, 132,  66),   # orange
 }
 

@@ -186,6 +186,49 @@ def _get_caries_models():
 _teeth_detector = None
 _teeth_lock = threading.Lock()
 
+_clip_filter      = None
+_clip_filter_lock = threading.Lock()
+
+
+def _get_clip_filter():
+    """Lazy-load the ClipCariesFilter with double-checked locking.
+
+    Returns None silently if the clip package is not installed or reference
+    images have not been placed in the references/ directories yet — the
+    caller falls back to using raw Roboflow predictions in that case.
+    """
+    global _clip_filter
+    if _clip_filter is None:
+        with _clip_filter_lock:
+            if _clip_filter is None:
+                try:
+                    from app.ai_models.CairesDetection.models.clip_filter import (
+                        EmbeddingEngine,
+                        ReferenceManager,
+                        ClipCariesFilter,
+                        _CLIP_CONFIG,
+                        _REFS_BASE,
+                        _CACHE_PATH,
+                    )
+                    engine  = EmbeddingEngine(_CLIP_CONFIG["clip_model"])
+                    ref_mgr = ReferenceManager(engine)
+                    ref_mgr.load_or_compute(
+                        _REFS_BASE / "caries",
+                        _REFS_BASE / "crowns",
+                        _CACHE_PATH,
+                    )
+                    _clip_filter = ClipCariesFilter(engine, ref_mgr, _CLIP_CONFIG)
+                    _log.info("CLIP caries filter loaded (%s).", _CLIP_CONFIG["clip_model"])
+                except Exception as exc:
+                    _log.warning(
+                        "CLIP filter not available (%s) — crown false-positive "
+                        "filtering disabled.",
+                        exc,
+                    )
+                    # Store a sentinel so we don't retry on every request
+                    _clip_filter = False  # type: ignore[assignment]
+    return _clip_filter if _clip_filter else None
+
 
 def _get_teeth_detector():
     """Lazy-load the TeethDetector (crown_missing.onnx) with double-checked locking.
@@ -451,6 +494,21 @@ def _run_roboflow_caries(img_bgr):
         return img_bgr.copy(), 0, []
 
     predictions = result.get("predictions", [])
+
+    # ── CLIP post-processing: filter out crown false positives ────
+    try:
+        cf = _get_clip_filter()
+        if cf is not None and predictions:
+            predictions, rejected = cf.filter_detections(img_bgr, predictions)
+            _log.info(
+                "[CLIP] %d kept, %d rejected as crown after filtering",
+                len(predictions),
+                len(rejected),
+            )
+    except Exception as _clip_exc:
+        _log.warning("[CLIP] Filter error (%s) — using raw Roboflow predictions", _clip_exc)
+    # ─────────────────────────────────────────────────────────────
+
     annotated = img_bgr.copy()
     H, W = annotated.shape[:2]
     thickness  = max(2, int(min(W, H) / 400))
