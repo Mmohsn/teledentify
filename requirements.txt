@@ -22,9 +22,7 @@ ultralytics==8.3.0
 opencv-python-headless==4.9.0.80
 onnxruntime==1.20.1
 # CLIP — for Roboflow caries false-positive (crown) filtering
-# Install: pip install git+https://github.com/openai/CLIP.git
-# First run downloads ViT-B/32 weights (~340 MB).
-# Remove or comment out these lines if CLIP is not needed.
 ftfy
 regex
-# git+https://github.com/openai/CLIP.git
+packaging
+git+https://github.com/openai/CLIP.git

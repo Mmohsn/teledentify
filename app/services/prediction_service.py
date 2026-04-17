@@ -322,7 +322,7 @@ def _crown_dets_to_pixel_boxes(crown_dets, W, H):
         x1 = int(max(x1n * W, 0));  y1 = int(max(y1n * H, 0))
         x2 = int(min(x2n * W, W));  y2 = int(min(y2n * H, H))
         entry = (x1, y1, x2, y2, float(det.confidence))
-        if det.cls_name == "crown":
+        if det.cls_name in ("crown", "filled"):  # model uses "filled" for crown/implant teeth
             crown_boxes.append(entry)
         elif det.cls_name == "missing":
             teeth_missing.append(entry)

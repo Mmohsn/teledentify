@@ -2387,3 +2387,49 @@ NameError: name '_' is not defined
 2026-04-16 08:04:40 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
 2026-04-16 08:05:12 WARNING  [app.services.prediction_service] CLIP filter not available (No module named 'pkg_resources') — crown false-positive filtering disabled.
 2026-04-16 08:05:25 INFO     [app.services.prediction_service] Caries images saved for prediction 43 (3 angles)
+2026-04-17 07:22:52 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:23:03 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:23:03 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:23:04 WARNING  [app.services.prediction_service] CLIP filter not available (No module named 'pkg_resources') — crown false-positive filtering disabled.
+2026-04-17 07:23:57 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:24:03 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:24:03 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:24:03 WARNING  [app.services.prediction_service] CLIP filter not available (No module named 'pkg_resources') — crown false-positive filtering disabled.
+2026-04-17 07:24:35 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:24:41 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:24:41 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:24:41 WARNING  [app.services.prediction_service] CLIP filter not available (No module named 'pkg_resources') — crown false-positive filtering disabled.
+2026-04-17 07:28:56 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:29:02 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:29:02 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:29:02 WARNING  [app.services.prediction_service] CLIP filter not available (cannot import name 'packaging' from 'pkg_resources' (unknown location)) — crown false-positive filtering disabled.
+2026-04-17 07:34:13 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:34:18 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:34:18 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:34:18 WARNING  [app.services.prediction_service] CLIP filter not available (No module named 'pkg_resources') — crown false-positive filtering disabled.
+2026-04-17 07:37:16 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 07:37:24 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 07:37:24 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 07:41:46 INFO     [app.services.prediction_service] CLIP caries filter loaded (ViT-B/32).
+2026-04-17 07:44:16 ERROR    [app.auth.routes] Redis unavailable — brute-force lock check skipped for pahmed93231@gmail.com
+2026-04-17 07:44:21 ERROR    [app.auth.routes] Redis unavailable — failed to clear login failures for pahmed93231@gmail.com
+2026-04-17 07:46:44 INFO     [app.services.prediction_service] [CLIP] 1 kept, 2 rejected as crown after filtering
+2026-04-17 07:46:53 INFO     [app.services.prediction_service] [CLIP] 1 kept, 2 rejected as crown after filtering
+2026-04-17 07:47:03 INFO     [app.services.prediction_service] [CLIP] 1 kept, 2 rejected as crown after filtering
+2026-04-17 07:47:03 INFO     [app.services.prediction_service] Caries images saved for prediction 44 (3 angles)
+2026-04-17 07:48:03 INFO     [app.services.prediction_service] Caries images saved for prediction 45 (3 angles)
+2026-04-17 07:50:36 INFO     [app.services.prediction_service] [CLIP] 1 kept, 1 rejected as crown after filtering
+2026-04-17 07:50:46 INFO     [app.services.prediction_service] [CLIP] 1 kept, 1 rejected as crown after filtering
+2026-04-17 07:50:56 INFO     [app.services.prediction_service] [CLIP] 1 kept, 1 rejected as crown after filtering
+2026-04-17 07:50:56 INFO     [app.services.prediction_service] Caries images saved for prediction 46 (3 angles)
+2026-04-17 07:55:44 INFO     [app.services.prediction_service] Caries images saved for prediction 47 (3 angles)
+2026-04-17 07:56:37 INFO     [app.services.prediction_service] Caries images saved for prediction 48 (3 angles)
+2026-04-17 08:01:01 INFO     [app.utils.model_loader] All model file checksums verified OK.
+2026-04-17 08:01:06 INFO     [app.services.prediction_service] Caries YOLO models loaded.
+2026-04-17 08:01:06 INFO     [app.services.prediction_service] Crown/Missing ONNX model (TeethDetector) loaded.
+2026-04-17 08:01:07 INFO     [app.services.prediction_service] CLIP caries filter loaded (ViT-B/32).
+2026-04-17 08:01:58 INFO     [app.services.prediction_service] Caries images saved for prediction 49 (3 angles)
+2026-04-17 08:03:12 INFO     [app.services.prediction_service] [CLIP] 0 kept, 4 rejected as crown after filtering
+2026-04-17 08:03:37 INFO     [app.services.prediction_service] [CLIP] 0 kept, 5 rejected as crown after filtering
+2026-04-17 08:03:57 INFO     [app.services.prediction_service] [CLIP] 0 kept, 7 rejected as crown after filtering
+2026-04-17 08:03:57 INFO     [app.services.prediction_service] Caries images saved for prediction 50 (3 angles)

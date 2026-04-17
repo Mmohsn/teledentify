@@ -68,6 +68,29 @@ class EmbeddingEngine:
     def _ensure_loaded(self) -> None:
         if self._loaded:
             return
+
+        # CLIP uses pkg_resources only for version lookups.
+        # Patch it before importing CLIP so it never fails regardless of
+        # the setuptools version installed.
+        import sys, types
+        try:
+            import pkg_resources as _pr
+            if not hasattr(_pr, "packaging"):
+                import packaging as _pkg
+                _pr.packaging = _pkg
+        except ImportError:
+            _shim = types.ModuleType("pkg_resources")
+            _shim.get_distribution = lambda name: types.SimpleNamespace(version="0.0.0")  # type: ignore[attr-defined]
+            try:
+                import packaging as _pkg
+                _shim.packaging = _pkg  # type: ignore[attr-defined]
+            except ImportError:
+                # Minimal stub — CLIP only calls packaging.version.Version()
+                _ver = types.ModuleType("pkg_resources.packaging.version")
+                _ver.Version = lambda v: v  # type: ignore[attr-defined]
+                _shim.packaging = types.SimpleNamespace(version=_ver)  # type: ignore[attr-defined]
+            sys.modules["pkg_resources"] = _shim
+
         import torch
         import clip  # pip install git+https://github.com/openai/CLIP.git
 

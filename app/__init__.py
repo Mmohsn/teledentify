@@ -314,9 +314,10 @@ def create_app():
 
     # Load ML models once at startup
     ModelRegistry.load_models()
-    from .services.prediction_service import _get_caries_models, _get_teeth_detector
+    from .services.prediction_service import _get_caries_models, _get_teeth_detector, _get_clip_filter
     _get_caries_models()    # pre-load YOLO caries models so first request is fast
     _get_teeth_detector()   # pre-load crown/missing ONNX model; surfaces any issues immediately
+    _get_clip_filter()      # pre-load CLIP caries filter; logs warning if not yet configured
 
     # Force password-change wall — intercept every request for flagged accounts
     _CHANGE_PWD_EXEMPT = {"auth.change_password", "auth.elevate", "auth.logout", "static", "set_language"}
